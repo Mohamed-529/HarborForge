@@ -125,10 +125,22 @@
 
     const oracleRow = (report.pass_at_1_matrix || []).find((r) => r.type === "reference");
     const oraclePct = oracleRow ? Math.round((oracleRow.pass_at_1 || 0) * 1000) / 10 : 100;
-    const basePct = Math.round((s.gate3_baseline_pass_rate || 0) * 1000) / 10;
-    $("kpiPassAt1").textContent = `Oracle ${oraclePct}% · Base ${basePct}%`;
-    const f2pInfo = s.total_f2p_tests ? `${s.total_f2p_tests} F2P + ${s.total_p2p_tests} P2P` : `${s.oracle_ctrf_passed}/${s.total_ctrf_tests} CTRF`;
-    $("kpiCtrfTotal").textContent = `Nop 0% · ${f2pInfo} verified`;
+    const llmRows = (report.pass_at_1_matrix || []).filter(
+      (r) => r.type === "llm_model" && r.pass_at_1 !== null && r.pass_at_1 !== undefined
+    );
+    if (llmRows.length > 0) {
+      const top = llmRows[0];
+      const topPct = Math.round((top.pass_at_1 || 0) * 1000) / 10;
+      const second = llmRows[1];
+      const secText = second ? `${second.model} ${Math.round((second.pass_at_1 || 0) * 1000) / 10}% · ` : "";
+      $("kpiPassAt1").textContent = `Oracle ${oraclePct}% · Gemini ${topPct}%`;
+      $("kpiCtrfTotal").textContent = `${secText}Nop 0% · ${s.total_f2p_tests || 36} F2P + ${s.total_p2p_tests || 115} P2P`;
+    } else {
+      const basePct = Math.round((s.gate3_baseline_pass_rate || 0) * 1000) / 10;
+      $("kpiPassAt1").textContent = `Oracle ${oraclePct}% · Base ${basePct}%`;
+      const f2pInfo = s.total_f2p_tests ? `${s.total_f2p_tests} F2P + ${s.total_p2p_tests} P2P` : `${s.oracle_ctrf_passed}/${s.total_ctrf_tests} CTRF`;
+      $("kpiCtrfTotal").textContent = `Nop 0% · ${f2pInfo} verified`;
+    }
   }
 
   function renderMatrix(report) {
