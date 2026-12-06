@@ -1,0 +1,7 @@
+[
+  "/tests/test_outputs.py::test_group_dispatches_subcommand_by_alias",
+  "/tests/test_outputs.py::test_group_resolves_canonical_name_for_alias",
+  "/tests/test_outputs.py::test_primary_command_name_takes_precedence_over_alias",
+  "/tests/test_outputs.py::test_group_help_renders_aliases_and_list_commands_stays_canonical",
+  "/tests/test_outputs.py::test_command_to_info_dict_exposes_aliases_when_present"
+]

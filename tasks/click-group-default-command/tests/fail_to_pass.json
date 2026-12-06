@@ -1,0 +1,7 @@
+[
+  "/tests/test_outputs.py::test_default_command_runs_when_no_subcommand_given",
+  "/tests/test_outputs.py::test_default_command_forwards_unmatched_positional_args",
+  "/tests/test_outputs.py::test_default_command_preserves_group_help",
+  "/tests/test_outputs.py::test_invalid_default_command_raises_no_such_command",
+  "/tests/test_outputs.py::test_default_command_in_to_info_dict"
+]
