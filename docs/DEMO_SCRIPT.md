@@ -4,7 +4,7 @@
 - **Pre-Flight Setup (Open these 3 windows before hitting Record):**
   1. **Window 1 — PowerPoint:** `docs/submission_deck.pptx` open in Slide Show mode on **Slide 1**.
   2. **Window 2 — Terminal (PowerShell):** Clean prompt at repo root with `harbor lint` + `pytest` ready.
-  3. **Window 3 — Chrome:** Tab A on `http://127.0.0.1:8080` (HarborForge Console — **Tab 1: Verification Matrix**), Tab B on `https://github.com/Mohamed-529/HarborForge` (green CI badge visible).
+  3. **Window 3 — Chrome:** Tab A on `http://localhost:8000` (HarborForge Console — **Tab 1: Verification Matrix**), Tab B on `https://github.com/Mohamed-529/HarborForge` (green CI badge visible).
 
 ---
 
@@ -55,10 +55,15 @@
 > **[CALM]** Real variation isn't renaming a flag five times. `[CURSOR -> Point to the top of the Archetype column]`
 > We engineered **4 orthogonal behavioral archetypes** — option mutual exclusion & dependencies, group command aliases & default dispatch, custom `RegexParamType` & deprecation guidance, and JSON help/runner outputs — calibrated into Easy, Medium, and Hard using real **McCabe ΔCC** and cross-file AST coupling. `[CURSOR -> Glide smoothly down the Archetype column, then slide horizontally across the Diff and ΔCC columns]`
 
-- `[SWITCH TO: Chrome http://127.0.0.1:8080 — Tab 1: Verification Matrix, then click Tab 5: Live Forge & Diversity]`
+- `[SWITCH TO: Chrome http://localhost:8000 — Top Command App Bar + Tab 1: Verification Matrix]`
 
-> **[BOLD / EMPHASIS]** Across our suite, pairwise **Jaccard** distance is **0.6676** with **1.971 bits** of archetype **entropy**, and our `k=3` SHA-256 repeatability audit confirms **0.0% flakiness** and **0.0000 reward variance**. `[CURSOR -> Click "Live Forge & Diversity" tab -> hover over Diversity Matrix stats (0.6676, 1.971 bits) -> move right to hover over the green "0.0000 var" badges in the Repeatability table]`
-> And to prove the factory architecture isn't hardcoded to one language, look at Live Forge right here — it scans TypeScript extension seams on **`colinhacks/zod@v3.24.2`** and packages strict Harbor v0.25.0 **Vitest** bundles cleanly separated in `tasks_zod/` while keeping `pallets/click` as our official Track 1 submission suite. `[CURSOR -> Click "Forge Task Live" button -> move pointer to the forged Zod result trace as it appears]`
+> **[CALM]** Opening the live **HarborForge Console** at `localhost:8000`: right across the Top App Bar you see live status pills — `Harbor v0.25.0`, `10/10 Lint Clean`, `97.8% Mutation Kill`, `CI Passing` — alongside one-click `Export CSV/JSON`, `Dark Mode`, and `Run Pipeline` triggers. `[CURSOR -> Sweep left-to-right across the 4 Top App Bar status pills, then briefly tap toward Export CSV/JSON and Run Pipeline]`
+> Here on **Tab 1 — Verification Matrix**, judges can filter all 8 tasks by search, archetype, or difficulty and inspect `PASS (0/0)` lint/leakage, `0.0 -> 1.0` rewards, and mutation kill rates in one table. `[CURSOR -> Hover briefly over the Archetype & Difficulty filter dropdowns, then sweep across the first 2 matrix rows showing 0.0 -> 1.0 and 100% MutKill]`
+
+- `[CURSOR -> Click Tab 5: "Live Forge & Diversity"]`
+
+> **[BOLD / EMPHASIS]** Switching to **Tab 5**, pairwise **Jaccard** distance is **0.6676** with **1.971 bits** of archetype **entropy**, and our `k=3` SHA-256 repeatability audit confirms **0.0% flakiness** and **0.0000 reward variance**. `[CURSOR -> Hover over Diversity Matrix stats (0.6676, 1.971 bits), then slide right to hover over the green "0.0000 var" badges in the Repeatability table]`
+> And to prove the factory isn't hardcoded to one language, Live Forge includes repo presets (`colinhacks/zod`, `pallets/click`) and an archetype selector — clicking **Forge Task Live** runs live Gemini synthesis on TypeScript extension seams in **`colinhacks/zod@v3.24.2`** while keeping `pallets/click` as our official Track 1 suite. `[CURSOR -> Hover the preset pills & archetype dropdown -> click "Forge Task Live" -> point to the live forged result steps]`
 > **[GETHU / PUNCHLINE]** *One codebase proves a benchmark; two languages with zero-variance determinism prove a factory.* `[CURSOR -> Pause on the "0.0% Flakiness" pill]` **[PAUSE 1s]**
 
 ---
@@ -81,15 +86,15 @@
 > **[BOLD / EMPHASIS]** Let's verify live: `harbor lint --select ALL` across all 17 rules reports **zero findings** on both Python and TypeScript bundles — and **11 out of 11** automated pipeline, schema, and security tests pass in under 3 seconds. `[CURSOR -> Press Enter on: .\.venv\Scripts\harbor.exe lint --select ALL tasks\click-option-mutually-exclusive-groups tasks_zod\zod-string-slug-validator ; .\.venv\Scripts\pytest.exe -q tests/ -> highlight "11 passed"]`
 > In our live Harbor Docker runs, every single task hits exact **`nop = 0.0`** — all **115 of 115** existing Click regression tests pass while all **36** novel feature tests fail — and **`oracle = 1.0`** with **151 out of 151** total checks green. `[CURSOR -> Keep terminal clean, then Alt+Tab smoothly to Chrome]`
 
-- `[SWITCH TO: Chrome http://127.0.0.1:8080 — Tab 2: Task & Diff Inspector]`
+- `[SWITCH TO: Chrome http://localhost:8000 — Tab 2: Task & Diff Inspector]`
 
-> **[BOLD / EMPHASIS]** Now here is our hardest quality bar — **Gate 2.5 semantic AST Mutation Testing**. `[CURSOR -> Click "Task & Diff Inspector" tab -> select "click-option-mutually-exclusive-groups"]`
-> Even if `nop` is `0` and `oracle` is `1`, weak tests can still let broken code slip through. `[CURSOR -> Click "solve.sh (diff)" briefly, then click "Gate 2.5 Mutants" subtab]`
-> So we inject semantic AST bugs — flipping comparisons, negating conditions, returning `None` — directly into oracle-modified lines inside the verifier container; across all 8 tasks, our test suites kill **44 out of 45 AST mutants — a 97.8% kill rate**. `[CURSOR -> Slowly move pointer down the green "KILLED" badges (6/6 KILLED) in the Mutant Ledger]`
+> **[BOLD / EMPHASIS]** Now here is our hardest quality bar — **Tab 2, Task & Diff Inspector**, and **Gate 2.5 semantic AST Mutation Testing**. `[CURSOR -> Click "Task & Diff Inspector" tab -> select "click-option-mutually-exclusive-groups" from the task dropdown]`
+> On the left is the zero-leakage `instruction.md` with its `100/100` rubric and live `reward.txt` badges; on the right you can inspect `solve.sh`, `test_outputs.py`, `fail_to_pass.json`, `pass_to_pass.json`, `grade.py`, and `task.toml` side by side. `[CURSOR -> Gesture over the left instruction.md pane & reward strip, then sweep across the right file sub-tabs from solve.sh through task.toml]`
+> Even if `nop` is `0` and `oracle` is `1`, weak tests can still let broken code slip through — so inside **Gate 2.5 Mutants**, we inject semantic AST bugs (flipping comparisons, negating conditions, returning `None`) into oracle-modified lines; across all 8 tasks, our test suites kill **44 out of 45 AST mutants — a 97.8% kill rate**. `[CURSOR -> Click "Gate 2.5 Mutants" sub-tab -> slowly move pointer down the green "KILLED" badges (6/6 KILLED)]`
 
 - `[CURSOR -> Click Tab 3: "AST Dependency Graph"]`
 
-> **[CALM]** And in the AST Call-Graph, you can inspect exact cross-file edges and confirm private helpers were scrubbed before reaching `instruction.md`. `[CURSOR -> Hover over a blue modified public symbol node, then a red scrubbed private helper node]`
+> **[CALM]** On **Tab 3 — AST Dependency Graph**, you can switch between any task to inspect exact cross-file call-graph edges and confirm private helpers were scrubbed before reaching `instruction.md`. `[CURSOR -> Hover briefly on the AST task selector dropdown -> hover over a blue modified public symbol node, then a red scrubbed private helper node]`
 > **[GETHU / PUNCHLINE]** *A benchmark is only as honest as its verifier — if weak patches pass, your leaderboard is noise.* `[CURSOR -> Hold still on the SVG graph]` **[PAUSE 1s]**
 
 ---
@@ -97,10 +102,10 @@
 ## BEAT 4 · `2:20 – 2:45` (25s) — Practical Impact, Live Multi-Model Signal & Clarity (15%)
 *Proof: 16 live blind Gemini trials separating models, automated failure taxonomy, green CI, and full disclosure.*
 
-- `[SWITCH TO: Chrome http://127.0.0.1:8080 — Tab 4: Benchmark & Failure Taxonomy]`
+- `[SWITCH TO: Chrome http://localhost:8000 — Tab 4: Benchmark & Failure Taxonomy]`
 
-> **[BOLD / EMPHASIS]** Finally, does this actually separate real AI coding models? We ran **16 blind live Gemini trials** with zero test access. `[CURSOR -> Hover over the top of the Pass@1 Agent Comparison Matrix]`
-> The leaderboard separates cleanly: **Oracle 100%**, **`gemini-3.1-flash-lite` at 37.5% Pass@1 (`0.4562` mean fractional reward)**, **`gemini-3.5-flash-lite` at 12.5% (`0.2062` fractional)**, and **Nop at 0%** — catching real partial fixes (`0.25`, `0.40`) and real regression-gate failures automatically classified into 4 failure **taxonomy** classes for RL post-training. `[CURSOR -> Trace down the 4 Pass@1 bars from Oracle to Nop, then sweep right to the Failure Taxonomy chart]`
+> **[BOLD / EMPHASIS]** Finally, on **Tab 4 — Benchmark & Failure Taxonomy**, does this actually separate real AI coding models? We ran **16 blind live Gemini trials** with zero test access. `[CURSOR -> Click Tab 4 -> hover over the top of the Pass@1 Agent Comparison Matrix]`
+> The leaderboard separates cleanly: **Oracle 100%**, **`gemini-3.1-flash-lite` at 37.5% Pass@1 (`0.4562` mean fractional reward)**, **`gemini-3.5-flash-lite` at 12.5% (`0.2062` fractional)**, and **Nop at 0%** — catching real partial fixes (`0.25`, `0.40`) and real regression-gate failures automatically classified into 4 failure **taxonomy** classes, all exportable via CSV or JSON. `[CURSOR -> Trace down the 4 Pass@1 bars from Oracle to Nop -> sweep right to the Failure Taxonomy chart -> flick briefly toward Export CSV/JSON in the top bar]`
 
 - `[SWITCH TO: PowerPoint — Slide 8 ("Technologies, Frameworks & Declared Tools") -> Slide 9 ("Implementation Cost & Live Validation Evidence") -> Slide 10 ("Deliverables Checklist")]`
 
