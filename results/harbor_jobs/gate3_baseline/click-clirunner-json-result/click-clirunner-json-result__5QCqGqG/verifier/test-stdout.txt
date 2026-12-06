@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: json-ctrf-0.3.5
+collected 13 items
+
+tests/test_testing.py .....                                              [ 38%]
+tests/test_basic.py ........                                             [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_testing.py::test_runner
+PASSED tests/test_testing.py::test_runner_with_stream
+PASSED tests/test_testing.py::test_catch_exceptions
+PASSED tests/test_testing.py::test_catch_exceptions_cli_runner
+PASSED tests/test_testing.py::test_with_color
+PASSED tests/test_basic.py::test_basic_functionality
+PASSED tests/test_basic.py::test_param_named_help[no-collision]
+PASSED tests/test_basic.py::test_param_named_help[argument]
+PASSED tests/test_basic.py::test_param_named_help[option]
+PASSED tests/test_basic.py::test_param_named_help[custom-flags]
+PASSED tests/test_basic.py::test_param_squatting_help_option_name
+PASSED tests/test_basic.py::test_option_reusing_help_flag
+PASSED tests/test_basic.py::test_repr
+============================== 13 passed in 0.39s ==============================
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: json-ctrf-0.3.5
+collected 4 items
+
+. ....                                                                   [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ::test_result_json_parses_stdout_ignoring_stderr_noise
+PASSED ::test_result_json_forwards_json_loads_kwargs
+PASSED ::test_result_json_raises_descriptive_value_error_on_empty_or_invalid
+PASSED ::test_result_output_lines_splits_cleanly
+============================== 4 passed in 0.05s ===============================
+=== [1/2] Running pass_to_pass regression suite ===
+=== [2/2] Running fail_to_pass feature suite ===
+=== Grading Summary: reward=1.0 | pass_to_pass=10/10 | fail_to_pass=4/4 ===

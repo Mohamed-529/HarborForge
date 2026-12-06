@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "/home/antigravity/click-harbor-factory/tasks/click-group-default-command"
+    },
+    "trial_name": "click-group-default-command__j7ZTRv5",
+    "trials_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate3_baseline/click-group-default-command",
+    "agent": {
+        "import_path": "pipeline.baseline_agent:ClickBaselineAgent"
+    },
+    "job_id": "064f4cea-5f1a-43f4-be32-3b1906bc659c"
+}

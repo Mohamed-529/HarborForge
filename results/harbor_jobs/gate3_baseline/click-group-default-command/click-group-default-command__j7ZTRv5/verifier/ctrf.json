@@ -1,0 +1,80 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 5,
+            "passed": 0,
+            "failed": 5,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796481910.6050131,
+            "stop": 1796481911.6600366
+        },
+        "tests": [
+            {
+                "name": "::test_default_command_runs_when_no_subcommand_given",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.002098545999615453,
+                "start": 1796481910.7310562,
+                "stop": 1796481911.0209763,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py",
+                "trace": "runner = <click.testing.CliRunner object at 0x7fc6643de450>\n\n    def test_default_command_runs_when_no_subcommand_given(runner):\n>       @click.group(default_command=\"run\")\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:16: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/click/decorators.py:248: in decorator\n    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <[AttributeError(\"'Group' object has no attribute 'name'\") raised in repr()] Group object at 0x7fc6643fa120>\nname = 'cli', commands = None, invoke_without_command = False\nno_args_is_help = None, subcommand_metavar = None, chain = False\nresult_callback = None\nkwargs = {'callback': <function test_default_command_runs_when_no_subcommand_given.<locals>.cli at 0x7fc66422a5c0>, 'default_command': 'run', 'help': None, 'params': []}\n\n    def __init__(\n        self,\n        name: str | None = None,\n        commands: cabc.MutableMapping[str, Command]\n        | cabc.Sequence[Command]\n        | None = None,\n        invoke_without_command: bool = False,\n        no_args_is_help: bool | None = None,\n        subcommand_metavar: str | None = None,\n        chain: bool = False,\n        result_callback: t.Callable[..., t.Any] | None = None,\n        **kwargs: t.Any,\n    ) -> None:\n>       super().__init__(name, **kwargs)\nE       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'\n\nsrc/click/core.py:1743: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "::test_default_command_forwards_unmatched_positional_args",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.001778088002538425,
+                "start": 1796481911.0230205,
+                "stop": 1796481911.220638,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py",
+                "trace": "runner = <click.testing.CliRunner object at 0x7fc664222150>\n\n    def test_default_command_forwards_unmatched_positional_args(runner):\n>       @click.group(default_command=\"run\")\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:35: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/click/decorators.py:248: in decorator\n    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <[AttributeError(\"'Group' object has no attribute 'name'\") raised in repr()] Group object at 0x7fc664223110>\nname = 'cli', commands = None, invoke_without_command = False\nno_args_is_help = None, subcommand_metavar = None, chain = False\nresult_callback = None\nkwargs = {'callback': <function test_default_command_forwards_unmatched_positional_args.<locals>.cli at 0x7fc66422ab60>, 'default_command': 'run', 'help': None, 'params': []}\n\n    def __init__(\n        self,\n        name: str | None = None,\n        commands: cabc.MutableMapping[str, Command]\n        | cabc.Sequence[Command]\n        | None = None,\n        invoke_without_command: bool = False,\n        no_args_is_help: bool | None = None,\n        subcommand_metavar: str | None = None,\n        chain: bool = False,\n        result_callback: t.Callable[..., t.Any] | None = None,\n        **kwargs: t.Any,\n    ) -> None:\n>       super().__init__(name, **kwargs)\nE       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'\n\nsrc/click/core.py:1743: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "::test_default_command_preserves_group_help",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.002996895000251243,
+                "start": 1796481911.2210753,
+                "stop": 1796481911.381894,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py",
+                "trace": "runner = <click.testing.CliRunner object at 0x7fc6643ddeb0>\n\n    def test_default_command_preserves_group_help(runner):\n>       @click.group(default_command=\"run\")\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:58: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/click/decorators.py:248: in decorator\n    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <[AttributeError(\"'Group' object has no attribute 'name'\") raised in repr()] Group object at 0x7fc6643dc170>\nname = 'cli', commands = None, invoke_without_command = False\nno_args_is_help = None, subcommand_metavar = None, chain = False\nresult_callback = None\nkwargs = {'callback': <function test_default_command_preserves_group_help.<locals>.cli at 0x7fc66422ade0>, 'default_command': 'run', 'help': 'Main CLI.', 'params': []}\n\n    def __init__(\n        self,\n        name: str | None = None,\n        commands: cabc.MutableMapping[str, Command]\n        | cabc.Sequence[Command]\n        | None = None,\n        invoke_without_command: bool = False,\n        no_args_is_help: bool | None = None,\n        subcommand_metavar: str | None = None,\n        chain: bool = False,\n        result_callback: t.Callable[..., t.Any] | None = None,\n        **kwargs: t.Any,\n    ) -> None:\n>       super().__init__(name, **kwargs)\nE       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'\n\nsrc/click/core.py:1743: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "::test_invalid_default_command_raises_no_such_command",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0008293860009871423,
+                "start": 1796481911.3824358,
+                "stop": 1796481911.552094,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py",
+                "trace": "runner = <click.testing.CliRunner object at 0x7fc6642233b0>\n\n    def test_invalid_default_command_raises_no_such_command(runner):\n>       @click.group(default_command=\"missing\")\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:73: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/click/decorators.py:248: in decorator\n    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <[AttributeError(\"'Group' object has no attribute 'name'\") raised in repr()] Group object at 0x7fc664223710>\nname = 'cli', commands = None, invoke_without_command = False\nno_args_is_help = None, subcommand_metavar = None, chain = False\nresult_callback = None\nkwargs = {'callback': <function test_invalid_default_command_raises_no_such_command.<locals>.cli at 0x7fc66422a840>, 'default_command': 'missing', 'help': None, 'params': []}\n\n    def __init__(\n        self,\n        name: str | None = None,\n        commands: cabc.MutableMapping[str, Command]\n        | cabc.Sequence[Command]\n        | None = None,\n        invoke_without_command: bool = False,\n        no_args_is_help: bool | None = None,\n        subcommand_metavar: str | None = None,\n        chain: bool = False,\n        result_callback: t.Callable[..., t.Any] | None = None,\n        **kwargs: t.Any,\n    ) -> None:\n>       super().__init__(name, **kwargs)\nE       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'\n\nsrc/click/core.py:1743: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "::test_default_command_in_to_info_dict",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.004832235998037504,
+                "start": 1796481911.5525904,
+                "stop": 1796481911.6595464,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py",
+                "trace": "runner = <click.testing.CliRunner object at 0x7fc664222570>\n\n    def test_default_command_in_to_info_dict(runner):\n>       @click.group(default_command=\"run\")\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:87: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/click/decorators.py:248: in decorator\n    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <[AttributeError(\"'Group' object has no attribute 'name'\") raised in repr()] Group object at 0x7fc6642228a0>\nname = 'cli-def', commands = None, invoke_without_command = False\nno_args_is_help = None, subcommand_metavar = None, chain = False\nresult_callback = None\nkwargs = {'callback': <function test_default_command_in_to_info_dict.<locals>.cli_def at 0x7fc66422b4c0>, 'default_command': 'run', 'help': None, 'params': []}\n\n    def __init__(\n        self,\n        name: str | None = None,\n        commands: cabc.MutableMapping[str, Command]\n        | cabc.Sequence[Command]\n        | None = None,\n        invoke_without_command: bool = False,\n        no_args_is_help: bool | None = None,\n        subcommand_metavar: str | None = None,\n        chain: bool = False,\n        result_callback: t.Callable[..., t.Any] | None = None,\n        **kwargs: t.Any,\n    ) -> None:\n>       super().__init__(name, **kwargs)\nE       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'\n\nsrc/click/core.py:1743: TypeError",
+                "message": "The test failed in the call phase"
+            }
+        ]
+    }
+}

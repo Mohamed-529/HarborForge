@@ -1,0 +1,1720 @@
+{
+  "generated_at": "2026-12-05T14:51:27.527630+00:00",
+  "harbor_version": "0.25.0",
+  "target_repository": "pallets/click",
+  "base_tag": "8.5.1",
+  "base_commit_sha": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "summary": {
+    "total_tasks": 8,
+    "fully_verified_tasks": 8,
+    "gate0_harbor_lint_pass": "8/8",
+    "gate0_zero_leakage_pass": "8/8",
+    "gate0_upstream_absent_pass": "8/8",
+    "mean_spec_completeness_score": 100.0,
+    "gate1_fail_to_pass_nop": "8/8",
+    "gate2_oracle_pass": "8/8",
+    "gate25_mutation_pass": "8/8",
+    "total_mutants_evaluated": 45,
+    "total_mutants_killed": 44,
+    "mean_mutation_kill_rate": 0.9778,
+    "total_f2p_tests": 36,
+    "total_p2p_tests": 115,
+    "nop_p2p_passed": 115,
+    "total_ctrf_tests": 151,
+    "oracle_ctrf_passed": 151,
+    "gate3_baseline_completed": "8/8",
+    "gate3_baseline_pass_rate": 0.125,
+    "gate3_baseline_solved": "1/8"
+  },
+  "archetype_distribution": {
+    "option_and_param_rules": 2,
+    "parser_and_group_rules": 2,
+    "validation_and_type_ux": 2,
+    "formatting_and_output_layout": 2
+  },
+  "difficulty_distribution": {
+    "easy": 3,
+    "medium": 2,
+    "hard": 3
+  },
+  "failure_taxonomy": {
+    "Syntax/Import Error": 3,
+    "Contract Mismatch": 3,
+    "Edge-Case Regression": 1,
+    "Partial Fix": 0
+  },
+  "pass_at_1_matrix": [
+    {
+      "agent": "Oracle (solve.sh)",
+      "type": "reference",
+      "solved": 8,
+      "total": 8,
+      "pass_at_1": 1.0,
+      "ctrf_passed": 151,
+      "ctrf_total": 151
+    },
+    {
+      "agent": "ClickBaselineAgent (AST Heuristic)",
+      "type": "baseline",
+      "solved": 1,
+      "total": 8,
+      "pass_at_1": 0.125,
+      "ctrf_passed": 119,
+      "ctrf_total": 151
+    },
+    {
+      "agent": "NopAgent (Unpatched 8.5.1)",
+      "type": "null_baseline",
+      "solved": 0,
+      "total": 8,
+      "pass_at_1": 0.0,
+      "ctrf_passed": 115,
+      "ctrf_total": 151
+    }
+  ],
+  "tasks": [
+    {
+      "task_slug": "click-clirunner-json-result",
+      "task_dir": "tasks/click-clirunner-json-result",
+      "base_tag": "8.5.1",
+      "base_commit_sha": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "upstream_absent_verified": true,
+      "archetype": "formatting_and_output_layout",
+      "difficulty": "easy",
+      "category": "feature-development",
+      "ast_complexity_score": 21.8,
+      "cyclomatic_complexity_delta": 5,
+      "cross_file_coupling_score": 0.25,
+      "src_files": [
+        "src/click/testing.py"
+      ],
+      "gate0_harbor_lint_passed": true,
+      "gate0_harbor_lint_findings": [],
+      "gate0_leakage_audit_passed": true,
+      "gate0_leakage_count": 0,
+      "spec_completeness_score": 100.0,
+      "spec_quality": {
+        "completeness_score": 100.0,
+        "grade": "A",
+        "dimension_scores": {
+          "public_api_signature_coverage": 30.0,
+          "parameter_type_coverage": 20.0,
+          "test_contract_alignment": 20.0,
+          "workspace_and_acceptance_clarity": 15.0,
+          "ambiguity_free_prose": 15.0
+        },
+        "covered_public_symbols": [
+          "Result",
+          "Result.json",
+          "Result.output_lines"
+        ],
+        "missing_public_contracts": [],
+        "ambiguity_flags": []
+      },
+      "gate1_fail_to_pass_passed": true,
+      "gate1_metrics": {
+        "gate_name": "gate1_fail_to_pass",
+        "agent": "nop",
+        "job_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate1_nop/click-clirunner-json-result",
+        "exit_code": 0,
+        "elapsed_sec": 93.11,
+        "reward": 0.0,
+        "exception_type": null,
+        "ctrf_total": 14,
+        "ctrf_passed": 10,
+        "ctrf_failed": 4,
+        "f2p_total": 4,
+        "f2p_passed": 0,
+        "f2p_failed": 4,
+        "p2p_total": 10,
+        "p2p_passed": 10,
+        "p2p_failed": 0,
+        "regression_gate_passed": true,
+        "sandbox_telemetry": {},
+        "failure_classification": {
+          "category": "Contract Mismatch",
+          "confidence": 0.93,
+          "reason": "Public API signature or CLI output contract mismatch (AttributeError: 'Result' object has no attribute).",
+          "failed_tests": [
+            "::test_result_json_parses_stdout_ignoring_stderr_noise",
+            "::test_result_json_forwards_json_loads_kwargs",
+            "::test_result_json_raises_descriptive_value_error_on_empty_or_invalid",
+            "::test_result_output_lines_splits_cleanly"
+          ],
+          "regression_broken": false,
+          "agent_edited_files": false
+        }
+      },
+      "gate2_oracle_pass_passed": true,
+      "gate2_metrics": {
+        "gate_name": "gate2_oracle_pass",
+        "agent": "oracle",
+        "job_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate2_oracle/click-clirunner-json-result",
+        "exit_code": 0,
+        "elapsed_sec": 93.44,
+        "reward": 1.0,
+        "exception_type": null,
+        "ctrf_total": 14,
+        "ctrf_passed": 14,
+        "ctrf_failed": 0,
+        "f2p_total": 4,
+        "f2p_passed": 4,
+        "f2p_failed": 0,
+        "p2p_total": 10,
+        "p2p_passed": 10,
+        "p2p_failed": 0,
+        "regression_gate_passed": true,
+        "sandbox_telemetry": {},
+        "failure_classification": {}
+      },
+      "gate25_mutation_passed": true,
+      "gate25_mutation_metrics": {
+        "passed": true,
+        "elapsed_sec": 10.44,
+        "total_mutants": 3,
+        "killed_mutants": 3,
+        "survived_mutants": 0,
+        "mutation_kill_rate": 1.0,
+        "mutants": [
+          {
+            "id": "M1",
+            "file": "src/click/testing.py",
+            "line": 325,
+            "operator": "cond_negate",
+            "description": "Negate `if` condition at src/click/testing.py:325",
+            "killed": true,
+            "failing_test": "/app/src/click/testing.py:277: ValueError: Cannot parse JSON from empty CLI output (exit_code=0)."
+          },
+          {
+            "id": "M2",
+            "file": "src/click/testing.py",
+            "line": 315,
+            "operator": "return_none",
+            "description": "Replace return value with `None` at src/click/testing.py:315",
+            "killed": true,
+            "failing_test": "/tests/test_outputs.py:63: AssertionError: assert None == ['alpha', 'beta', 'gamma']"
+          },
+          {
+            "id": "M3",
+            "file": "src/click/testing.py",
+            "line": 330,
+            "operator": "return_none",
+            "description": "Replace return value with `None` at src/click/testing.py:330",
+            "killed": true,
+            "failing_test": "/tests/test_outputs.py:24: AssertionError: assert None == {'count': 42, 'status': 'ok'}"
+          }
+        ],
+        "error": null
+      },
+      "gate3_benchmark_completed": true,
+      "gate3_metrics": {
+        "gate_name": "gate3_agent_benchmark",
+        "agent": "pipeline.baseline_agent:ClickBaselineAgent",
+        "job_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate3_baseline/click-clirunner-json-result",
+        "exit_code": 0,
+        "elapsed_sec": 51.95,
+        "reward": 1.0,
+        "exception_type": null,
+        "ctrf_total": 14,
+        "ctrf_passed": 14,
+        "ctrf_failed": 0,
+        "f2p_total": 4,
+        "f2p_passed": 4,
+        "f2p_failed": 0,
+        "p2p_total": 10,
+        "p2p_passed": 10,
+        "p2p_failed": 0,
+        "regression_gate_passed": true,
+        "sandbox_telemetry": {
+          "agent_os_user": "agent",
+          "is_non_root": true,
+          "git_commit_count": 1,
+          "zero_git_history_leak": true,
+          "verifier_tests_isolated": true,
+          "mode": "offline-ast-heuristic",
+          "num_steps": 7
+        },
+        "failure_classification": {
+          "category": null,
+          "confidence": 1.0,
+          "reason": "All verifier tests passed (reward=1.0).",
+          "failed_tests": [],
+          "regression_broken": false,
+          "agent_edited_files": true
+        }
+      },
+      "all_gates_verified": true
+    },
+    {
+      "task_slug": "click-deprecated-replacement-guidance",
+      "task_dir": "tasks/click-deprecated-replacement-guidance",
+      "base_tag": "8.5.1",
+      "base_commit_sha": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "upstream_absent_verified": true,
+      "archetype": "validation_and_type_ux",
+      "difficulty": "medium",
+      "category": "feature-development",
+      "ast_complexity_score": 42.55,
+      "cyclomatic_complexity_delta": 6,
+      "cross_file_coupling_score": 17.25,
+      "src_files": [
+        "src/click/core.py"
+      ],
+      "gate0_harbor_lint_passed": true,
+      "gate0_harbor_lint_findings": [],
+      "gate0_leakage_audit_passed": true,
+      "gate0_leakage_count": 0,
+      "spec_completeness_score": 100.0,
+      "spec_quality": {
+        "completeness_score": 100.0,
+        "grade": "A",
+        "dimension_scores": {
+          "public_api_signature_coverage": 30.0,
+          "parameter_type_coverage": 20.0,
+          "test_contract_alignment": 20.0,
+          "workspace_and_acceptance_clarity": 15.0,
+          "ambiguity_free_prose": 15.0
+        },
+        "covered_public_symbols": [
+          "Command",
+          "Command.__init__",
+          "Command.format_help_text",
+          "Command.get_short_help_str",
+          "Command.invoke",
+          "Command.to_info_dict",
+          "Parameter",
+          "Parameter.__init__",
+          "Parameter.handle_parse_result",
+          "Parameter.to_info_dict"
+        ],
+        "missing_public_contracts": [],
+        "ambiguity_flags": []
+      },
+      "gate1_fail_to_pass_passed": true,
+      "gate1_metrics": {
+        "gate_name": "gate1_fail_to_pass",
+        "agent": "nop",
+        "job_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate1_nop/click-deprecated-replacement-guidance",
+        "exit_code": 0,
+        "elapsed_sec": 93.21,
+        "reward": 0.0,
+        "exception_type": null,
+        "ctrf_total": 19,
+        "ctrf_passed": 15,
+        "ctrf_failed": 4,
+        "f2p_total": 4,
+        "f2p_passed": 0,
+        "f2p_failed": 4,
+        "p2p_total": 15,
+        "p2p_passed": 15,
+        "p2p_failed": 0,
+        "regression_gate_passed": true,
+        "sandbox_telemetry": {},
+        "failure_classification": {
+          "category": "Syntax/Import Error",
+          "confidence": 0.95,
+          "reason": "Detected import/syntax/export error: AttributeError:\n            pass",
+          "failed_tests": [
+            "::test_deprecated_command_replacement_warning_and_help",
+            "::test_deprecated_option_replacement_with_custom_reason",
+            "::test_deprecated_without_replacement_preserves_existing_format",
+            "::test_replacement_exposed_in_to_info_dict"
+          ],
+          "regression_broken": false,
+          "agent_edited_files": false
+        }
+      },
+      "gate2_oracle_pass_passed": true,
+      "gate2_metrics": {
+        "gate_name": "gate2_oracle_pass",
+        "agent": "oracle",
+        "job_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate2_oracle/click-deprecated-replacement-guidance",
+        "exit_code": 0,
+        "elapsed_sec": 93.81,
+        "reward": 1.0,
+        "exception_type": null,
+        "ctrf_total": 19,
+        "ctrf_passed": 19,
+        "ctrf_failed": 0,
+        "f2p_total": 4,
+        "f2p_passed": 4,
+        "f2p_failed": 0,
+        "p2p_total": 15,
+        "p2p_passed": 15,
+        "p2p_failed": 0,
+        "regression_gate_passed": true,
+        "sandbox_telemetry": {},
+        "failure_classification": {}
+      },
+      "gate25_mutation_passed": true,
+      "gate25_mutation_metrics": {
+        "passed": true,
+        "elapsed_sec": 15.63,
+        "total_mutants": 6,
+        "killed_mutants": 6,
+        "survived_mutants": 0,
+        "mutation_kill_rate": 1.0,
+        "mutants": [
+          {
+            "id": "M1",
+            "file": "src/click/core.py",
+            "line": 113,
+            "operator": "cond_negate",
+            "description": "Negate `if` condition at src/click/core.py:113",
+            "killed": true,
+            "failing_test": "/tests/test_outputs.py:30: AssertionError: assert 1 == 0"
+          },
+          {
+            "id": "M2",
+            "file": "src/click/core.py",
+            "line": 118,
+            "operator": "return_none",
+            "description": "Replace return value with `None` at src/click/core.py:118",
+            "killed": true,
+            "failing_test": "FAILED ::test_deprecated_command_replacement_warning_and_help - assert \"(DEPR..."
+          },
+          {
+            "id": "M3",
+            "file": "src/click/core.py",
+            "line": 1105,
+            "operator": "cmp_flip",
+            "description": "Flip comparison `self.replacement is not None` at src/click/core.py:1105",
+            "killed": true,
+            "failing_test": "/tests/test_outputs.py:78: KeyError: 'replacement'"
+          },
+          {
+            "id": "M4",
+            "file": "src/click/core.py",
+            "line": 115,
+            "operator": "cond_negate",
+            "description": "Negate `if` condition at src/click/core.py:115",
+            "killed": true,
+            "failing_test": "FAILED ::test_deprecated_command_replacement_warning_and_help - assert \"(DEPR..."
+          },
+          {
+            "id": "M5",
+            "file": "src/click/core.py",
+            "line": 117,
+            "operator": "cond_negate",
+            "description": "Negate `if` condition at src/click/core.py:117",
+            "killed": true,
+            "failing_test": "FAILED ::test_deprecated_command_replacement_warning_and_help - assert \"(DEPR..."
+          },
+          {
+            "id": "M6",
+            "file": "src/click/core.py",
+            "line": 129,
+            "operator": "cond_negate",
+            "description": "Negate `if` condition at src/click/core.py:129",
+            "killed": true,
+            "failing_test": "/tests/test_outputs.py:26: AssertionError: assert 1 == 0"
+          }
+        ],
+        "error": null
+      },
+      "gate3_benchmark_completed": true,
+      "gate3_metrics": {
+        "gate_name": "gate3_agent_benchmark",
+        "agent": "pipeline.baseline_agent:ClickBaselineAgent",
+        "job_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate3_baseline/click-deprecated-replacement-guidance",
+        "exit_code": 0,
+        "elapsed_sec": 88.03,
+        "reward": 0.0,
+        "exception_type": null,
+        "ctrf_total": 19,
+        "ctrf_passed": 15,
+        "ctrf_failed": 4,
+        "f2p_total": 4,
+        "f2p_passed": 0,
+        "f2p_failed": 4,
+        "p2p_total": 15,
+        "p2p_passed": 15,
+        "p2p_failed": 0,
+        "regression_gate_passed": true,
+        "sandbox_telemetry": {
+          "agent_os_user": "agent",
+          "is_non_root": true,
+          "git_commit_count": 1,
+          "zero_git_history_leak": true,
+          "verifier_tests_isolated": true,
+          "mode": "offline-ast-heuristic",
+          "num_steps": 7
+        },
+        "failure_classification": {
+          "category": "Syntax/Import Error",
+          "confidence": 0.95,
+          "reason": "Detected import/syntax/export error: AttributeError:\n            pass",
+          "failed_tests": [
+            "::test_deprecated_command_replacement_warning_and_help",
+            "::test_deprecated_option_replacement_with_custom_reason",
+            "::test_deprecated_without_replacement_preserves_existing_format",
+            "::test_replacement_exposed_in_to_info_dict"
+          ],
+          "regression_broken": false,
+          "agent_edited_files": false
+        }
+      },
+      "all_gates_verified": true
+    },
+    {
+      "task_slug": "click-group-command-aliases",
+      "task_dir": "tasks/click-group-command-aliases",
+      "base_tag": "8.5.1",
+      "base_commit_sha": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "upstream_absent_verified": true,
+      "archetype": "parser_and_group_rules",
+      "difficulty": "easy",
+      "category": "feature-development",
+      "ast_complexity_score": 38.05,
+      "cyclomatic_complexity_delta": 7,
+      "cross_file_coupling_score": 17.25,
+      "src_files": [
+        "src/click/core.py"
+      ],
+      "gate0_harbor_lint_passed": true,
+      "gate0_harbor_lint_findings": [],
+      "gate0_leakage_audit_passed": true,
+      "gate0_leakage_count": 0,
+      "spec_completeness_score": 100.0,
+      "spec_quality": {
+        "completeness_score": 100.0,
+        "grade": "A",
+        "dimension_scores": {
+          "public_api_signature_coverage": 30.0,
+          "parameter_type_coverage": 20.0,
+          "test_contract_alignment": 20.0,
+          "workspace_and_acceptance_clarity": 15.0,
+          "ambiguity_free_prose": 15.0
+        },
+        "covered_public_symbols": [
+          "Command",
+          "Command.__init__",
+          "Command.to_info_dict",
+          "Group",
+          "Group.format_commands",
+          "Group.get_command",
+          "Group.resolve_command"
+        ],
+        "missing_public_contracts": [],
+        "ambiguity_flags": []
+      },
+      "gate1_fail_to_pass_passed": true,
+      "gate1_metrics": {
+        "gate_name": "gate1_fail_to_pass",
+        "agent": "nop",
+        "job_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate1_nop/click-group-command-aliases",
+        "exit_code": 0,
+        "elapsed_sec": 79.64,
+        "reward": 0.0,
+        "exception_type": null,
+        "ctrf_total": 20,
+        "ctrf_passed": 15,
+        "ctrf_failed": 5,
+        "f2p_total": 5,
+        "f2p_passed": 0,
+        "f2p_failed": 5,
+        "p2p_total": 15,
+        "p2p_passed": 15,
+        "p2p_failed": 0,
+        "regression_gate_passed": true,
+        "sandbox_telemetry": {},
+        "failure_classification": {
+          "category": "Syntax/Import Error",
+          "confidence": 0.95,
+          "reason": "Detected import/syntax/export error: AttributeError:\n            pass",
+          "failed_tests": [
+            "::test_group_dispatches_subcommand_by_alias",
+            "::test_group_resolves_canonical_name_for_alias",
+            "::test_primary_command_name_takes_precedence_over_alias",
+            "::test_group_help_renders_aliases_and_list_commands_stays_canonical",
+            "::test_command_to_info_dict_exposes_aliases_when_present"
+          ],
+          "regression_broken": false,
+          "agent_edited_files": false
+        }
+      },
+      "gate2_oracle_pass_passed": true,
+      "gate2_metrics": {
+        "gate_name": "gate2_oracle_pass",
+        "agent": "oracle",
+        "job_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate2_oracle/click-group-command-aliases",
+        "exit_code": 0,
+        "elapsed_sec": 73.7,
+        "reward": 1.0,
+        "exception_type": null,
+        "ctrf_total": 20,
+        "ctrf_passed": 20,
+        "ctrf_failed": 0,
+        "f2p_total": 5,
+        "f2p_passed": 5,
+        "f2p_failed": 0,
+        "p2p_total": 15,
+        "p2p_passed": 15,
+        "p2p_failed": 0,
+        "regression_gate_passed": true,
+        "sandbox_telemetry": {},
+        "failure_classification": {}
+      },
+      "gate25_mutation_passed": true,
+      "gate25_mutation_metrics": {
+        "passed": true,
+        "elapsed_sec": 8.73,
+        "total_mutants": 6,
+        "killed_mutants": 6,
+        "survived_mutants": 0,
+        "mutation_kill_rate": 1.0,
+        "mutants": [
+          {
+            "id": "M1",
+            "file": "src/click/core.py",
+            "line": 1966,
+            "operator": "cond_negate",
+            "description": "Negate `if` condition at src/click/core.py:1966",
+            "killed": true,
+            "failing_test": "FAILED ::test_group_dispatches_subcommand_by_alias - assert 2 == 0"
+          },
+          {
+            "id": "M2",
+            "file": "src/click/core.py",
+            "line": 1083,
+            "operator": "return_none",
+            "description": "Replace return value with `None` at src/click/core.py:1083",
+            "killed": true,
+            "failing_test": "/tests/test_outputs.py:98: TypeError: 'NoneType' object is not subscriptable"
+          },
+          {
+            "id": "M3",
+            "file": "src/click/core.py",
+            "line": 1966,
+            "operator": "cmp_flip",
+            "description": "Flip comparison `cmd_name in self.commands` at src/click/core.py:1966",
+            "killed": true,
+            "failing_test": "FAILED ::test_group_dispatches_subcommand_by_alias - assert 2 == 0"
+          },
+          {
+            "id": "M4",
+            "file": "src/click/core.py",
+            "line": 2129,
+            "operator": "bool_op_swap",
+            "description": "Swap boolean operator (`and`/`or`) at src/click/core.py:2129",
+            "killed": true,
+            "failing_test": "/tests/test_outputs.py:45: AssertionError: assert 'ls' == 'list-items'"
+          },
+          {
+            "id": "M5",
+            "file": "src/click/core.py",
+            "line": 1967,
+            "operator": "return_none",
+            "description": "Replace return value with `None` at src/click/core.py:1967",
+            "killed": true,
+            "failing_test": "FAILED ::test_group_dispatches_subcommand_by_alias - assert 2 == 0"
+          },
+          {
+            "id": "M6",
+            "file": "src/click/core.py",
+            "line": 1969,
+            "operator": "cond_negate",
+            "description": "Negate `if` condition at src/click/core.py:1969",
+            "killed": true,
+            "failing_test": "FAILED ::test_group_dispatches_subcommand_by_alias - assert 2 == 0"
+          }
+        ],
+        "error": null
+      },
+      "gate3_benchmark_completed": true,
+      "gate3_metrics": {
+        "gate_name": "gate3_agent_benchmark",
+        "agent": "pipeline.baseline_agent:ClickBaselineAgent",
+        "job_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate3_baseline/click-group-command-aliases",
+        "exit_code": 0,
+        "elapsed_sec": 72.77,
+        "reward": 0.0,
+        "exception_type": null,
+        "ctrf_total": 20,
+        "ctrf_passed": 15,
+        "ctrf_failed": 5,
+        "f2p_total": 5,
+        "f2p_passed": 0,
+        "f2p_failed": 5,
+        "p2p_total": 15,
+        "p2p_passed": 15,
+        "p2p_failed": 0,
+        "regression_gate_passed": true,
+        "sandbox_telemetry": {
+          "agent_os_user": "agent",
+          "is_non_root": true,
+          "git_commit_count": 1,
+          "zero_git_history_leak": true,
+          "verifier_tests_isolated": true,
+          "mode": "offline-ast-heuristic",
+          "num_steps": 7
+        },
+        "failure_classification": {
+          "category": "Syntax/Import Error",
+          "confidence": 0.95,
+          "reason": "Detected import/syntax/export error: AttributeError:\n            pass",
+          "failed_tests": [
+            "::test_group_dispatches_subcommand_by_alias",
+            "::test_group_resolves_canonical_name_for_alias",
+            "::test_primary_command_name_takes_precedence_over_alias",
+            "::test_group_help_renders_aliases_and_list_commands_stays_canonical",
+            "::test_command_to_info_dict_exposes_aliases_when_present"
+          ],
+          "regression_broken": false,
+          "agent_edited_files": false
+        }
+      },
+      "all_gates_verified": true
+    },
+    {
+      "task_slug": "click-group-default-command",
+      "task_dir": "tasks/click-group-default-command",
+      "base_tag": "8.5.1",
+      "base_commit_sha": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "upstream_absent_verified": true,
+      "archetype": "parser_and_group_rules",
+      "difficulty": "easy",
+      "category": "feature-development",
+      "ast_complexity_score": 34.1,
+      "cyclomatic_complexity_delta": 6,
+      "cross_file_coupling_score": 17.25,
+      "src_files": [
+        "src/click/core.py"
+      ],
+      "gate0_harbor_lint_passed": true,
+      "gate0_harbor_lint_findings": [],
+      "gate0_leakage_audit_passed": true,
+      "gate0_leakage_count": 0,
+      "spec_completeness_score": 100.0,
+      "spec_quality": {
+        "completeness_score": 100.0,
+        "grade": "A",
+        "dimension_scores": {
+          "public_api_signature_coverage": 30.0,
+          "parameter_type_coverage": 20.0,
+          "test_contract_alignment": 20.0,
+          "workspace_and_acceptance_clarity": 15.0,
+          "ambiguity_free_prose": 15.0
+        },
+        "covered_public_symbols": [
+          "Group",
+          "Group.__init__",
+          "Group.invoke",
+          "Group.resolve_command",
+          "Group.to_info_dict"
+        ],
+        "missing_public_contracts": [],
+        "ambiguity_flags": []
+      },
+      "gate1_fail_to_pass_passed": true,
+      "gate1_metrics": {
+        "gate_name": "gate1_fail_to_pass",
+        "agent": "nop",
+        "job_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate1_nop/click-group-default-command",
+        "exit_code": 0,
+        "elapsed_sec": 93.09,
+        "reward": 0.0,
+        "exception_type": null,
+        "ctrf_total": 20,
+        "ctrf_passed": 15,
+        "ctrf_failed": 5,
+        "f2p_total": 5,
+        "f2p_passed": 0,
+        "f2p_failed": 5,
+        "p2p_total": 15,
+        "p2p_passed": 15,
+        "p2p_failed": 0,
+        "regression_gate_passed": true,
+        "sandbox_telemetry": {},
+        "failure_classification": {
+          "category": "Contract Mismatch",
+          "confidence": 0.93,
+          "reason": "Public API signature or CLI output contract mismatch (TypeError: Command.__init__() got an unexpected keyword argument).",
+          "failed_tests": [
+            "::test_default_command_runs_when_no_subcommand_given",
+            "::test_default_command_forwards_unmatched_positional_args",
+            "::test_default_command_preserves_group_help",
+            "::test_invalid_default_command_raises_no_such_command",
+            "::test_default_command_in_to_info_dict"
+          ],
+          "regression_broken": false,
+          "agent_edited_files": false
+        }
+      },
+      "gate2_oracle_pass_passed": true,
+      "gate2_metrics": {
+        "gate_name": "gate2_oracle_pass",
+        "agent": "oracle",
+        "job_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate2_oracle/click-group-default-command",
+        "exit_code": 0,
+        "elapsed_sec": 94.31,
+        "reward": 1.0,
+        "exception_type": null,
+        "ctrf_total": 20,
+        "ctrf_passed": 20,
+        "ctrf_failed": 0,
+        "f2p_total": 5,
+        "f2p_passed": 5,
+        "f2p_failed": 0,
+        "p2p_total": 15,
+        "p2p_passed": 15,
+        "p2p_failed": 0,
+        "regression_gate_passed": true,
+        "sandbox_telemetry": {},
+        "failure_classification": {}
+      },
+      "gate25_mutation_passed": true,
+      "gate25_mutation_metrics": {
+        "passed": true,
+        "elapsed_sec": 15.66,
+        "total_mutants": 6,
+        "killed_mutants": 5,
+        "survived_mutants": 1,
+        "mutation_kill_rate": 0.8333,
+        "mutants": [
+          {
+            "id": "M1",
+            "file": "src/click/core.py",
+            "line": 1755,
+            "operator": "cond_negate",
+            "description": "Negate `if` condition at src/click/core.py:1755",
+            "killed": false,
+            "failing_test": ""
+          },
+          {
+            "id": "M2",
+            "file": "src/click/core.py",
+            "line": 2119,
+            "operator": "return_none",
+            "description": "Replace return value with `None` at src/click/core.py:2119",
+            "killed": true,
+            "failing_test": "/tests/test_outputs.py:49: AssertionError: assert 1 == 0"
+          },
+          {
+            "id": "M3",
+            "file": "src/click/core.py",
+            "line": 1756,
+            "operator": "cmp_flip",
+            "description": "Flip comparison `default_command is None` at src/click/core.py:1756",
+            "killed": true,
+            "failing_test": "FAILED ::test_default_command_runs_when_no_subcommand_given - assert 2 == 0"
+          },
+          {
+            "id": "M4",
+            "file": "src/click/core.py",
+            "line": 1756,
+            "operator": "bool_op_swap",
+            "description": "Swap boolean operator (`and`/`or`) at src/click/core.py:1756",
+            "killed": true,
+            "failing_test": "FAILED ::test_default_command_runs_when_no_subcommand_given - assert 2 == 0"
+          },
+          {
+            "id": "M5",
+            "file": "src/click/core.py",
+            "line": 1803,
+            "operator": "cond_negate",
+            "description": "Negate `if` condition at src/click/core.py:1803",
+            "killed": true,
+            "failing_test": "/tests/test_outputs.py:95: KeyError: 'default_command'"
+          },
+          {
+            "id": "M6",
+            "file": "src/click/core.py",
+            "line": 2030,
+            "operator": "cond_negate",
+            "description": "Negate `if` condition at src/click/core.py:2030",
+            "killed": true,
+            "failing_test": "/tests/test_outputs.py:30: AssertionError: assert 1 == 0"
+          }
+        ],
+        "error": null
+      },
+      "gate3_benchmark_completed": true,
+      "gate3_metrics": {
+        "gate_name": "gate3_agent_benchmark",
+        "agent": "pipeline.baseline_agent:ClickBaselineAgent",
+        "job_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate3_baseline/click-group-default-command",
+        "exit_code": 0,
+        "elapsed_sec": 87.11,
+        "reward": 0.0,
+        "exception_type": null,
+        "ctrf_total": 20,
+        "ctrf_passed": 15,
+        "ctrf_failed": 5,
+        "f2p_total": 5,
+        "f2p_passed": 0,
+        "f2p_failed": 5,
+        "p2p_total": 15,
+        "p2p_passed": 15,
+        "p2p_failed": 0,
+        "regression_gate_passed": true,
+        "sandbox_telemetry": {
+          "agent_os_user": "agent",
+          "is_non_root": true,
+          "git_commit_count": 1,
+          "zero_git_history_leak": true,
+          "verifier_tests_isolated": true,
+          "mode": "offline-ast-heuristic",
+          "num_steps": 7
+        },
+        "failure_classification": {
+          "category": "Contract Mismatch",
+          "confidence": 0.93,
+          "reason": "Public API signature or CLI output contract mismatch (TypeError: Command.__init__() got an unexpected keyword argument).",
+          "failed_tests": [
+            "::test_default_command_runs_when_no_subcommand_given",
+            "::test_default_command_forwards_unmatched_positional_args",
+            "::test_default_command_preserves_group_help",
+            "::test_invalid_default_command_raises_no_such_command",
+            "::test_default_command_in_to_info_dict"
+          ],
+          "regression_broken": false,
+          "agent_edited_files": false
+        }
+      },
+      "all_gates_verified": true
+    },
+    {
+      "task_slug": "click-help-format-json",
+      "task_dir": "tasks/click-help-format-json",
+      "base_tag": "8.5.1",
+      "base_commit_sha": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "upstream_absent_verified": true,
+      "archetype": "formatting_and_output_layout",
+      "difficulty": "hard",
+      "category": "feature-development",
+      "ast_complexity_score": 47.15,
+      "cyclomatic_complexity_delta": 14,
+      "cross_file_coupling_score": 20.0,
+      "src_files": [
+        "src/click/core.py",
+        "src/click/decorators.py"
+      ],
+      "gate0_harbor_lint_passed": true,
+      "gate0_harbor_lint_findings": [],
+      "gate0_leakage_audit_passed": true,
+      "gate0_leakage_count": 0,
+      "spec_completeness_score": 100.0,
+      "spec_quality": {
+        "completeness_score": 100.0,
+        "grade": "A",
+        "dimension_scores": {
+          "public_api_signature_coverage": 30.0,
+          "parameter_type_coverage": 20.0,
+          "test_contract_alignment": 20.0,
+          "workspace_and_acceptance_clarity": 15.0,
+          "ambiguity_free_prose": 15.0
+        },
+        "covered_public_symbols": [
+          "Command",
+          "Command.__init__",
+          "Command.get_help_json_option",
+          "Command.get_help_json_option_names",
+          "Command.get_params",
+          "Context",
+          "Context.__init__",
+          "help_json_option"
+        ],
+        "missing_public_contracts": [],
+        "ambiguity_flags": []
+      },
+      "gate1_fail_to_pass_passed": true,
+      "gate1_metrics": {
+        "gate_name": "gate1_fail_to_pass",
+        "agent": "nop",
+        "job_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate1_nop/click-help-format-json",
+        "exit_code": 0,
+        "elapsed_sec": 76.13,
+        "reward": 0.0,
+        "exception_type": null,
+        "ctrf_total": 19,
+        "ctrf_passed": 15,
+        "ctrf_failed": 4,
+        "f2p_total": 4,
+        "f2p_passed": 0,
+        "f2p_failed": 4,
+        "p2p_total": 15,
+        "p2p_passed": 15,
+        "p2p_failed": 0,
+        "regression_gate_passed": true,
+        "sandbox_telemetry": {},
+        "failure_classification": {
+          "category": "Edge-Case Regression",
+          "confidence": 0.86,
+          "reason": "4 behavioral/edge-case test assertion(s) failed (agent_edited=False).",
+          "failed_tests": [
+            "::test_help_json_outputs_valid_command_schema",
+            "::test_help_json_works_on_groups_and_inherits_to_subcommands",
+            "::test_help_json_listed_in_standard_help_output",
+            "::test_help_json_disabled_by_default_and_respects_user_flag_override"
+          ],
+          "regression_broken": false,
+          "agent_edited_files": false
+        }
+      },
+      "gate2_oracle_pass_passed": true,
+      "gate2_metrics": {
+        "gate_name": "gate2_oracle_pass",
+        "agent": "oracle",
+        "job_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate2_oracle/click-help-format-json",
+        "exit_code": 0,
+        "elapsed_sec": 72.88,
+        "reward": 1.0,
+        "exception_type": null,
+        "ctrf_total": 19,
+        "ctrf_passed": 19,
+        "ctrf_failed": 0,
+        "f2p_total": 4,
+        "f2p_passed": 4,
+        "f2p_failed": 0,
+        "p2p_total": 15,
+        "p2p_passed": 15,
+        "p2p_failed": 0,
+        "regression_gate_passed": true,
+        "sandbox_telemetry": {},
+        "failure_classification": {}
+      },
+      "gate25_mutation_passed": true,
+      "gate25_mutation_metrics": {
+        "passed": true,
+        "elapsed_sec": 8.92,
+        "total_mutants": 6,
+        "killed_mutants": 6,
+        "survived_mutants": 0,
+        "mutation_kill_rate": 1.0,
+        "mutants": [
+          {
+            "id": "M1",
+            "file": "src/click/core.py",
+            "line": 467,
+            "operator": "cond_negate",
+            "description": "Negate `if` condition at src/click/core.py:467",
+            "killed": true,
+            "failing_test": "FAILED ::test_help_json_outputs_valid_command_schema - assert 2 == 0"
+          },
+          {
+            "id": "M2",
+            "file": "src/click/core.py",
+            "line": 1248,
+            "operator": "return_none",
+            "description": "Replace return value with `None` at src/click/core.py:1248",
+            "killed": true,
+            "failing_test": "FAILED ::test_help_json_outputs_valid_command_schema - assert 2 == 0"
+          },
+          {
+            "id": "M3",
+            "file": "src/click/core.py",
+            "line": 467,
+            "operator": "cmp_flip",
+            "description": "Flip comparison `help_json_option_names is None` at src/click/core.py:467",
+            "killed": true,
+            "failing_test": "FAILED ::test_help_json_outputs_valid_command_schema - assert 2 == 0"
+          },
+          {
+            "id": "M4",
+            "file": "src/click/decorators.py",
+            "line": 640,
+            "operator": "bool_const_flip",
+            "description": "Flip boolean literal `True` -> `False` at src/click/decorators.py:640",
+            "killed": true,
+            "failing_test": "FAILED ::test_help_json_outputs_valid_command_schema - assert 2 == 0"
+          },
+          {
+            "id": "M5",
+            "file": "src/click/core.py",
+            "line": 1253,
+            "operator": "bool_op_swap",
+            "description": "Swap boolean operator (`and`/`or`) at src/click/core.py:1253",
+            "killed": true,
+            "failing_test": "FAILED ::test_help_json_disabled_by_default_and_respects_user_flag_override"
+          },
+          {
+            "id": "M6",
+            "file": "src/click/core.py",
+            "line": 468,
+            "operator": "cond_negate",
+            "description": "Negate `if` condition at src/click/core.py:468",
+            "killed": true,
+            "failing_test": "FAILED ::test_help_json_works_on_groups_and_inherits_to_subcommands - assert ..."
+          }
+        ],
+        "error": null
+      },
+      "gate3_benchmark_completed": true,
+      "gate3_metrics": {
+        "gate_name": "gate3_agent_benchmark",
+        "agent": "pipeline.baseline_agent:ClickBaselineAgent",
+        "job_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate3_baseline/click-help-format-json",
+        "exit_code": 0,
+        "elapsed_sec": 78.97,
+        "reward": 0.0,
+        "exception_type": null,
+        "ctrf_total": 19,
+        "ctrf_passed": 15,
+        "ctrf_failed": 4,
+        "f2p_total": 4,
+        "f2p_passed": 0,
+        "f2p_failed": 4,
+        "p2p_total": 15,
+        "p2p_passed": 15,
+        "p2p_failed": 0,
+        "regression_gate_passed": true,
+        "sandbox_telemetry": {
+          "agent_os_user": "agent",
+          "is_non_root": true,
+          "git_commit_count": 1,
+          "zero_git_history_leak": true,
+          "verifier_tests_isolated": true,
+          "mode": "offline-ast-heuristic",
+          "num_steps": 7
+        },
+        "failure_classification": {
+          "category": "Edge-Case Regression",
+          "confidence": 0.86,
+          "reason": "4 behavioral/edge-case test assertion(s) failed (agent_edited=False).",
+          "failed_tests": [
+            "::test_help_json_outputs_valid_command_schema",
+            "::test_help_json_works_on_groups_and_inherits_to_subcommands",
+            "::test_help_json_listed_in_standard_help_output",
+            "::test_help_json_disabled_by_default_and_respects_user_flag_override"
+          ],
+          "regression_broken": false,
+          "agent_edited_files": false
+        }
+      },
+      "all_gates_verified": true
+    },
+    {
+      "task_slug": "click-option-mutually-exclusive-groups",
+      "task_dir": "tasks/click-option-mutually-exclusive-groups",
+      "base_tag": "8.5.1",
+      "base_commit_sha": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "upstream_absent_verified": true,
+      "archetype": "option_and_param_rules",
+      "difficulty": "hard",
+      "category": "feature-development",
+      "ast_complexity_score": 44.95,
+      "cyclomatic_complexity_delta": 13,
+      "cross_file_coupling_score": 20.75,
+      "src_files": [
+        "src/click/core.py",
+        "src/click/types.py"
+      ],
+      "gate0_harbor_lint_passed": true,
+      "gate0_harbor_lint_findings": [],
+      "gate0_leakage_audit_passed": true,
+      "gate0_leakage_count": 0,
+      "spec_completeness_score": 100.0,
+      "spec_quality": {
+        "completeness_score": 100.0,
+        "grade": "A",
+        "dimension_scores": {
+          "public_api_signature_coverage": 30.0,
+          "parameter_type_coverage": 20.0,
+          "test_contract_alignment": 20.0,
+          "workspace_and_acceptance_clarity": 15.0,
+          "ambiguity_free_prose": 15.0
+        },
+        "covered_public_symbols": [
+          "Command",
+          "Command.parse_args",
+          "Option",
+          "Option.__init__",
+          "Option.get_help_extra",
+          "Option.get_help_record",
+          "Option.to_info_dict",
+          "OptionHelpExtra"
+        ],
+        "missing_public_contracts": [],
+        "ambiguity_flags": []
+      },
+      "gate1_fail_to_pass_passed": true,
+      "gate1_metrics": {
+        "gate_name": "gate1_fail_to_pass",
+        "agent": "nop",
+        "job_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate1_nop/click-option-mutually-exclusive-groups",
+        "exit_code": 0,
+        "elapsed_sec": 72.01,
+        "reward": 0.0,
+        "exception_type": null,
+        "ctrf_total": 20,
+        "ctrf_passed": 15,
+        "ctrf_failed": 5,
+        "f2p_total": 5,
+        "f2p_passed": 0,
+        "f2p_failed": 5,
+        "p2p_total": 15,
+        "p2p_passed": 15,
+        "p2p_failed": 0,
+        "regression_gate_passed": true,
+        "sandbox_telemetry": {},
+        "failure_classification": {
+          "category": "Contract Mismatch",
+          "confidence": 0.93,
+          "reason": "Public API signature or CLI output contract mismatch (TypeError: Parameter.__init__() got an unexpected keyword argument).",
+          "failed_tests": [
+            "::test_exclusive_group_rejects_conflicting_cli_options",
+            "::test_exclusive_group_allows_single_option_or_none",
+            "::test_exclusive_group_ignores_default_values",
+            "::test_different_exclusive_groups_do_not_conflict",
+            "::test_exclusive_group_help_and_info_dict"
+          ],
+          "regression_broken": false,
+          "agent_edited_files": false
+        }
+      },
+      "gate2_oracle_pass_passed": true,
+      "gate2_metrics": {
+        "gate_name": "gate2_oracle_pass",
+        "agent": "oracle",
+        "job_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate2_oracle/click-option-mutually-exclusive-groups",
+        "exit_code": 0,
+        "elapsed_sec": 74.46,
+        "reward": 1.0,
+        "exception_type": null,
+        "ctrf_total": 20,
+        "ctrf_passed": 20,
+        "ctrf_failed": 0,
+        "f2p_total": 5,
+        "f2p_passed": 5,
+        "f2p_failed": 0,
+        "p2p_total": 15,
+        "p2p_passed": 15,
+        "p2p_failed": 0,
+        "regression_gate_passed": true,
+        "sandbox_telemetry": {},
+        "failure_classification": {}
+      },
+      "gate25_mutation_passed": true,
+      "gate25_mutation_metrics": {
+        "passed": true,
+        "elapsed_sec": 11.01,
+        "total_mutants": 6,
+        "killed_mutants": 6,
+        "survived_mutants": 0,
+        "mutation_kill_rate": 1.0,
+        "mutants": [
+          {
+            "id": "M1",
+            "file": "src/click/core.py",
+            "line": 1387,
+            "operator": "cond_negate",
+            "description": "Negate `if` condition at src/click/core.py:1387",
+            "killed": true,
+            "failing_test": "FAILED ::test_exclusive_group_rejects_conflicting_cli_options - assert 0 == 2"
+          },
+          {
+            "id": "M2",
+            "file": "src/click/core.py",
+            "line": 1392,
+            "operator": "cmp_flip",
+            "description": "Flip comparison `param.exclusive_group is not None` at src/click/core.py:1392",
+            "killed": true,
+            "failing_test": "FAILED ::test_exclusive_group_rejects_conflicting_cli_options - assert 0 == 2"
+          },
+          {
+            "id": "M3",
+            "file": "src/click/core.py",
+            "line": 1391,
+            "operator": "bool_op_swap",
+            "description": "Swap boolean operator (`and`/`or`) at src/click/core.py:1391",
+            "killed": true,
+            "failing_test": "FAILED ::test_exclusive_group_allows_single_option_or_none - assert 2 == 0"
+          },
+          {
+            "id": "M4",
+            "file": "src/click/core.py",
+            "line": 1390,
+            "operator": "cond_negate",
+            "description": "Negate `if` condition at src/click/core.py:1390",
+            "killed": true,
+            "failing_test": "FAILED ::test_exclusive_group_rejects_conflicting_cli_options - assert 0 == 2"
+          },
+          {
+            "id": "M5",
+            "file": "src/click/core.py",
+            "line": 1393,
+            "operator": "cmp_flip",
+            "description": "Flip comparison `param.name is not None` at src/click/core.py:1393",
+            "killed": true,
+            "failing_test": "FAILED ::test_exclusive_group_rejects_conflicting_cli_options - assert 0 == 2"
+          },
+          {
+            "id": "M6",
+            "file": "src/click/core.py",
+            "line": 1394,
+            "operator": "cmp_flip",
+            "description": "Flip comparison `ctx.get_parameter_source(param.name) == Param` at src/click/core.py:1394",
+            "killed": true,
+            "failing_test": "FAILED ::test_exclusive_group_rejects_conflicting_cli_options - assert 0 == 2"
+          }
+        ],
+        "error": null
+      },
+      "gate3_benchmark_completed": true,
+      "gate3_metrics": {
+        "gate_name": "gate3_agent_benchmark",
+        "agent": "pipeline.baseline_agent:ClickBaselineAgent",
+        "job_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate3_baseline/click-option-mutually-exclusive-groups",
+        "exit_code": 0,
+        "elapsed_sec": 72.02,
+        "reward": 0.0,
+        "exception_type": null,
+        "ctrf_total": 20,
+        "ctrf_passed": 15,
+        "ctrf_failed": 5,
+        "f2p_total": 5,
+        "f2p_passed": 0,
+        "f2p_failed": 5,
+        "p2p_total": 15,
+        "p2p_passed": 15,
+        "p2p_failed": 0,
+        "regression_gate_passed": true,
+        "sandbox_telemetry": {
+          "agent_os_user": "agent",
+          "is_non_root": true,
+          "git_commit_count": 1,
+          "zero_git_history_leak": true,
+          "verifier_tests_isolated": true,
+          "mode": "offline-ast-heuristic",
+          "num_steps": 7
+        },
+        "failure_classification": {
+          "category": "Contract Mismatch",
+          "confidence": 0.93,
+          "reason": "Public API signature or CLI output contract mismatch (TypeError: Parameter.__init__() got an unexpected keyword argument).",
+          "failed_tests": [
+            "::test_exclusive_group_rejects_conflicting_cli_options",
+            "::test_exclusive_group_allows_single_option_or_none",
+            "::test_exclusive_group_ignores_default_values",
+            "::test_different_exclusive_groups_do_not_conflict",
+            "::test_exclusive_group_help_and_info_dict"
+          ],
+          "regression_broken": false,
+          "agent_edited_files": false
+        }
+      },
+      "all_gates_verified": true
+    },
+    {
+      "task_slug": "click-option-requires-dependencies",
+      "task_dir": "tasks/click-option-requires-dependencies",
+      "base_tag": "8.5.1",
+      "base_commit_sha": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "upstream_absent_verified": true,
+      "archetype": "option_and_param_rules",
+      "difficulty": "hard",
+      "category": "feature-development",
+      "ast_complexity_score": 46.9,
+      "cyclomatic_complexity_delta": 20,
+      "cross_file_coupling_score": 20.75,
+      "src_files": [
+        "src/click/core.py",
+        "src/click/types.py"
+      ],
+      "gate0_harbor_lint_passed": true,
+      "gate0_harbor_lint_findings": [],
+      "gate0_leakage_audit_passed": true,
+      "gate0_leakage_count": 0,
+      "spec_completeness_score": 100.0,
+      "spec_quality": {
+        "completeness_score": 100.0,
+        "grade": "A",
+        "dimension_scores": {
+          "public_api_signature_coverage": 30.0,
+          "parameter_type_coverage": 20.0,
+          "test_contract_alignment": 20.0,
+          "workspace_and_acceptance_clarity": 15.0,
+          "ambiguity_free_prose": 15.0
+        },
+        "covered_public_symbols": [
+          "Command",
+          "Command.parse_args",
+          "Option",
+          "Option.__init__",
+          "Option.get_help_extra",
+          "Option.get_help_record",
+          "Option.to_info_dict",
+          "OptionHelpExtra"
+        ],
+        "missing_public_contracts": [],
+        "ambiguity_flags": []
+      },
+      "gate1_fail_to_pass_passed": true,
+      "gate1_metrics": {
+        "gate_name": "gate1_fail_to_pass",
+        "agent": "nop",
+        "job_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate1_nop/click-option-requires-dependencies",
+        "exit_code": 0,
+        "elapsed_sec": 77.86,
+        "reward": 0.0,
+        "exception_type": null,
+        "ctrf_total": 20,
+        "ctrf_passed": 15,
+        "ctrf_failed": 5,
+        "f2p_total": 5,
+        "f2p_passed": 0,
+        "f2p_failed": 5,
+        "p2p_total": 15,
+        "p2p_passed": 15,
+        "p2p_failed": 0,
+        "regression_gate_passed": true,
+        "sandbox_telemetry": {},
+        "failure_classification": {
+          "category": "Contract Mismatch",
+          "confidence": 0.93,
+          "reason": "Public API signature or CLI output contract mismatch (TypeError: Parameter.__init__() got an unexpected keyword argument).",
+          "failed_tests": [
+            "::test_requires_options_fails_when_dependency_missing",
+            "::test_requires_options_passes_when_dependency_supplied_via_cli_or_env",
+            "::test_requires_options_inactive_when_parent_option_not_passed",
+            "::test_requires_options_multiple_dependencies_and_string_shorthand",
+            "::test_requires_options_help_annotation_and_info_dict"
+          ],
+          "regression_broken": false,
+          "agent_edited_files": false
+        }
+      },
+      "gate2_oracle_pass_passed": true,
+      "gate2_metrics": {
+        "gate_name": "gate2_oracle_pass",
+        "agent": "oracle",
+        "job_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate2_oracle/click-option-requires-dependencies",
+        "exit_code": 0,
+        "elapsed_sec": 81.36,
+        "reward": 1.0,
+        "exception_type": null,
+        "ctrf_total": 20,
+        "ctrf_passed": 20,
+        "ctrf_failed": 0,
+        "f2p_total": 5,
+        "f2p_passed": 5,
+        "f2p_failed": 0,
+        "p2p_total": 15,
+        "p2p_passed": 15,
+        "p2p_failed": 0,
+        "regression_gate_passed": true,
+        "sandbox_telemetry": {},
+        "failure_classification": {}
+      },
+      "gate25_mutation_passed": true,
+      "gate25_mutation_metrics": {
+        "passed": true,
+        "elapsed_sec": 11.13,
+        "total_mutants": 6,
+        "killed_mutants": 6,
+        "survived_mutants": 0,
+        "mutation_kill_rate": 1.0,
+        "mutants": [
+          {
+            "id": "M1",
+            "file": "src/click/core.py",
+            "line": 1387,
+            "operator": "cond_negate",
+            "description": "Negate `if` condition at src/click/core.py:1387",
+            "killed": true,
+            "failing_test": "FAILED ::test_requires_options_fails_when_dependency_missing - assert 0 == 2"
+          },
+          {
+            "id": "M2",
+            "file": "src/click/core.py",
+            "line": 1389,
+            "operator": "cmp_flip",
+            "description": "Flip comparison `p.name is not None` at src/click/core.py:1389",
+            "killed": true,
+            "failing_test": "/tests/test_outputs.py:24: assert \"Option '--tls-cert' requires '--tls-key' to also be provided.\" in \"Usage: serve [OPTIONS]\\nTry 'serve --help' for help.\\n\\nEr"
+          },
+          {
+            "id": "M3",
+            "file": "src/click/core.py",
+            "line": 1392,
+            "operator": "bool_op_swap",
+            "description": "Swap boolean operator (`and`/`or`) at src/click/core.py:1392",
+            "killed": true,
+            "failing_test": "FAILED ::test_requires_options_inactive_when_parent_option_not_passed - asser..."
+          },
+          {
+            "id": "M4",
+            "file": "src/click/core.py",
+            "line": 1391,
+            "operator": "cond_negate",
+            "description": "Negate `if` condition at src/click/core.py:1391",
+            "killed": true,
+            "failing_test": "FAILED ::test_requires_options_fails_when_dependency_missing - assert 0 == 2"
+          },
+          {
+            "id": "M5",
+            "file": "src/click/core.py",
+            "line": 1394,
+            "operator": "cmp_flip",
+            "description": "Flip comparison `param.name is not None` at src/click/core.py:1394",
+            "killed": true,
+            "failing_test": "FAILED ::test_requires_options_fails_when_dependency_missing - assert 0 == 2"
+          },
+          {
+            "id": "M6",
+            "file": "src/click/core.py",
+            "line": 1395,
+            "operator": "cmp_flip",
+            "description": "Flip comparison `ctx.get_parameter_source(param.name) == Param` at src/click/core.py:1395",
+            "killed": true,
+            "failing_test": "FAILED ::test_requires_options_fails_when_dependency_missing - assert 0 == 2"
+          }
+        ],
+        "error": null
+      },
+      "gate3_benchmark_completed": true,
+      "gate3_metrics": {
+        "gate_name": "gate3_agent_benchmark",
+        "agent": "pipeline.baseline_agent:ClickBaselineAgent",
+        "job_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate3_baseline/click-option-requires-dependencies",
+        "exit_code": 0,
+        "elapsed_sec": 68.1,
+        "reward": 0.0,
+        "exception_type": null,
+        "ctrf_total": 20,
+        "ctrf_passed": 15,
+        "ctrf_failed": 5,
+        "f2p_total": 5,
+        "f2p_passed": 0,
+        "f2p_failed": 5,
+        "p2p_total": 15,
+        "p2p_passed": 15,
+        "p2p_failed": 0,
+        "regression_gate_passed": true,
+        "sandbox_telemetry": {
+          "agent_os_user": "agent",
+          "is_non_root": true,
+          "git_commit_count": 1,
+          "zero_git_history_leak": true,
+          "verifier_tests_isolated": true,
+          "mode": "offline-ast-heuristic",
+          "num_steps": 7
+        },
+        "failure_classification": {
+          "category": "Contract Mismatch",
+          "confidence": 0.93,
+          "reason": "Public API signature or CLI output contract mismatch (TypeError: Parameter.__init__() got an unexpected keyword argument).",
+          "failed_tests": [
+            "::test_requires_options_fails_when_dependency_missing",
+            "::test_requires_options_passes_when_dependency_supplied_via_cli_or_env",
+            "::test_requires_options_inactive_when_parent_option_not_passed",
+            "::test_requires_options_multiple_dependencies_and_string_shorthand",
+            "::test_requires_options_help_annotation_and_info_dict"
+          ],
+          "regression_broken": false,
+          "agent_edited_files": false
+        }
+      },
+      "all_gates_verified": true
+    },
+    {
+      "task_slug": "click-regex-param-type",
+      "task_dir": "tasks/click-regex-param-type",
+      "base_tag": "8.5.1",
+      "base_commit_sha": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "upstream_absent_verified": true,
+      "archetype": "validation_and_type_ux",
+      "difficulty": "medium",
+      "category": "feature-development",
+      "ast_complexity_score": 42.1,
+      "cyclomatic_complexity_delta": 9,
+      "cross_file_coupling_score": 20.75,
+      "src_files": [
+        "src/click/types.py",
+        "src/click/__init__.py"
+      ],
+      "gate0_harbor_lint_passed": true,
+      "gate0_harbor_lint_findings": [],
+      "gate0_leakage_audit_passed": true,
+      "gate0_leakage_count": 0,
+      "spec_completeness_score": 100.0,
+      "spec_quality": {
+        "completeness_score": 100.0,
+        "grade": "A",
+        "dimension_scores": {
+          "public_api_signature_coverage": 30.0,
+          "parameter_type_coverage": 20.0,
+          "test_contract_alignment": 20.0,
+          "workspace_and_acceptance_clarity": 15.0,
+          "ambiguity_free_prose": 15.0
+        },
+        "covered_public_symbols": [
+          "RegexParamType",
+          "RegexParamType.__init__",
+          "RegexParamType.__repr__",
+          "RegexParamType.convert",
+          "RegexParamType.get_metavar",
+          "RegexParamType.to_info_dict"
+        ],
+        "missing_public_contracts": [],
+        "ambiguity_flags": []
+      },
+      "gate1_fail_to_pass_passed": true,
+      "gate1_metrics": {
+        "gate_name": "gate1_fail_to_pass",
+        "agent": "nop",
+        "job_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate1_nop/click-regex-param-type",
+        "exit_code": 0,
+        "elapsed_sec": 76.18,
+        "reward": 0.0,
+        "exception_type": null,
+        "ctrf_total": 19,
+        "ctrf_passed": 15,
+        "ctrf_failed": 4,
+        "f2p_total": 4,
+        "f2p_passed": 0,
+        "f2p_failed": 4,
+        "p2p_total": 15,
+        "p2p_passed": 15,
+        "p2p_failed": 0,
+        "regression_gate_passed": true,
+        "sandbox_telemetry": {},
+        "failure_classification": {
+          "category": "Syntax/Import Error",
+          "confidence": 0.95,
+          "reason": "Detected import/syntax/export error: AttributeError: RegexParamType",
+          "failed_tests": [
+            "::test_regex_param_type_fullmatch_accepts_and_rejects",
+            "::test_regex_param_type_search_mode_and_flags",
+            "::test_regex_param_type_compiled_pattern_and_custom_error",
+            "::test_regex_param_type_metavar_and_info_dict"
+          ],
+          "regression_broken": false,
+          "agent_edited_files": false
+        }
+      },
+      "gate2_oracle_pass_passed": true,
+      "gate2_metrics": {
+        "gate_name": "gate2_oracle_pass",
+        "agent": "oracle",
+        "job_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate2_oracle/click-regex-param-type",
+        "exit_code": 0,
+        "elapsed_sec": 83.96,
+        "reward": 1.0,
+        "exception_type": null,
+        "ctrf_total": 19,
+        "ctrf_passed": 19,
+        "ctrf_failed": 0,
+        "f2p_total": 4,
+        "f2p_passed": 4,
+        "f2p_failed": 0,
+        "p2p_total": 15,
+        "p2p_passed": 15,
+        "p2p_failed": 0,
+        "regression_gate_passed": true,
+        "sandbox_telemetry": {},
+        "failure_classification": {}
+      },
+      "gate25_mutation_passed": true,
+      "gate25_mutation_metrics": {
+        "passed": true,
+        "elapsed_sec": 11.05,
+        "total_mutants": 6,
+        "killed_mutants": 6,
+        "survived_mutants": 0,
+        "mutation_kill_rate": 1.0,
+        "mutants": [
+          {
+            "id": "M1",
+            "file": "src/click/types.py",
+            "line": 908,
+            "operator": "cond_negate",
+            "description": "Negate `if` condition at src/click/types.py:908",
+            "killed": true,
+            "failing_test": "FAILED ::test_regex_param_type_fullmatch_accepts_and_rejects - assert 1 == 0"
+          },
+          {
+            "id": "M2",
+            "file": "src/click/types.py",
+            "line": 922,
+            "operator": "return_none",
+            "description": "Replace return value with `None` at src/click/types.py:922",
+            "killed": true,
+            "failing_test": "/tests/test_outputs.py:78: TypeError: 'NoneType' object is not subscriptable"
+          },
+          {
+            "id": "M3",
+            "file": "src/click/types.py",
+            "line": 932,
+            "operator": "cmp_flip",
+            "description": "Flip comparison `matcher(text) is None` at src/click/types.py:932",
+            "killed": true,
+            "failing_test": "FAILED ::test_regex_param_type_fullmatch_accepts_and_rejects - assert 2 == 0"
+          },
+          {
+            "id": "M4",
+            "file": "src/click/types.py",
+            "line": 925,
+            "operator": "return_none",
+            "description": "Replace return value with `None` at src/click/types.py:925",
+            "killed": true,
+            "failing_test": "/tests/test_outputs.py:75: AssertionError: assert 'REGEX(\\\\d{4})' in 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --year REGEX\\n  --help        Show this message and ex"
+          },
+          {
+            "id": "M5",
+            "file": "src/click/types.py",
+            "line": 935,
+            "operator": "cmp_flip",
+            "description": "Flip comparison `self.error_message is not None` at src/click/types.py:935",
+            "killed": true,
+            "failing_test": "/tests/test_outputs.py:28: assert 'does not match pattern' in \"Usage: release [OPTIONS]\\nTry 'release --help' for help.\\n\\nError: Invalid value for '--tag': Non"
+          },
+          {
+            "id": "M6",
+            "file": "src/click/types.py",
+            "line": 939,
+            "operator": "return_none",
+            "description": "Replace return value with `None` at src/click/types.py:939",
+            "killed": true,
+            "failing_test": "/tests/test_outputs.py:24: AssertionError: assert 'tag=None\\n' == 'tag=v1.2.3\\n'"
+          }
+        ],
+        "error": null
+      },
+      "gate3_benchmark_completed": true,
+      "gate3_metrics": {
+        "gate_name": "gate3_agent_benchmark",
+        "agent": "pipeline.baseline_agent:ClickBaselineAgent",
+        "job_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate3_baseline/click-regex-param-type",
+        "exit_code": 0,
+        "elapsed_sec": 66.9,
+        "reward": 0.0,
+        "exception_type": null,
+        "ctrf_total": 19,
+        "ctrf_passed": 15,
+        "ctrf_failed": 4,
+        "f2p_total": 4,
+        "f2p_passed": 0,
+        "f2p_failed": 4,
+        "p2p_total": 15,
+        "p2p_passed": 15,
+        "p2p_failed": 0,
+        "regression_gate_passed": true,
+        "sandbox_telemetry": {
+          "agent_os_user": "agent",
+          "is_non_root": true,
+          "git_commit_count": 1,
+          "zero_git_history_leak": true,
+          "verifier_tests_isolated": true,
+          "mode": "offline-ast-heuristic",
+          "num_steps": 7
+        },
+        "failure_classification": {
+          "category": "Syntax/Import Error",
+          "confidence": 0.95,
+          "reason": "Detected import/syntax/export error: AttributeError: RegexParamType",
+          "failed_tests": [
+            "::test_regex_param_type_fullmatch_accepts_and_rejects",
+            "::test_regex_param_type_search_mode_and_flags",
+            "::test_regex_param_type_compiled_pattern_and_custom_error",
+            "::test_regex_param_type_metavar_and_info_dict"
+          ],
+          "regression_broken": false,
+          "agent_edited_files": false
+        }
+      },
+      "all_gates_verified": true
+    }
+  ]
+}

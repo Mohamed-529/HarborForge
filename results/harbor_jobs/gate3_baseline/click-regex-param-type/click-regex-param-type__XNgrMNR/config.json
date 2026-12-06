@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "/home/antigravity/click-harbor-factory/tasks/click-regex-param-type"
+    },
+    "trial_name": "click-regex-param-type__XNgrMNR",
+    "trials_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate3_baseline/click-regex-param-type",
+    "agent": {
+        "import_path": "pipeline.baseline_agent:ClickBaselineAgent"
+    },
+    "job_id": "90aa15cc-06af-4dbf-bbb9-58910720a125"
+}

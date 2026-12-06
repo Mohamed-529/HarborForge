@@ -1,0 +1,16 @@
+{
+  "reward": 0.0,
+  "regression_gate_passed": true,
+  "pass_to_pass": {
+    "exit_code": 0,
+    "total": 15,
+    "passed": 15,
+    "failed": 0
+  },
+  "fail_to_pass": {
+    "exit_code": 1,
+    "total": 5,
+    "passed": 0,
+    "failed": 5
+  }
+}

@@ -1,0 +1,178 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 15,
+            "passed": 15,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796482128.2755117,
+            "stop": 1796482129.4575362
+        },
+        "tests": [
+            {
+                "name": "tests/test_basic.py::test_basic_functionality",
+                "status": "passed",
+                "duration": 0.01567067999894789,
+                "start": 1796482129.285727,
+                "stop": 1796482129.3029244,
+                "retries": 0,
+                "file_path": "tests/test_basic.py"
+            },
+            {
+                "name": "tests/test_basic.py::test_param_named_help",
+                "status": "passed",
+                "duration": 0.005316854996635811,
+                "start": 1796482129.3037443,
+                "stop": 1796482129.309643,
+                "retries": 3,
+                "file_path": "tests/test_basic.py",
+                "tags": [
+                    "parametrize::('help_names', 'params', 'args', 'expected_output')::[(['--help'], [], [], '\\n'), (['--help'], [<Argument help>], ['value'], 'value\\n'), (['--help'], [<Option help>], ['--assist', 'value'], 'value\\n'), (['--man'], [<Option man>], ['--foo', 'value'], 'value\\n')]::ids_['no-collision', 'argument', 'option', 'custom-flags']"
+                ]
+            },
+            {
+                "name": "tests/test_basic.py::test_param_squatting_help_option_name",
+                "status": "passed",
+                "duration": 0.002095068999551586,
+                "start": 1796482129.327133,
+                "stop": 1796482129.329489,
+                "retries": 0,
+                "file_path": "tests/test_basic.py"
+            },
+            {
+                "name": "tests/test_basic.py::test_option_reusing_help_flag",
+                "status": "passed",
+                "duration": 0.0012288709986023605,
+                "start": 1796482129.3298054,
+                "stop": 1796482129.331319,
+                "retries": 0,
+                "file_path": "tests/test_basic.py"
+            },
+            {
+                "name": "tests/test_basic.py::test_repr",
+                "status": "passed",
+                "duration": 0.0006258680004975758,
+                "start": 1796482129.3316987,
+                "stop": 1796482129.3325357,
+                "retries": 0,
+                "file_path": "tests/test_basic.py"
+            },
+            {
+                "name": "tests/test_options.py::test_prefixes",
+                "status": "passed",
+                "duration": 0.004062636000526254,
+                "start": 1796482129.333086,
+                "stop": 1796482129.3374047,
+                "retries": 0,
+                "file_path": "tests/test_options.py"
+            },
+            {
+                "name": "tests/test_options.py::test_invalid_option",
+                "status": "passed",
+                "duration": 0.0009316079976997571,
+                "start": 1796482129.337904,
+                "stop": 1796482129.3391166,
+                "retries": 0,
+                "file_path": "tests/test_options.py"
+            },
+            {
+                "name": "tests/test_options.py::test_deprecated_usage",
+                "status": "passed",
+                "duration": 0.002611217998492066,
+                "start": 1796482129.3394663,
+                "stop": 1796482129.3424819,
+                "file_path": "tests/test_options.py",
+                "tags": [
+                    "parametrize::deprecated::[True, 'USE B INSTEAD']"
+                ]
+            },
+            {
+                "name": "tests/test_options.py::test_deprecated_empty_help_no_leading_space",
+                "status": "passed",
+                "duration": 0.0009560470025462564,
+                "start": 1796482129.3503602,
+                "stop": 1796482129.3515646,
+                "retries": 3,
+                "file_path": "tests/test_options.py",
+                "tags": [
+                    "parametrize::help_text::['', None]",
+                    "parametrize::('deprecated', 'expected')::[(True, '(DEPRECATED)'), ('USE B INSTEAD', '(DEPRECATED: USE B INSTEAD)')]"
+                ]
+            },
+            {
+                "name": "tests/test_options.py::test_help_spec",
+                "status": "passed",
+                "duration": 0.0007578079985250952,
+                "start": 1796482129.3614175,
+                "stop": 1796482129.3624933,
+                "retries": 7,
+                "file_path": "tests/test_options.py",
+                "tags": [
+                    "parametrize::hidden::[False, True]",
+                    "parametrize::('param_decls', 'kwargs', 'expected')::[(['-v', '--verbose'], {'is_flag': True}, '-v, --verbose'), (['--config'], {}, '--config TEXT'), (['--color/--no-color'], {}, '--color / --no-color'), (['/debug;/no-debug'], {}, '/debug; /no-debug')]"
+                ]
+            },
+            {
+                "name": "tests/test_info_dict.py::test_parameter",
+                "status": "passed",
+                "duration": 0.0038054569995438214,
+                "start": 1796482129.3728182,
+                "stop": 1796482129.3780553,
+                "retries": 16,
+                "file_path": "tests/test_info_dict.py",
+                "tags": [
+                    "parametrize::('obj', 'expect')::[ParameterSet(values=(<click.types.FuncParamType object at 0x7f18c416afc0>, {'param_type': 'Func', 'name': 'range', 'func': <class 'range'>}), marks=(), id='Func ParamType'), ParameterSet(values=(UNPROCESSED, {'param_type': 'Unprocessed', 'name': 'text'}), marks=(), id='UNPROCESSED ParamType'), ParameterSet(values=(STRING, {'param_type': 'String', 'name': 'text'}), marks=(), id='STRING ParamType'), ParameterSet(values=(Choice(['a', 'b']), {'param_type': 'Choice', 'name': 'choice', 'choices': ('a', 'b'), 'case_sensitive': True}), marks=(), id='Choice ParamType'), ParameterSet(values=(DateTime, {'param_type': 'DateTime', 'name': 'datetime', 'formats': ['%Y-%m-%d']}), marks=(), id='DateTime ParamType'), ParameterSet(values=(INT, {'param_type': 'Int', 'name': 'integer'}), marks=(), id='INT ParamType'), ParameterSet(values=(<IntRange 0<=x<=10 clamped>, {'param_type': 'IntRange', 'name': 'integer range', 'min': 0, 'max': 10, 'min_open': False, 'max_open': False, 'clamp': True}), marks=(), id='IntRange ParamType'), ParameterSet(values=(FLOAT, {'param_type': 'Float', 'name': 'float'}), marks=(), id='FLOAT ParamType'), ParameterSet(values=(<FloatRange -0.5<=x<=0.5>, {'param_type': 'FloatRange', 'name': 'float range', 'min': -0.5, 'max': 0.5, 'min_open': False, 'max_open': False, 'clamp': False}), marks=(), id='FloatRange ParamType'), ParameterSet(values=(BOOL, {'param_type': 'Bool', 'name': 'boolean'}), marks=(), id='Bool ParamType'), ParameterSet(values=(UUID, {'param_type': 'UUID', 'name': 'uuid'}), marks=(), id='UUID ParamType'), ParameterSet(values=(<click.types.File object at 0x7f18c416b9e0>, {'param_type': 'File', 'name': 'filename', 'mode': 'r', 'encoding': None}), marks=(), id='File ParamType'), ParameterSet(values=(<click.types.Path object at 0x7f18c416bda0>, {'param_type': 'Path', 'name': 'path', 'exists': False, 'file_okay': True, 'dir_okay': True, 'writable': False, 'readable': True, 'allow_dash': False}), marks=(), id='Path ParamType'), ParameterSet(values=(<click.types.Tuple object at 0x7f18c4168290>, {'param_type': 'Tuple', 'name': '<text integer>', 'types': [{'param_type': 'String', 'name': 'text'}, {'param_type': 'Int', 'name': 'integer'}]}), marks=(), id='Tuple ParamType'), ParameterSet(values=(<Option number>, {'name': 'number', 'param_type_name': 'option', 'opts': ['-c', '--count'], 'secondary_opts': [], 'type': {'param_type': 'Int', 'name': 'integer'}, 'required': False, 'nargs': 1, 'multiple': False, 'default': 1, 'envvar': None, 'help': None, 'prompt': None, 'is_flag': False, 'flag_value': None, 'count': False, 'hidden': False}), marks=(), id='Option'), ParameterSet(values=(<Option cache>, {'name': 'cache', 'param_type_name': 'option', 'opts': ['--cache', '-c'], 'secondary_opts': ['--no-cache', '-u'], 'type': {'param_type': 'Bool', 'name': 'boolean'}, 'required': False, 'nargs': 1, 'multiple': False, 'default': False, 'envvar': None, 'help': None, 'prompt': None, 'is_flag': True, 'flag_value': True, 'count': False, 'hidden': False}), marks=(), id='Flag Option'), ParameterSet(values=(<Argument name>, {'name': 'name', 'param_type_name': 'argument', 'opts': ['name'], 'secondary_opts': [], 'type': {'param_type': 'String', 'name': 'text'}, 'required': True, 'nargs': 1, 'multiple': False, 'default': None, 'envvar': None, 'help': None}), marks=(), id='Argument')]"
+                ]
+            },
+            {
+                "name": "tests/test_info_dict.py::test_command",
+                "status": "passed",
+                "duration": 0.0013143360029062023,
+                "start": 1796482129.4286928,
+                "stop": 1796482129.4313972,
+                "retries": 2,
+                "file_path": "tests/test_info_dict.py",
+                "tags": [
+                    "parametrize::('obj', 'expect')::[ParameterSet(values=(<Command hello>, {'name': 'hello', 'params': [{'name': 'number', 'param_type_name': 'option', 'opts': ['-c', '--count'], 'secondary_opts': [], 'type': {'param_type': 'Int', 'name': 'integer'}, 'required': False, 'nargs': 1, 'multiple': False, 'default': 1, 'envvar': None, 'help': None, 'prompt': None, 'is_flag': False, 'flag_value': None, 'count': False, 'hidden': False}, {'name': '_click_default_help', 'param_type_name': 'option', 'opts': ['--help'], 'secondary_opts': [], 'type': {'param_type': 'Bool', 'name': 'boolean'}, 'required': False, 'nargs': 1, 'multiple': False, 'default': False, 'envvar': None, 'help': 'Show this message and exit.', 'prompt': None, 'is_flag': True, 'flag_value': True, 'count': False, 'hidden': False}], 'help': None, 'epilog': None, 'short_help': None, 'hidden': False, 'deprecated': False}), marks=(), id='Command'), ParameterSet(values=(<Group cli>, {'name': 'cli', 'params': [{'name': '_click_default_help', 'param_type_name': 'option', 'opts': ['--help'], 'secondary_opts': [], 'type': {'param_type': 'Bool', 'name': 'boolean'}, 'required': False, 'nargs': 1, 'multiple': False, 'default': False, 'envvar': None, 'help': 'Show this message and exit.', 'prompt': None, 'is_flag': True, 'flag_value': True, 'count': False, 'hidden': False}], 'help': None, 'epilog': None, 'short_help': None, 'hidden': False, 'deprecated': False, 'commands': {'hello': {'name': 'hello', 'params': [{'name': 'number', 'param_type_name': 'option', 'opts': ['-c', '--count'], 'secondary_opts': [], 'type': {'param_type': 'Int', 'name': 'integer'}, 'required': False, 'nargs': 1, 'multiple': False, 'default': 1, 'envvar': None, 'help': None, 'prompt': None, 'is_flag': False, 'flag_value': None, 'count': False, 'hidden': False}, {'name': '_click_default_help', 'param_type_name': 'option', 'opts': ['--help'], 'secondary_opts': [], 'type': {'param_type': 'Bool', 'name': 'boolean'}, 'required': False, 'nargs': 1, 'multiple': False, 'default': False, 'envvar': None, 'help': 'Show this message and exit.', 'prompt': None, 'is_flag': True, 'flag_value': True, 'count': False, 'hidden': False}], 'help': None, 'epilog': None, 'short_help': None, 'hidden': False, 'deprecated': False}}, 'chain': False}), marks=(), id='Group'), ParameterSet(values=(<Group base>, {'name': 'base', 'params': [{'name': '_click_default_help', 'param_type_name': 'option', 'opts': ['--help'], 'secondary_opts': [], 'type': {'param_type': 'Bool', 'name': 'boolean'}, 'required': False, 'nargs': 1, 'multiple': False, 'default': False, 'envvar': None, 'help': 'Show this message and exit.', 'prompt': None, 'is_flag': True, 'flag_value': True, 'count': False, 'hidden': False}], 'help': None, 'epilog': None, 'short_help': None, 'hidden': False, 'deprecated': False, 'commands': {'cli': {'name': 'cli', 'params': [{'name': '_click_default_help', 'param_type_name': 'option', 'opts': ['--help'], 'secondary_opts': [], 'type': {'param_type': 'Bool', 'name': 'boolean'}, 'required': False, 'nargs': 1, 'multiple': False, 'default': False, 'envvar': None, 'help': 'Show this message and exit.', 'prompt': None, 'is_flag': True, 'flag_value': True, 'count': False, 'hidden': False}], 'help': None, 'epilog': None, 'short_help': None, 'hidden': False, 'deprecated': False, 'commands': {'hello': {'name': 'hello', 'params': [{'name': 'number', 'param_type_name': 'option', 'opts': ['-c', '--count'], 'secondary_opts': [], 'type': {'param_type': 'Int', 'name': 'integer'}, 'required': False, 'nargs': 1, 'multiple': False, 'default': 1, 'envvar': None, 'help': None, 'prompt': None, 'is_flag': False, 'flag_value': None, 'count': False, 'hidden': False}, {'name': '_click_default_help', 'param_type_name': 'option', 'opts': ['--help'], 'secondary_opts': [], 'type': {'param_type': 'Bool', 'name': 'boolean'}, 'required': False, 'nargs': 1, 'multiple': False, 'default': False, 'envvar': None, 'help': 'Show this message and exit.', 'prompt': None, 'is_flag': True, 'flag_value': True, 'count': False, 'hidden': False}], 'help': None, 'epilog': None, 'short_help': None, 'hidden': False, 'deprecated': False}}, 'chain': False}, 'test': {'name': 'test', 'params': [{'name': 'name', 'param_type_name': 'argument', 'opts': ['name'], 'secondary_opts': [], 'type': {'param_type': 'String', 'name': 'text'}, 'required': True, 'nargs': 1, 'multiple': False, 'default': None, 'envvar': None, 'help': None}, {'name': '_click_default_help', 'param_type_name': 'option', 'opts': ['--help'], 'secondary_opts': [], 'type': {'param_type': 'Bool', 'name': 'boolean'}, 'required': False, 'nargs': 1, 'multiple': False, 'default': False, 'envvar': None, 'help': 'Show this message and exit.', 'prompt': None, 'is_flag': True, 'flag_value': True, 'count': False, 'hidden': False}], 'help': None, 'epilog': None, 'short_help': None, 'hidden': False, 'deprecated': False}}, 'chain': False}), marks=(), id='Nested Group')]"
+                ]
+            },
+            {
+                "name": "tests/test_info_dict.py::test_context",
+                "status": "passed",
+                "duration": 0.001924751002661651,
+                "start": 1796482129.4408863,
+                "stop": 1796482129.4431372,
+                "retries": 0,
+                "file_path": "tests/test_info_dict.py"
+            },
+            {
+                "name": "tests/test_info_dict.py::test_paramtype_no_name",
+                "status": "passed",
+                "duration": 0.0005965149994153762,
+                "start": 1796482129.443542,
+                "stop": 1796482129.4444036,
+                "retries": 0,
+                "file_path": "tests/test_info_dict.py"
+            },
+            {
+                "name": "tests/test_info_dict.py::test_param_to_info_dict_help",
+                "status": "passed",
+                "duration": 0.0009297259985032724,
+                "start": 1796482129.444694,
+                "stop": 1796482129.4481015,
+                "retries": 7,
+                "file_path": "tests/test_info_dict.py",
+                "tags": [
+                    "parametrize::('help_in', 'help_out')::[ParameterSet(values=(None, None), marks=(), id='None'), ParameterSet(values=('', ''), marks=(), id='empty'), ParameterSet(values=('single line', 'single line'), marks=(), id='single-line'), ParameterSet(values=('\\n    first line\\n    second line\\n    ', 'first line\\nsecond line'), marks=(), id='multi-line')]",
+                    "parametrize::make_param::[ParameterSet(values=(<function <lambda> at 0x7f18c348e660>,), marks=(), id='option'), ParameterSet(values=(<function <lambda> at 0x7f18c348e700>,), marks=(), id='argument')]"
+                ]
+            }
+        ]
+    }
+}

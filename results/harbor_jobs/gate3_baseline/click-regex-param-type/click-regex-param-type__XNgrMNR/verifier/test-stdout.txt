@@ -1,0 +1,438 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: json-ctrf-0.3.5
+collected 54 items
+
+tests/test_basic.py ........                                             [ 14%]
+tests/test_options.py ................                                   [ 44%]
+tests/test_info_dict.py ..............................                   [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_basic.py::test_basic_functionality
+PASSED tests/test_basic.py::test_param_named_help[no-collision]
+PASSED tests/test_basic.py::test_param_named_help[argument]
+PASSED tests/test_basic.py::test_param_named_help[option]
+PASSED tests/test_basic.py::test_param_named_help[custom-flags]
+PASSED tests/test_basic.py::test_param_squatting_help_option_name
+PASSED tests/test_basic.py::test_option_reusing_help_flag
+PASSED tests/test_basic.py::test_repr
+PASSED tests/test_options.py::test_prefixes
+PASSED tests/test_options.py::test_invalid_option
+PASSED tests/test_options.py::test_deprecated_usage[True]
+PASSED tests/test_options.py::test_deprecated_usage[USE B INSTEAD]
+PASSED tests/test_options.py::test_deprecated_empty_help_no_leading_space[-True-(DEPRECATED)]
+PASSED tests/test_options.py::test_deprecated_empty_help_no_leading_space[-USE B INSTEAD-(DEPRECATED: USE B INSTEAD)]
+PASSED tests/test_options.py::test_deprecated_empty_help_no_leading_space[None-True-(DEPRECATED)]
+PASSED tests/test_options.py::test_deprecated_empty_help_no_leading_space[None-USE B INSTEAD-(DEPRECATED: USE B INSTEAD)]
+PASSED tests/test_options.py::test_help_spec[False-param_decls0-kwargs0--v, --verbose]
+PASSED tests/test_options.py::test_help_spec[False-param_decls1-kwargs1---config TEXT]
+PASSED tests/test_options.py::test_help_spec[False-param_decls2-kwargs2---color / --no-color]
+PASSED tests/test_options.py::test_help_spec[False-param_decls3-kwargs3-/debug; /no-debug]
+PASSED tests/test_options.py::test_help_spec[True-param_decls0-kwargs0--v, --verbose]
+PASSED tests/test_options.py::test_help_spec[True-param_decls1-kwargs1---config TEXT]
+PASSED tests/test_options.py::test_help_spec[True-param_decls2-kwargs2---color / --no-color]
+PASSED tests/test_options.py::test_help_spec[True-param_decls3-kwargs3-/debug; /no-debug]
+PASSED tests/test_info_dict.py::test_parameter[Func ParamType]
+PASSED tests/test_info_dict.py::test_parameter[UNPROCESSED ParamType]
+PASSED tests/test_info_dict.py::test_parameter[STRING ParamType]
+PASSED tests/test_info_dict.py::test_parameter[Choice ParamType]
+PASSED tests/test_info_dict.py::test_parameter[DateTime ParamType]
+PASSED tests/test_info_dict.py::test_parameter[INT ParamType]
+PASSED tests/test_info_dict.py::test_parameter[IntRange ParamType]
+PASSED tests/test_info_dict.py::test_parameter[FLOAT ParamType]
+PASSED tests/test_info_dict.py::test_parameter[FloatRange ParamType]
+PASSED tests/test_info_dict.py::test_parameter[Bool ParamType]
+PASSED tests/test_info_dict.py::test_parameter[UUID ParamType]
+PASSED tests/test_info_dict.py::test_parameter[File ParamType]
+PASSED tests/test_info_dict.py::test_parameter[Path ParamType]
+PASSED tests/test_info_dict.py::test_parameter[Tuple ParamType]
+PASSED tests/test_info_dict.py::test_parameter[Option]
+PASSED tests/test_info_dict.py::test_parameter[Flag Option]
+PASSED tests/test_info_dict.py::test_parameter[Argument]
+PASSED tests/test_info_dict.py::test_command[Command]
+PASSED tests/test_info_dict.py::test_command[Group]
+PASSED tests/test_info_dict.py::test_command[Nested Group]
+PASSED tests/test_info_dict.py::test_context
+PASSED tests/test_info_dict.py::test_paramtype_no_name
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[None-option]
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[None-argument]
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[empty-option]
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[empty-argument]
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[single-line-option]
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[single-line-argument]
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[multi-line-option]
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[multi-line-argument]
+============================== 54 passed in 0.77s ==============================
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: json-ctrf-0.3.5
+collected 4 items
+
+. FFFF                                                                   [100%]
+
+=================================== FAILURES ===================================
+_____________ test_regex_param_type_fullmatch_accepts_and_rejects ______________
+
+runner = <click.testing.CliRunner object at 0x7f64327e5010>
+
+    def test_regex_param_type_fullmatch_accepts_and_rejects(runner):
+        @click.command()
+>       @click.option("--tag", type=click.RegexParamType(r"v\d+\.\d+\.\d+"))
+                                    ^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'RegexParamType'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: RegexParamType
+
+src/click/__init__.py:144: AttributeError
+_________________ test_regex_param_type_search_mode_and_flags __________________
+
+runner = <click.testing.CliRunner object at 0x7f64327c4440>
+
+    def test_regex_param_type_search_mode_and_flags(runner):
+        @click.command()
+        @click.option(
+            "--code",
+>           type=click.RegexParamType(r"abc-\d+", flags=re.IGNORECASE, fullmatch=False),
+                 ^^^^^^^^^^^^^^^^^^^^
+        )
+
+/tests/test_outputs.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'RegexParamType'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: RegexParamType
+
+src/click/__init__.py:144: AttributeError
+___________ test_regex_param_type_compiled_pattern_and_custom_error ____________
+
+runner = <click.testing.CliRunner object at 0x7f64326259a0>
+
+    def test_regex_param_type_compiled_pattern_and_custom_error(runner):
+        pat = re.compile(r"[a-z]{3}")
+    
+        @click.command()
+        @click.argument(
+            "env",
+>           type=click.RegexParamType(pat, error_message="Expected 3 lowercase letters."),
+                 ^^^^^^^^^^^^^^^^^^^^
+        )
+
+/tests/test_outputs.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'RegexParamType'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: RegexParamType
+
+src/click/__init__.py:144: AttributeError
+_________________ test_regex_param_type_metavar_and_info_dict __________________
+
+runner = <click.testing.CliRunner object at 0x7f64328018b0>
+
+    def test_regex_param_type_metavar_and_info_dict(runner):
+>       rtype = click.RegexParamType(r"\d{4}", fullmatch=True)
+                ^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'RegexParamType'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: RegexParamType
+
+src/click/__init__.py:144: AttributeError
+=========================== short test summary info ============================
+FAILED ::test_regex_param_type_fullmatch_accepts_and_rejects - AttributeError...
+FAILED ::test_regex_param_type_search_mode_and_flags - AttributeError: RegexP...
+FAILED ::test_regex_param_type_compiled_pattern_and_custom_error - AttributeE...
+FAILED ::test_regex_param_type_metavar_and_info_dict - AttributeError: RegexP...
+============================== 4 failed in 0.13s ===============================
+=== [1/2] Running pass_to_pass regression suite ===
+=== [2/2] Running fail_to_pass feature suite ===
+=== Grading Summary: reward=0.0 | pass_to_pass=15/15 | fail_to_pass=0/4 ===

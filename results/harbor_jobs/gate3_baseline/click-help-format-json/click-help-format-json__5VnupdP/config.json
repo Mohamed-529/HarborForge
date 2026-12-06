@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "/home/antigravity/click-harbor-factory/tasks/click-help-format-json"
+    },
+    "trial_name": "click-help-format-json__5VnupdP",
+    "trials_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate3_baseline/click-help-format-json",
+    "agent": {
+        "import_path": "pipeline.baseline_agent:ClickBaselineAgent"
+    },
+    "job_id": "d49c05f7-ca8a-41a2-a988-946bd388aabb"
+}

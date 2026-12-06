@@ -1,0 +1,267 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: json-ctrf-0.3.5
+collected 43 items
+
+tests/test_commands.py .....                                             [ 11%]
+tests/test_basic.py ........                                             [ 30%]
+tests/test_info_dict.py ..............................                   [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_commands.py::test_other_command_invoke
+PASSED tests/test_commands.py::test_other_command_forward
+PASSED tests/test_commands.py::test_forwarded_params_consistency
+PASSED tests/test_commands.py::test_auto_shorthelp
+PASSED tests/test_commands.py::test_command_no_args_is_help
+PASSED tests/test_basic.py::test_basic_functionality
+PASSED tests/test_basic.py::test_param_named_help[no-collision]
+PASSED tests/test_basic.py::test_param_named_help[argument]
+PASSED tests/test_basic.py::test_param_named_help[option]
+PASSED tests/test_basic.py::test_param_named_help[custom-flags]
+PASSED tests/test_basic.py::test_param_squatting_help_option_name
+PASSED tests/test_basic.py::test_option_reusing_help_flag
+PASSED tests/test_basic.py::test_repr
+PASSED tests/test_info_dict.py::test_parameter[Func ParamType]
+PASSED tests/test_info_dict.py::test_parameter[UNPROCESSED ParamType]
+PASSED tests/test_info_dict.py::test_parameter[STRING ParamType]
+PASSED tests/test_info_dict.py::test_parameter[Choice ParamType]
+PASSED tests/test_info_dict.py::test_parameter[DateTime ParamType]
+PASSED tests/test_info_dict.py::test_parameter[INT ParamType]
+PASSED tests/test_info_dict.py::test_parameter[IntRange ParamType]
+PASSED tests/test_info_dict.py::test_parameter[FLOAT ParamType]
+PASSED tests/test_info_dict.py::test_parameter[FloatRange ParamType]
+PASSED tests/test_info_dict.py::test_parameter[Bool ParamType]
+PASSED tests/test_info_dict.py::test_parameter[UUID ParamType]
+PASSED tests/test_info_dict.py::test_parameter[File ParamType]
+PASSED tests/test_info_dict.py::test_parameter[Path ParamType]
+PASSED tests/test_info_dict.py::test_parameter[Tuple ParamType]
+PASSED tests/test_info_dict.py::test_parameter[Option]
+PASSED tests/test_info_dict.py::test_parameter[Flag Option]
+PASSED tests/test_info_dict.py::test_parameter[Argument]
+PASSED tests/test_info_dict.py::test_command[Command]
+PASSED tests/test_info_dict.py::test_command[Group]
+PASSED tests/test_info_dict.py::test_command[Nested Group]
+PASSED tests/test_info_dict.py::test_context
+PASSED tests/test_info_dict.py::test_paramtype_no_name
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[None-option]
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[None-argument]
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[empty-option]
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[empty-argument]
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[single-line-option]
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[single-line-argument]
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[multi-line-option]
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[multi-line-argument]
+============================== 43 passed in 1.01s ==============================
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: json-ctrf-0.3.5
+collected 5 items
+
+. FFFFF                                                                  [100%]
+
+=================================== FAILURES ===================================
+______________ test_default_command_runs_when_no_subcommand_given ______________
+
+runner = <click.testing.CliRunner object at 0x7fc6643de450>
+
+    def test_default_command_runs_when_no_subcommand_given(runner):
+>       @click.group(default_command="run")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7fc6643fa120>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function test_default_command_runs_when_no_subcommand_given.<locals>.cli at 0x7fc66422a5c0>, 'default_command': 'run', 'help': None, 'params': []}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'
+
+src/click/core.py:1743: TypeError
+___________ test_default_command_forwards_unmatched_positional_args ____________
+
+runner = <click.testing.CliRunner object at 0x7fc664222150>
+
+    def test_default_command_forwards_unmatched_positional_args(runner):
+>       @click.group(default_command="run")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7fc664223110>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function test_default_command_forwards_unmatched_positional_args.<locals>.cli at 0x7fc66422ab60>, 'default_command': 'run', 'help': None, 'params': []}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'
+
+src/click/core.py:1743: TypeError
+__________________ test_default_command_preserves_group_help ___________________
+
+runner = <click.testing.CliRunner object at 0x7fc6643ddeb0>
+
+    def test_default_command_preserves_group_help(runner):
+>       @click.group(default_command="run")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7fc6643dc170>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function test_default_command_preserves_group_help.<locals>.cli at 0x7fc66422ade0>, 'default_command': 'run', 'help': 'Main CLI.', 'params': []}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'
+
+src/click/core.py:1743: TypeError
+_____________ test_invalid_default_command_raises_no_such_command ______________
+
+runner = <click.testing.CliRunner object at 0x7fc6642233b0>
+
+    def test_invalid_default_command_raises_no_such_command(runner):
+>       @click.group(default_command="missing")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7fc664223710>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function test_invalid_default_command_raises_no_such_command.<locals>.cli at 0x7fc66422a840>, 'default_command': 'missing', 'help': None, 'params': []}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'
+
+src/click/core.py:1743: TypeError
+_____________________ test_default_command_in_to_info_dict _____________________
+
+runner = <click.testing.CliRunner object at 0x7fc664222570>
+
+    def test_default_command_in_to_info_dict(runner):
+>       @click.group(default_command="run")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7fc6642228a0>
+name = 'cli-def', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function test_default_command_in_to_info_dict.<locals>.cli_def at 0x7fc66422b4c0>, 'default_command': 'run', 'help': None, 'params': []}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'
+
+src/click/core.py:1743: TypeError
+=========================== short test summary info ============================
+FAILED ::test_default_command_runs_when_no_subcommand_given - TypeError: Comm...
+FAILED ::test_default_command_forwards_unmatched_positional_args - TypeError:...
+FAILED ::test_default_command_preserves_group_help - TypeError: Command.__ini...
+FAILED ::test_invalid_default_command_raises_no_such_command - TypeError: Com...
+FAILED ::test_default_command_in_to_info_dict - TypeError: Command.__init__()...
+============================== 5 failed in 1.04s ===============================
+=== [1/2] Running pass_to_pass regression suite ===
+=== [2/2] Running fail_to_pass feature suite ===
+=== Grading Summary: reward=0.0 | pass_to_pass=15/15 | fail_to_pass=0/5 ===

@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "/home/antigravity/click-harbor-factory/tasks/click-clirunner-json-result"
+    },
+    "trial_name": "click-clirunner-json-result__5QCqGqG",
+    "trials_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate3_baseline/click-clirunner-json-result",
+    "agent": {
+        "import_path": "pipeline.baseline_agent:ClickBaselineAgent"
+    },
+    "job_id": "1e81756d-d8a4-459d-b770-6c4e9fd5f3e3"
+}

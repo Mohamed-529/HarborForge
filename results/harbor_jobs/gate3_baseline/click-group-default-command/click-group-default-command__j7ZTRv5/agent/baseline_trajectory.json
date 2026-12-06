@@ -1,0 +1,82 @@
+{
+  "agent": "click-baseline-agent",
+  "version": "0.1.0",
+  "mode": "offline-ast-heuristic",
+  "sandbox_telemetry": {
+    "agent_os_user": "agent",
+    "is_non_root": true,
+    "git_commit_count": 1,
+    "zero_git_history_leak": true,
+    "verifier_tests_isolated": true
+  },
+  "mentioned_files": [
+    "/app/src/click/core.py"
+  ],
+  "diff_stat": "",
+  "num_steps": 7,
+  "steps": [
+    {
+      "step": 1,
+      "label": "check_user",
+      "command": "whoami",
+      "return_code": 0,
+      "elapsed_sec": 0.317,
+      "stdout_preview": "agent",
+      "stderr_preview": ""
+    },
+    {
+      "step": 2,
+      "label": "check_git_history_depth",
+      "command": "git -C /app rev-list --count HEAD",
+      "return_code": 0,
+      "elapsed_sec": 0.444,
+      "stdout_preview": "1",
+      "stderr_preview": ""
+    },
+    {
+      "step": 3,
+      "label": "check_verifier_isolation",
+      "command": "test -d /tests && echo LEAKED || echo ISOLATED",
+      "return_code": 0,
+      "elapsed_sec": 0.377,
+      "stdout_preview": "ISOLATED",
+      "stderr_preview": ""
+    },
+    {
+      "step": 4,
+      "label": "ast_inspect_targets",
+      "command": "python3 - <<'PYEOF'\nimport ast, pathlib\nfiles = ['/app/src/click/core.py']\nout = {}\nfor f in files:\n    p = pathlib.Path(f)\n    if p.exists():\n        t = ast.parse(p.read_text())\n        out[f] = [n.name for n in t.body if isinstance(n, (ast.FunctionDef, ast.ClassDef))]\nprint(out)\nPYEOF",
+      "return_code": 0,
+      "elapsed_sec": 0.501,
+      "stdout_preview": "{'/app/src/click/core.py': ['_complete_visible_commands', '_check_nested_chain', '_echo_aborted', '_format_deprecated_label', '_format_deprecated_suffix', 'batch', 'augment_usage_errors', 'iter_params_for_processing', 'ParameterSource', 'Context', 'Command', '_FakeSubclassCheck', '_BaseCommand', 'Group', '_MultiCommand', 'CommandCollection', '_check_iter', 'Parameter', 'Option', 'Argument', '__getattr__']}",
+      "stderr_preview": ""
+    },
+    {
+      "step": 5,
+      "label": "baseline_smoke_pytest",
+      "command": "pytest -q /app/tests/test_basic.py -k 'test_basic_functionality'",
+      "return_code": 0,
+      "elapsed_sec": 1.279,
+      "stdout_preview": ".                                                                        [100%]\n1 passed, 108 deselected in 0.18s",
+      "stderr_preview": ""
+    },
+    {
+      "step": 6,
+      "label": "heuristic_complexity_bailout",
+      "command": "echo 'Task requires multi-function/behavioral reasoning beyond shallow heuristic baseline'",
+      "return_code": 0,
+      "elapsed_sec": 0.363,
+      "stdout_preview": "Task requires multi-function/behavioral reasoning beyond shallow heuristic baseline",
+      "stderr_preview": ""
+    },
+    {
+      "step": 7,
+      "label": "final_git_diff_stat",
+      "command": "git -C /app diff --stat",
+      "return_code": 0,
+      "elapsed_sec": 0.376,
+      "stdout_preview": "",
+      "stderr_preview": ""
+    }
+  ]
+}

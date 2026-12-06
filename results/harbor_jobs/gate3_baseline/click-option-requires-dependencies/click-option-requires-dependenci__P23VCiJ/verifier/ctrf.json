@@ -1,0 +1,80 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 5,
+            "passed": 0,
+            "failed": 5,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796482163.1910582,
+            "stop": 1796482163.7770767
+        },
+        "tests": [
+            {
+                "name": "::test_requires_options_fails_when_dependency_missing",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00325539300138189,
+                "start": 1796482163.2500796,
+                "stop": 1796482163.3825727,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py",
+                "trace": "runner = <click.testing.CliRunner object at 0x7f7b43c18a70>\n\n    def test_requires_options_fails_when_dependency_missing(runner):\n        @click.command()\n>       @click.option(\"--tls-cert\", requires_options=[\"tls_key\"])\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:17: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/click/decorators.py:374: in decorator\n    _param_memo(f, cls(param_decls, **attrs))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <[AttributeError(\"'Option' object has no attribute 'name'\") raised in repr()] Option object at 0x7f7b43ba5f10>\nparam_decls = ('--tls-cert',), show_default = None, prompt = False\nconfirmation_prompt = False, prompt_required = True, hide_input = False\nis_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False\nallow_from_autoenv = True, type = None, help = None, hidden = False\nshow_choices = True, show_envvar = False, deprecated = False\nattrs = {'requires_options': ['tls_key']}\n\n    def __init__(\n        self,\n        param_decls: cabc.Sequence[str] | None = None,\n        show_default: bool | str | None = None,\n        prompt: bool | str = False,\n        confirmation_prompt: bool | str = False,\n        prompt_required: bool = True,\n        hide_input: bool = False,\n        is_flag: bool | None = None,\n        flag_value: t.Any = UNSET,\n        multiple: bool = False,\n        count: bool = False,\n        allow_from_autoenv: bool = True,\n        type: types.ParamType[t.Any] | t.Any | None = None,\n        help: str | None = None,\n        hidden: bool = False,\n        show_choices: bool = True,\n        show_envvar: bool = False,\n        deprecated: bool | str = False,\n        **attrs: t.Any,\n    ) -> None:\n>       super().__init__(\n            param_decls,\n            type=type,\n            multiple=multiple,\n            deprecated=deprecated,\n            help=help,\n            **attrs,\n        )\nE       TypeError: Parameter.__init__() got an unexpected keyword argument 'requires_options'\n\nsrc/click/core.py:3004: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "::test_requires_options_passes_when_dependency_supplied_via_cli_or_env",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.002781652001431212,
+                "start": 1796482163.3836048,
+                "stop": 1796482163.4999979,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py",
+                "trace": "runner = <click.testing.CliRunner object at 0x7f7b43c19c70>\n\n    def test_requires_options_passes_when_dependency_supplied_via_cli_or_env(runner):\n        @click.command()\n>       @click.option(\"--tls-cert\", requires_options=[\"tls_key\"])\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:29: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/click/decorators.py:374: in decorator\n    _param_memo(f, cls(param_decls, **attrs))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <[AttributeError(\"'Option' object has no attribute 'name'\") raised in repr()] Option object at 0x7f7b43857590>\nparam_decls = ('--tls-cert',), show_default = None, prompt = False\nconfirmation_prompt = False, prompt_required = True, hide_input = False\nis_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False\nallow_from_autoenv = True, type = None, help = None, hidden = False\nshow_choices = True, show_envvar = False, deprecated = False\nattrs = {'requires_options': ['tls_key']}\n\n    def __init__(\n        self,\n        param_decls: cabc.Sequence[str] | None = None,\n        show_default: bool | str | None = None,\n        prompt: bool | str = False,\n        confirmation_prompt: bool | str = False,\n        prompt_required: bool = True,\n        hide_input: bool = False,\n        is_flag: bool | None = None,\n        flag_value: t.Any = UNSET,\n        multiple: bool = False,\n        count: bool = False,\n        allow_from_autoenv: bool = True,\n        type: types.ParamType[t.Any] | t.Any | None = None,\n        help: str | None = None,\n        hidden: bool = False,\n        show_choices: bool = True,\n        show_envvar: bool = False,\n        deprecated: bool | str = False,\n        **attrs: t.Any,\n    ) -> None:\n>       super().__init__(\n            param_decls,\n            type=type,\n            multiple=multiple,\n            deprecated=deprecated,\n            help=help,\n            **attrs,\n        )\nE       TypeError: Parameter.__init__() got an unexpected keyword argument 'requires_options'\n\nsrc/click/core.py:3004: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "::test_requires_options_inactive_when_parent_option_not_passed",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0010633039983076742,
+                "start": 1796482163.5005562,
+                "stop": 1796482163.595475,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py",
+                "trace": "runner = <click.testing.CliRunner object at 0x7f7b43bdfdd0>\n\n    def test_requires_options_inactive_when_parent_option_not_passed(runner):\n        @click.command()\n>       @click.option(\"--tls-cert\", requires_options=[\"tls_key\"])\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:45: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/click/decorators.py:374: in decorator\n    _param_memo(f, cls(param_decls, **attrs))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <[AttributeError(\"'Option' object has no attribute 'name'\") raised in repr()] Option object at 0x7f7b438576e0>\nparam_decls = ('--tls-cert',), show_default = None, prompt = False\nconfirmation_prompt = False, prompt_required = True, hide_input = False\nis_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False\nallow_from_autoenv = True, type = None, help = None, hidden = False\nshow_choices = True, show_envvar = False, deprecated = False\nattrs = {'requires_options': ['tls_key']}\n\n    def __init__(\n        self,\n        param_decls: cabc.Sequence[str] | None = None,\n        show_default: bool | str | None = None,\n        prompt: bool | str = False,\n        confirmation_prompt: bool | str = False,\n        prompt_required: bool = True,\n        hide_input: bool = False,\n        is_flag: bool | None = None,\n        flag_value: t.Any = UNSET,\n        multiple: bool = False,\n        count: bool = False,\n        allow_from_autoenv: bool = True,\n        type: types.ParamType[t.Any] | t.Any | None = None,\n        help: str | None = None,\n        hidden: bool = False,\n        show_choices: bool = True,\n        show_envvar: bool = False,\n        deprecated: bool | str = False,\n        **attrs: t.Any,\n    ) -> None:\n>       super().__init__(\n            param_decls,\n            type=type,\n            multiple=multiple,\n            deprecated=deprecated,\n            help=help,\n            **attrs,\n        )\nE       TypeError: Parameter.__init__() got an unexpected keyword argument 'requires_options'\n\nsrc/click/core.py:3004: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "::test_requires_options_multiple_dependencies_and_string_shorthand",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0009973729993362213,
+                "start": 1796482163.5959394,
+                "stop": 1796482163.6890152,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py",
+                "trace": "runner = <click.testing.CliRunner object at 0x7f7b43857950>\n\n    def test_requires_options_multiple_dependencies_and_string_shorthand(runner):\n        @click.command()\n>       @click.option(\"--auth\", is_flag=True, requires_options=(\"user\", \"token\"))\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:57: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/click/decorators.py:374: in decorator\n    _param_memo(f, cls(param_decls, **attrs))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <[AttributeError(\"'Option' object has no attribute 'name'\") raised in repr()] Option object at 0x7f7b43855250>\nparam_decls = ('--auth',), show_default = None, prompt = False\nconfirmation_prompt = False, prompt_required = True, hide_input = False\nis_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False\nallow_from_autoenv = True, type = None, help = None, hidden = False\nshow_choices = True, show_envvar = False, deprecated = False\nattrs = {'requires_options': ('user', 'token')}\n\n    def __init__(\n        self,\n        param_decls: cabc.Sequence[str] | None = None,\n        show_default: bool | str | None = None,\n        prompt: bool | str = False,\n        confirmation_prompt: bool | str = False,\n        prompt_required: bool = True,\n        hide_input: bool = False,\n        is_flag: bool | None = None,\n        flag_value: t.Any = UNSET,\n        multiple: bool = False,\n        count: bool = False,\n        allow_from_autoenv: bool = True,\n        type: types.ParamType[t.Any] | t.Any | None = None,\n        help: str | None = None,\n        hidden: bool = False,\n        show_choices: bool = True,\n        show_envvar: bool = False,\n        deprecated: bool | str = False,\n        **attrs: t.Any,\n    ) -> None:\n>       super().__init__(\n            param_decls,\n            type=type,\n            multiple=multiple,\n            deprecated=deprecated,\n            help=help,\n            **attrs,\n        )\nE       TypeError: Parameter.__init__() got an unexpected keyword argument 'requires_options'\n\nsrc/click/core.py:3004: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "::test_requires_options_help_annotation_and_info_dict",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0009528900009172503,
+                "start": 1796482163.6895723,
+                "stop": 1796482163.776703,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py",
+                "trace": "runner = <click.testing.CliRunner object at 0x7f7b438558e0>\n\n    def test_requires_options_help_annotation_and_info_dict(runner):\n        @click.command()\n>       @click.option(\"--tls-cert\", help=\"Certificate path.\", requires_options=[\"tls_key\"])\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:75: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/click/decorators.py:374: in decorator\n    _param_memo(f, cls(param_decls, **attrs))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <[AttributeError(\"'Option' object has no attribute 'name'\") raised in repr()] Option object at 0x7f7b43855a90>\nparam_decls = ('--tls-cert',), show_default = None, prompt = False\nconfirmation_prompt = False, prompt_required = True, hide_input = False\nis_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False\nallow_from_autoenv = True, type = None, help = 'Certificate path.'\nhidden = False, show_choices = True, show_envvar = False, deprecated = False\nattrs = {'requires_options': ['tls_key']}\n\n    def __init__(\n        self,\n        param_decls: cabc.Sequence[str] | None = None,\n        show_default: bool | str | None = None,\n        prompt: bool | str = False,\n        confirmation_prompt: bool | str = False,\n        prompt_required: bool = True,\n        hide_input: bool = False,\n        is_flag: bool | None = None,\n        flag_value: t.Any = UNSET,\n        multiple: bool = False,\n        count: bool = False,\n        allow_from_autoenv: bool = True,\n        type: types.ParamType[t.Any] | t.Any | None = None,\n        help: str | None = None,\n        hidden: bool = False,\n        show_choices: bool = True,\n        show_envvar: bool = False,\n        deprecated: bool | str = False,\n        **attrs: t.Any,\n    ) -> None:\n>       super().__init__(\n            param_decls,\n            type=type,\n            multiple=multiple,\n            deprecated=deprecated,\n            help=help,\n            **attrs,\n        )\nE       TypeError: Parameter.__init__() got an unexpected keyword argument 'requires_options'\n\nsrc/click/core.py:3004: TypeError",
+                "message": "The test failed in the call phase"
+            }
+        ]
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "/home/antigravity/click-harbor-factory/tasks/click-option-requires-dependencies"
+    },
+    "trial_name": "click-option-requires-dependenci__P23VCiJ",
+    "trials_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate3_baseline/click-option-requires-dependencies",
+    "agent": {
+        "import_path": "pipeline.baseline_agent:ClickBaselineAgent"
+    },
+    "job_id": "45ad2bb9-dab0-4198-b4ed-da59b7d30647"
+}

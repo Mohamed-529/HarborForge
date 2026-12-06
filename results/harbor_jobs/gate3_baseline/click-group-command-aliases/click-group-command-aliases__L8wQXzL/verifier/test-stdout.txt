@@ -1,0 +1,354 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: json-ctrf-0.3.5
+collected 40 items
+
+tests/test_commands.py .....                                             [ 12%]
+tests/test_formatting.py .....                                           [ 25%]
+tests/test_info_dict.py ..............................                   [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_commands.py::test_other_command_invoke
+PASSED tests/test_commands.py::test_other_command_forward
+PASSED tests/test_commands.py::test_forwarded_params_consistency
+PASSED tests/test_commands.py::test_auto_shorthelp
+PASSED tests/test_commands.py::test_command_no_args_is_help
+PASSED tests/test_formatting.py::test_basic_functionality
+PASSED tests/test_formatting.py::test_wrapping_long_options_strings
+PASSED tests/test_formatting.py::test_wrapping_long_command_name
+PASSED tests/test_formatting.py::test_formatting_empty_help_lines
+PASSED tests/test_formatting.py::test_formatting_usage_error
+PASSED tests/test_info_dict.py::test_parameter[Func ParamType]
+PASSED tests/test_info_dict.py::test_parameter[UNPROCESSED ParamType]
+PASSED tests/test_info_dict.py::test_parameter[STRING ParamType]
+PASSED tests/test_info_dict.py::test_parameter[Choice ParamType]
+PASSED tests/test_info_dict.py::test_parameter[DateTime ParamType]
+PASSED tests/test_info_dict.py::test_parameter[INT ParamType]
+PASSED tests/test_info_dict.py::test_parameter[IntRange ParamType]
+PASSED tests/test_info_dict.py::test_parameter[FLOAT ParamType]
+PASSED tests/test_info_dict.py::test_parameter[FloatRange ParamType]
+PASSED tests/test_info_dict.py::test_parameter[Bool ParamType]
+PASSED tests/test_info_dict.py::test_parameter[UUID ParamType]
+PASSED tests/test_info_dict.py::test_parameter[File ParamType]
+PASSED tests/test_info_dict.py::test_parameter[Path ParamType]
+PASSED tests/test_info_dict.py::test_parameter[Tuple ParamType]
+PASSED tests/test_info_dict.py::test_parameter[Option]
+PASSED tests/test_info_dict.py::test_parameter[Flag Option]
+PASSED tests/test_info_dict.py::test_parameter[Argument]
+PASSED tests/test_info_dict.py::test_command[Command]
+PASSED tests/test_info_dict.py::test_command[Group]
+PASSED tests/test_info_dict.py::test_command[Nested Group]
+PASSED tests/test_info_dict.py::test_context
+PASSED tests/test_info_dict.py::test_paramtype_no_name
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[None-option]
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[None-argument]
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[empty-option]
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[empty-argument]
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[single-line-option]
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[single-line-argument]
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[multi-line-option]
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[multi-line-argument]
+============================== 40 passed in 0.43s ==============================
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: json-ctrf-0.3.5
+collected 5 items
+
+. FFFFF                                                                  [100%]
+
+=================================== FAILURES ===================================
+__________________ test_group_dispatches_subcommand_by_alias ___________________
+
+runner = <click.testing.CliRunner object at 0x7f965e6a2cc0>
+
+    def test_group_dispatches_subcommand_by_alias(runner):
+        @click.group()
+        def cli():
+            pass
+    
+>       @cli.command(aliases=["d", "dep"])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+f = <function test_group_dispatches_subcommand_by_alias.<locals>.deploy at 0x7f965e51a840>
+
+    def decorator(f: _AnyCallable) -> CmdType:
+        if isinstance(f, Command):
+            raise TypeError("Attempted to convert a callback into a command twice.")
+    
+        attr_params = attrs.pop("params", None)
+        params = attr_params if attr_params is not None else []
+    
+        try:
+            decorator_params = f.__click_params__  # type: ignore
+        except AttributeError:
+            pass
+        else:
+            del f.__click_params__  # type: ignore
+            params.extend(reversed(decorator_params))
+    
+        if attrs.get("help") is None:
+            attrs["help"] = f.__doc__
+    
+        if t.TYPE_CHECKING:
+            assert cls is not None
+            assert not callable(name)
+    
+        if name is not None:
+            cmd_name = name
+        else:
+            cmd_name = f.__name__.lower().replace("_", "-")
+            cmd_left, sep, suffix = cmd_name.rpartition("-")
+    
+            if sep and suffix in {"command", "cmd", "group", "grp"}:
+                cmd_name = cmd_left
+    
+>       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+
+src/click/decorators.py:248: TypeError
+_________________ test_group_resolves_canonical_name_for_alias _________________
+
+runner = <click.testing.CliRunner object at 0x7f965e6a2480>
+
+    def test_group_resolves_canonical_name_for_alias(runner):
+        seen = {}
+    
+        @click.group()
+        @click.pass_context
+        def cli(ctx):
+            seen["subcommand"] = ctx.invoked_subcommand
+    
+>       @cli.command(aliases=["ls"])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+f = <function test_group_resolves_canonical_name_for_alias.<locals>.list_items at 0x7f965e51afc0>
+
+    def decorator(f: _AnyCallable) -> CmdType:
+        if isinstance(f, Command):
+            raise TypeError("Attempted to convert a callback into a command twice.")
+    
+        attr_params = attrs.pop("params", None)
+        params = attr_params if attr_params is not None else []
+    
+        try:
+            decorator_params = f.__click_params__  # type: ignore
+        except AttributeError:
+            pass
+        else:
+            del f.__click_params__  # type: ignore
+            params.extend(reversed(decorator_params))
+    
+        if attrs.get("help") is None:
+            attrs["help"] = f.__doc__
+    
+        if t.TYPE_CHECKING:
+            assert cls is not None
+            assert not callable(name)
+    
+        if name is not None:
+            cmd_name = name
+        else:
+            cmd_name = f.__name__.lower().replace("_", "-")
+            cmd_left, sep, suffix = cmd_name.rpartition("-")
+    
+            if sep and suffix in {"command", "cmd", "group", "grp"}:
+                cmd_name = cmd_left
+    
+>       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+
+src/click/decorators.py:248: TypeError
+____________ test_primary_command_name_takes_precedence_over_alias _____________
+
+runner = <click.testing.CliRunner object at 0x7f965e6ae5a0>
+
+    def test_primary_command_name_takes_precedence_over_alias(runner):
+        @click.group()
+        def cli():
+            pass
+    
+>       @cli.command(name="run", aliases=["r"])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+f = <function test_primary_command_name_takes_precedence_over_alias.<locals>.run_cmd at 0x7f965e51b380>
+
+    def decorator(f: _AnyCallable) -> CmdType:
+        if isinstance(f, Command):
+            raise TypeError("Attempted to convert a callback into a command twice.")
+    
+        attr_params = attrs.pop("params", None)
+        params = attr_params if attr_params is not None else []
+    
+        try:
+            decorator_params = f.__click_params__  # type: ignore
+        except AttributeError:
+            pass
+        else:
+            del f.__click_params__  # type: ignore
+            params.extend(reversed(decorator_params))
+    
+        if attrs.get("help") is None:
+            attrs["help"] = f.__doc__
+    
+        if t.TYPE_CHECKING:
+            assert cls is not None
+            assert not callable(name)
+    
+        if name is not None:
+            cmd_name = name
+        else:
+            cmd_name = f.__name__.lower().replace("_", "-")
+            cmd_left, sep, suffix = cmd_name.rpartition("-")
+    
+            if sep and suffix in {"command", "cmd", "group", "grp"}:
+                cmd_name = cmd_left
+    
+>       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+
+src/click/decorators.py:248: TypeError
+______ test_group_help_renders_aliases_and_list_commands_stays_canonical _______
+
+runner = <click.testing.CliRunner object at 0x7f965e517d70>
+
+    def test_group_help_renders_aliases_and_list_commands_stays_canonical(runner):
+        @click.group()
+        def cli():
+            pass
+    
+>       @cli.command(aliases=["d", "dep"])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+f = <function test_group_help_renders_aliases_and_list_commands_stays_canonical.<locals>.deploy at 0x7f965e51a980>
+
+    def decorator(f: _AnyCallable) -> CmdType:
+        if isinstance(f, Command):
+            raise TypeError("Attempted to convert a callback into a command twice.")
+    
+        attr_params = attrs.pop("params", None)
+        params = attr_params if attr_params is not None else []
+    
+        try:
+            decorator_params = f.__click_params__  # type: ignore
+        except AttributeError:
+            pass
+        else:
+            del f.__click_params__  # type: ignore
+            params.extend(reversed(decorator_params))
+    
+        if attrs.get("help") is None:
+            attrs["help"] = f.__doc__
+    
+        if t.TYPE_CHECKING:
+            assert cls is not None
+            assert not callable(name)
+    
+        if name is not None:
+            cmd_name = name
+        else:
+            cmd_name = f.__name__.lower().replace("_", "-")
+            cmd_left, sep, suffix = cmd_name.rpartition("-")
+    
+            if sep and suffix in {"command", "cmd", "group", "grp"}:
+                cmd_name = cmd_left
+    
+>       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+
+src/click/decorators.py:248: TypeError
+____________ test_command_to_info_dict_exposes_aliases_when_present ____________
+
+runner = <click.testing.CliRunner object at 0x7f965e517560>
+
+    def test_command_to_info_dict_exposes_aliases_when_present(runner):
+>       @click.command(name="deploy", aliases=["d", "dep"])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+f = <function test_command_to_info_dict_exposes_aliases_when_present.<locals>.deploy at 0x7f965e51b9c0>
+
+    def decorator(f: _AnyCallable) -> CmdType:
+        if isinstance(f, Command):
+            raise TypeError("Attempted to convert a callback into a command twice.")
+    
+        attr_params = attrs.pop("params", None)
+        params = attr_params if attr_params is not None else []
+    
+        try:
+            decorator_params = f.__click_params__  # type: ignore
+        except AttributeError:
+            pass
+        else:
+            del f.__click_params__  # type: ignore
+            params.extend(reversed(decorator_params))
+    
+        if attrs.get("help") is None:
+            attrs["help"] = f.__doc__
+    
+        if t.TYPE_CHECKING:
+            assert cls is not None
+            assert not callable(name)
+    
+        if name is not None:
+            cmd_name = name
+        else:
+            cmd_name = f.__name__.lower().replace("_", "-")
+            cmd_left, sep, suffix = cmd_name.rpartition("-")
+    
+            if sep and suffix in {"command", "cmd", "group", "grp"}:
+                cmd_name = cmd_left
+    
+>       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+
+src/click/decorators.py:248: TypeError
+=========================== short test summary info ============================
+FAILED ::test_group_dispatches_subcommand_by_alias - TypeError: Command.__ini...
+FAILED ::test_group_resolves_canonical_name_for_alias - TypeError: Command.__...
+FAILED ::test_primary_command_name_takes_precedence_over_alias - TypeError: C...
+FAILED ::test_group_help_renders_aliases_and_list_commands_stays_canonical - ...
+FAILED ::test_command_to_info_dict_exposes_aliases_when_present - TypeError: ...
+============================== 5 failed in 0.83s ===============================
+=== [1/2] Running pass_to_pass regression suite ===
+=== [2/2] Running fail_to_pass feature suite ===
+=== Grading Summary: reward=0.0 | pass_to_pass=15/15 | fail_to_pass=0/5 ===

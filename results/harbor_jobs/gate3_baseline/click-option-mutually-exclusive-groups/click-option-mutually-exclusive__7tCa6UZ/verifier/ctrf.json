@@ -1,0 +1,80 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 5,
+            "passed": 0,
+            "failed": 5,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796482129.9947565,
+            "stop": 1796482130.6097171
+        },
+        "tests": [
+            {
+                "name": "::test_exclusive_group_rejects_conflicting_cli_options",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0011120539984403877,
+                "start": 1796482130.047324,
+                "stop": 1796482130.1498518,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py",
+                "trace": "runner = <click.testing.CliRunner object at 0x7fb2a9e8be00>\n\n    def test_exclusive_group_rejects_conflicting_cli_options(runner):\n        @click.command()\n        @click.option(\"--json\", \"as_json\", is_flag=True, exclusive_group=\"format\")\n>       @click.option(\"--yaml\", \"as_yaml\", is_flag=True, exclusive_group=\"format\")\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:18: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/click/decorators.py:374: in decorator\n    _param_memo(f, cls(param_decls, **attrs))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <[AttributeError(\"'Option' object has no attribute 'name'\") raised in repr()] Option object at 0x7fb2a9ed1df0>\nparam_decls = ('--yaml', 'as_yaml'), show_default = None, prompt = False\nconfirmation_prompt = False, prompt_required = True, hide_input = False\nis_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False\nallow_from_autoenv = True, type = None, help = None, hidden = False\nshow_choices = True, show_envvar = False, deprecated = False\nattrs = {'exclusive_group': 'format'}\n\n    def __init__(\n        self,\n        param_decls: cabc.Sequence[str] | None = None,\n        show_default: bool | str | None = None,\n        prompt: bool | str = False,\n        confirmation_prompt: bool | str = False,\n        prompt_required: bool = True,\n        hide_input: bool = False,\n        is_flag: bool | None = None,\n        flag_value: t.Any = UNSET,\n        multiple: bool = False,\n        count: bool = False,\n        allow_from_autoenv: bool = True,\n        type: types.ParamType[t.Any] | t.Any | None = None,\n        help: str | None = None,\n        hidden: bool = False,\n        show_choices: bool = True,\n        show_envvar: bool = False,\n        deprecated: bool | str = False,\n        **attrs: t.Any,\n    ) -> None:\n>       super().__init__(\n            param_decls,\n            type=type,\n            multiple=multiple,\n            deprecated=deprecated,\n            help=help,\n            **attrs,\n        )\nE       TypeError: Parameter.__init__() got an unexpected keyword argument 'exclusive_group'\n\nsrc/click/core.py:3004: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "::test_exclusive_group_allows_single_option_or_none",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0009926599996106233,
+                "start": 1796482130.1508164,
+                "stop": 1796482130.2825918,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py",
+                "trace": "runner = <click.testing.CliRunner object at 0x7fb2a9d019d0>\n\n    def test_exclusive_group_allows_single_option_or_none(runner):\n        @click.command()\n        @click.option(\"--json\", \"as_json\", is_flag=True, exclusive_group=\"format\")\n>       @click.option(\"--yaml\", \"as_yaml\", is_flag=True, exclusive_group=\"format\")\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:32: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/click/decorators.py:374: in decorator\n    _param_memo(f, cls(param_decls, **attrs))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <[AttributeError(\"'Option' object has no attribute 'name'\") raised in repr()] Option object at 0x7fb2a9d02360>\nparam_decls = ('--yaml', 'as_yaml'), show_default = None, prompt = False\nconfirmation_prompt = False, prompt_required = True, hide_input = False\nis_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False\nallow_from_autoenv = True, type = None, help = None, hidden = False\nshow_choices = True, show_envvar = False, deprecated = False\nattrs = {'exclusive_group': 'format'}\n\n    def __init__(\n        self,\n        param_decls: cabc.Sequence[str] | None = None,\n        show_default: bool | str | None = None,\n        prompt: bool | str = False,\n        confirmation_prompt: bool | str = False,\n        prompt_required: bool = True,\n        hide_input: bool = False,\n        is_flag: bool | None = None,\n        flag_value: t.Any = UNSET,\n        multiple: bool = False,\n        count: bool = False,\n        allow_from_autoenv: bool = True,\n        type: types.ParamType[t.Any] | t.Any | None = None,\n        help: str | None = None,\n        hidden: bool = False,\n        show_choices: bool = True,\n        show_envvar: bool = False,\n        deprecated: bool | str = False,\n        **attrs: t.Any,\n    ) -> None:\n>       super().__init__(\n            param_decls,\n            type=type,\n            multiple=multiple,\n            deprecated=deprecated,\n            help=help,\n            **attrs,\n        )\nE       TypeError: Parameter.__init__() got an unexpected keyword argument 'exclusive_group'\n\nsrc/click/core.py:3004: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "::test_exclusive_group_ignores_default_values",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0009763220004970208,
+                "start": 1796482130.2829916,
+                "stop": 1796482130.4014065,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py",
+                "trace": "runner = <click.testing.CliRunner object at 0x7fb2a9d02bd0>\n\n    def test_exclusive_group_ignores_default_values(runner):\n        @click.command()\n        @click.option(\"--host\", default=\"localhost\", exclusive_group=\"target\")\n>       @click.option(\"--socket\", default=None, exclusive_group=\"target\")\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:48: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/click/decorators.py:374: in decorator\n    _param_memo(f, cls(param_decls, **attrs))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <[AttributeError(\"'Option' object has no attribute 'name'\") raised in repr()] Option object at 0x7fb2a9d03800>\nparam_decls = ('--socket',), show_default = None, prompt = False\nconfirmation_prompt = False, prompt_required = True, hide_input = False\nis_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False\nallow_from_autoenv = True, type = None, help = None, hidden = False\nshow_choices = True, show_envvar = False, deprecated = False\nattrs = {'default': None, 'exclusive_group': 'target'}\n\n    def __init__(\n        self,\n        param_decls: cabc.Sequence[str] | None = None,\n        show_default: bool | str | None = None,\n        prompt: bool | str = False,\n        confirmation_prompt: bool | str = False,\n        prompt_required: bool = True,\n        hide_input: bool = False,\n        is_flag: bool | None = None,\n        flag_value: t.Any = UNSET,\n        multiple: bool = False,\n        count: bool = False,\n        allow_from_autoenv: bool = True,\n        type: types.ParamType[t.Any] | t.Any | None = None,\n        help: str | None = None,\n        hidden: bool = False,\n        show_choices: bool = True,\n        show_envvar: bool = False,\n        deprecated: bool | str = False,\n        **attrs: t.Any,\n    ) -> None:\n>       super().__init__(\n            param_decls,\n            type=type,\n            multiple=multiple,\n            deprecated=deprecated,\n            help=help,\n            **attrs,\n        )\nE       TypeError: Parameter.__init__() got an unexpected keyword argument 'exclusive_group'\n\nsrc/click/core.py:3004: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "::test_different_exclusive_groups_do_not_conflict",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0009500490014033858,
+                "start": 1796482130.4018302,
+                "stop": 1796482130.4893618,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py",
+                "trace": "runner = <click.testing.CliRunner object at 0x7fb2a9d031d0>\n\n    def test_different_exclusive_groups_do_not_conflict(runner):\n        @click.command()\n        @click.option(\"--json\", \"as_json\", is_flag=True, exclusive_group=\"format\")\n>       @click.option(\"--quiet\", is_flag=True, exclusive_group=\"verbosity\")\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:66: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/click/decorators.py:374: in decorator\n    _param_memo(f, cls(param_decls, **attrs))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <[AttributeError(\"'Option' object has no attribute 'name'\") raised in repr()] Option object at 0x7fb2a9d01820>\nparam_decls = ('--quiet',), show_default = None, prompt = False\nconfirmation_prompt = False, prompt_required = True, hide_input = False\nis_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False\nallow_from_autoenv = True, type = None, help = None, hidden = False\nshow_choices = True, show_envvar = False, deprecated = False\nattrs = {'exclusive_group': 'verbosity'}\n\n    def __init__(\n        self,\n        param_decls: cabc.Sequence[str] | None = None,\n        show_default: bool | str | None = None,\n        prompt: bool | str = False,\n        confirmation_prompt: bool | str = False,\n        prompt_required: bool = True,\n        hide_input: bool = False,\n        is_flag: bool | None = None,\n        flag_value: t.Any = UNSET,\n        multiple: bool = False,\n        count: bool = False,\n        allow_from_autoenv: bool = True,\n        type: types.ParamType[t.Any] | t.Any | None = None,\n        help: str | None = None,\n        hidden: bool = False,\n        show_choices: bool = True,\n        show_envvar: bool = False,\n        deprecated: bool | str = False,\n        **attrs: t.Any,\n    ) -> None:\n>       super().__init__(\n            param_decls,\n            type=type,\n            multiple=multiple,\n            deprecated=deprecated,\n            help=help,\n            **attrs,\n        )\nE       TypeError: Parameter.__init__() got an unexpected keyword argument 'exclusive_group'\n\nsrc/click/core.py:3004: TypeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "::test_exclusive_group_help_and_info_dict",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0012465990002965555,
+                "start": 1796482130.4897847,
+                "stop": 1796482130.6093397,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py",
+                "trace": "runner = <click.testing.CliRunner object at 0x7fb2a9d03e90>\n\n    def test_exclusive_group_help_and_info_dict(runner):\n        @click.command()\n>       @click.option(\"--json\", \"as_json\", is_flag=True, help=\"JSON output.\", exclusive_group=\"format\")\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:77: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/click/decorators.py:374: in decorator\n    _param_memo(f, cls(param_decls, **attrs))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <[AttributeError(\"'Option' object has no attribute 'name'\") raised in repr()] Option object at 0x7fb2aa9b5010>\nparam_decls = ('--json', 'as_json'), show_default = None, prompt = False\nconfirmation_prompt = False, prompt_required = True, hide_input = False\nis_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False\nallow_from_autoenv = True, type = None, help = 'JSON output.', hidden = False\nshow_choices = True, show_envvar = False, deprecated = False\nattrs = {'exclusive_group': 'format'}\n\n    def __init__(\n        self,\n        param_decls: cabc.Sequence[str] | None = None,\n        show_default: bool | str | None = None,\n        prompt: bool | str = False,\n        confirmation_prompt: bool | str = False,\n        prompt_required: bool = True,\n        hide_input: bool = False,\n        is_flag: bool | None = None,\n        flag_value: t.Any = UNSET,\n        multiple: bool = False,\n        count: bool = False,\n        allow_from_autoenv: bool = True,\n        type: types.ParamType[t.Any] | t.Any | None = None,\n        help: str | None = None,\n        hidden: bool = False,\n        show_choices: bool = True,\n        show_envvar: bool = False,\n        deprecated: bool | str = False,\n        **attrs: t.Any,\n    ) -> None:\n>       super().__init__(\n            param_decls,\n            type=type,\n            multiple=multiple,\n            deprecated=deprecated,\n            help=help,\n            **attrs,\n        )\nE       TypeError: Parameter.__init__() got an unexpected keyword argument 'exclusive_group'\n\nsrc/click/core.py:3004: TypeError",
+                "message": "The test failed in the call phase"
+            }
+        ]
+    }
+}

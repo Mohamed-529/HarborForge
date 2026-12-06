@@ -1,0 +1,15 @@
+{
+    "job_name": "click-clirunner-json-result",
+    "jobs_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate3_baseline",
+    "quiet": true,
+    "agents": [
+        {
+            "import_path": "pipeline.baseline_agent:ClickBaselineAgent"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "/home/antigravity/click-harbor-factory/tasks/click-clirunner-json-result"
+        }
+    ]
+}

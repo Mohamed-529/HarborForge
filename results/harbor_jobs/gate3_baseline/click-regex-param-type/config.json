@@ -1,0 +1,15 @@
+{
+    "job_name": "click-regex-param-type",
+    "jobs_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate3_baseline",
+    "quiet": true,
+    "agents": [
+        {
+            "import_path": "pipeline.baseline_agent:ClickBaselineAgent"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "/home/antigravity/click-harbor-factory/tasks/click-regex-param-type"
+        }
+    ]
+}
