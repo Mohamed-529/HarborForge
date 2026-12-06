@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from pathlib import Path
+import shutil
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_REPO_URL = "https://github.com/pallets/click.git"
@@ -16,9 +17,21 @@ BASE_TAG = "8.5.1"
 BASE_COMMIT_SHA = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
 REPO_LICENSE = "BSD-3-Clause"
 
+# Second official hackathon repository (TypeScript) for multi-repo dynamic factory proof
+ZOD_REPO_URL = "https://github.com/colinhacks/zod.git"
+ZOD_CACHE_DIR = PROJECT_ROOT / ".cache" / "zod"
+ZOD_TASKS_DIR = PROJECT_ROOT / "tasks_zod"
+
+# Default multi-model Gate 3 evaluation ladder (requires GEMINI_API_KEY for live runs)
+DEFAULT_EVAL_MODELS = ("gemini-2.5-flash", "gemini-2.5-pro")
+GEMINI_OPENAI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+
 # Pinned base image with explicit SHA-256 digest (passes Harbor v0.25.0 `unpinned-image` lint rule)
 PINNED_PYTHON_IMAGE = (
     "python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
+)
+PINNED_NODE_IMAGE = (
+    "node:20-slim@sha256:32e8a161717b98f70022a9280005c38a20233022105c0251449203095611a084"
 )
 
 # Pinned Python tooling versions (passes Harbor v0.25.0 `unpinned-python-dependency` lint rule)
@@ -37,6 +50,22 @@ DEFAULT_AUTHOR_NAME = "Click Harbor Task Factory"
 DEFAULT_AUTHOR_EMAIL = "factory@click-harbor.local"
 
 
+def resolve_harbor_bin() -> Path:
+    """Resolve the Harbor CLI executable across Linux/macOS and Windows."""
+    candidates = [
+        PROJECT_ROOT / ".venv" / "bin" / "harbor",
+        PROJECT_ROOT / ".venv" / "Scripts" / "harbor.exe",
+        PROJECT_ROOT / ".venv" / "Scripts" / "harbor",
+    ]
+    for cand in candidates:
+        if cand.exists():
+            return cand
+    found = shutil.which("harbor")
+    if found:
+        return Path(found)
+    return candidates[0]
+
+
 @dataclass
 class PipelineConfig:
     """Runtime configuration for the 4-stage Harbor v0.25.0 Feature Task Factory."""
@@ -52,5 +81,7 @@ class PipelineConfig:
     verifier_timeout_sec: float = 180.0
     agent_timeout_sec: float = 300.0
     build_timeout_sec: float = 600.0
-    harbor_bin: Path = field(default_factory=lambda: PROJECT_ROOT / ".venv" / "bin" / "harbor")
+    harbor_bin: Path = field(default_factory=resolve_harbor_bin)
     llm_model: str | None = None
+    eval_models: list[str] = field(default_factory=lambda: list(DEFAULT_EVAL_MODELS))
+    repeat_k: int = 1

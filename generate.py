@@ -20,7 +20,9 @@ from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
 
-from pipeline.config import PipelineConfig
+from pipeline.config import DEFAULT_EVAL_MODELS, PipelineConfig
+from pipeline.diversity_repeatability import compute_diversity_and_repeatability
+from pipeline.dynamic_synthesizer import generate_zod_proof
 from pipeline.stage1_miner import (
     MinedCandidate,
     ensure_repo_cloned,
@@ -255,17 +257,34 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--skip-mutation", action="store_true", help="Skip Gate 2.5 AST mutation testing")
     parser.add_argument("--verify-only", action="store_true", help="Only run Stage 4 verification on existing tasks/")
     parser.add_argument("--keep-existing", action="store_true", help="Do not clean tasks/ before packaging")
-    parser.add_argument("--model", type=str, default=None, help="Optional LLM model for Stage 2 polish & Gate 3 agent")
+    parser.add_argument("--model", type=str, default=None, help="Optional single LLM model for Stage 2 polish & Gate 3 agent")
+    parser.add_argument(
+        "--eval-models",
+        type=str,
+        default=",".join(DEFAULT_EVAL_MODELS),
+        help="Comma-separated Gate 3 evaluation models (default: gemini-2.5-flash,gemini-2.5-pro)",
+    )
+    parser.add_argument("--repeat-k", type=int, default=3, help="Repeatability determinism audit passes (default: 3)")
+    parser.add_argument("--zod-proof", action="store_true", help="Also generate 2nd-codebase colinhacks/zod Harbor v0.25.0 proof")
     parser.add_argument("--tasks", "--commits", dest="tasks", nargs="*", default=None, help="Optional explicit task slug prefixes to package")
     return parser.parse_args(argv)
 
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
+    eval_models = [m.strip() for m in (args.eval_models or "").split(",") if m.strip()]
     config = PipelineConfig(
         num_tasks=args.num_tasks,
         llm_model=args.model,
+        eval_models=eval_models or list(DEFAULT_EVAL_MODELS),
+        repeat_k=args.repeat_k,
     )
+    if args.zod_proof:
+        zod_res = generate_zod_proof(results_dir=config.results_dir)
+        console.print(
+            f"[bold green]✓ Generated {zod_res['task_count']} colinhacks/zod@{zod_res['base_tag']} "
+            f"TypeScript Harbor tasks -> results/zod_proof.json[/bold green]"
+        )
     result = run_pipeline(
         config,
         clean_tasks=not args.keep_existing,
@@ -276,6 +295,7 @@ def main(argv: list[str] | None = None) -> int:
         pinned_shas=args.tasks,
         max_workers=args.workers,
     )
+    compute_diversity_and_repeatability(results_dir=config.results_dir, repeat_k=config.repeat_k)
     summary = result.get("summary")
     if summary and summary["fully_verified_tasks"] < summary["total_tasks"]:
         return 1

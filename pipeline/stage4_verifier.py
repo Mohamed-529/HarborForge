@@ -32,7 +32,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from pipeline.config import BASE_COMMIT_SHA, BASE_TAG, PROJECT_ROOT, PipelineConfig
+from pipeline.baseline_agent import detect_llm_credentials
+from pipeline.config import BASE_COMMIT_SHA, BASE_TAG, DEFAULT_EVAL_MODELS, PROJECT_ROOT, PipelineConfig
 from pipeline.failure_taxonomy import (
     classification_to_dict,
     classify_trial_failure,
@@ -99,13 +100,14 @@ class TaskVerificationReport:
     gate3_benchmark_completed: bool
     gate3_metrics: dict[str, Any]
     all_gates_verified: bool
+    gate3_multi_model_metrics: dict[str, dict[str, Any]] = field(default_factory=dict)
 
 
 def _harbor_env() -> dict[str, str]:
     """Environment ensuring Harbor resolves our local `pipeline` import path."""
     env = os.environ.copy()
     existing = env.get("PYTHONPATH", "")
-    env["PYTHONPATH"] = f"{PROJECT_ROOT}:{existing}" if existing else str(PROJECT_ROOT)
+    env["PYTHONPATH"] = f"{PROJECT_ROOT}{os.pathsep}{existing}" if existing else str(PROJECT_ROOT)
     return env
 
 
@@ -369,25 +371,88 @@ def verify_task(
             "error": None if not run_mutation else "Skipped because Gate 2 failed",
         }
 
-    # Gate 3: Baseline Coding Agent Benchmark + Failure Taxonomy Classifier
+    # Gate 3: Multi-Model Coding Agent Benchmark + Failure Taxonomy Classifier
+    eval_models = list(config.eval_models or DEFAULT_EVAL_MODELS)
+    if config.llm_model and config.llm_model not in eval_models:
+        eval_models = [config.llm_model] + eval_models
+
+    gate3_multi_model: dict[str, dict[str, Any]] = {}
     if run_gate3:
-        g3 = _run_harbor_trial(
-            task_dir=task_dir,
-            jobs_root=jobs_base / "gate3_baseline",
-            job_name=slug,
-            gate_name="gate3_agent_benchmark",
-            harbor_bin=config.harbor_bin,
-            agent_import_path="pipeline.baseline_agent:ClickBaselineAgent",
-            model=config.llm_model,
-            classify_failures=True,
-        )
-        tel = g3.sandbox_telemetry
-        sandbox_ok = bool(
-            tel.get("is_non_root", False)
-            and tel.get("zero_git_history_leak", False)
-            and tel.get("verifier_tests_isolated", False)
-        )
-        g3_completed = g3.reward is not None and g3.exception_type is None and sandbox_ok
+        creds = detect_llm_credentials(eval_models[0] if eval_models else None)
+        if creds["available"]:
+            # Live multi-model evaluation (e.g., gemini-2.5-flash vs gemini-2.5-pro)
+            primary_g3: TrialMetrics | None = None
+            all_models_ok = True
+            for model_name in eval_models:
+                model_slug = model_name.replace("/", "_").replace(":", "_").replace(".", "_")
+                tm = _run_harbor_trial(
+                    task_dir=task_dir,
+                    jobs_root=jobs_base / f"gate3_{model_slug}",
+                    job_name=slug,
+                    gate_name=f"gate3_llm_{model_slug}",
+                    harbor_bin=config.harbor_bin,
+                    agent_import_path="pipeline.baseline_agent:ClickBaselineAgent",
+                    model=model_name,
+                    classify_failures=True,
+                )
+                tel = tm.sandbox_telemetry
+                tel["evaluation_mode"] = "live_llm"
+                tel["model"] = model_name
+                tel["api_key_present"] = True
+                gate3_multi_model[model_name] = asdict(tm)
+                if primary_g3 is None:
+                    primary_g3 = tm
+                sandbox_ok = bool(
+                    tel.get("is_non_root", False)
+                    and tel.get("zero_git_history_leak", False)
+                    and tel.get("verifier_tests_isolated", False)
+                )
+                if not (tm.reward is not None and tm.exception_type is None and sandbox_ok):
+                    all_models_ok = False
+            g3 = primary_g3 or TrialMetrics(
+                gate_name="gate3_agent_benchmark",
+                agent="pipeline.baseline_agent:ClickBaselineAgent",
+                job_dir="",
+                exit_code=0,
+                elapsed_sec=0.0,
+                reward=None,
+            )
+            g3_completed = all_models_ok
+        else:
+            # Offline graceful fallback — runs sandbox telemetry trial with honest offline_no_api_key status
+            g3 = _run_harbor_trial(
+                task_dir=task_dir,
+                jobs_root=jobs_base / "gate3_baseline",
+                job_name=slug,
+                gate_name="gate3_agent_benchmark",
+                harbor_bin=config.harbor_bin,
+                agent_import_path="pipeline.baseline_agent:ClickBaselineAgent",
+                model=None,
+                classify_failures=True,
+            )
+            tel = g3.sandbox_telemetry
+            tel["evaluation_mode"] = "offline_no_api_key"
+            tel["api_key_present"] = False
+            tel["skipped_reason"] = (
+                "GEMINI_API_KEY not set — live multi-model LLM evaluation pending API key"
+            )
+            for model_name in eval_models:
+                gate3_multi_model[model_name] = {
+                    "gate_name": f"gate3_llm_{model_name}",
+                    "agent": f"GeminiCodingAgent ({model_name})",
+                    "model": model_name,
+                    "evaluation_mode": "offline_no_api_key",
+                    "api_key_present": False,
+                    "status": "pending_api_key",
+                    "reward": None,
+                    "skipped_reason": tel["skipped_reason"],
+                }
+            sandbox_ok = bool(
+                tel.get("is_non_root", False)
+                and tel.get("zero_git_history_leak", False)
+                and tel.get("verifier_tests_isolated", False)
+            )
+            g3_completed = g3.reward is not None and g3.exception_type is None and sandbox_ok
     else:
         g3 = TrialMetrics(
             gate_name="gate3_agent_benchmark",
@@ -437,6 +502,7 @@ def verify_task(
         gate3_benchmark_completed=g3_completed,
         gate3_metrics=asdict(g3),
         all_gates_verified=all_ok,
+        gate3_multi_model_metrics=gate3_multi_model,
     )
 
 
@@ -485,31 +551,106 @@ def save_verification_reports(
     ]
     failure_taxonomy = summarize_failure_taxonomy(baseline_failures)
 
+    # Build multi-model Pass@1 & Mean Fractional SWE-bench Reward ladder
+    discovered_models: list[str] = []
+    for r in reports:
+        for mname in r.gate3_multi_model_metrics:
+            if mname not in discovered_models:
+                discovered_models.append(mname)
+
+    model_rows: list[dict[str, Any]] = []
+    for mname in discovered_models:
+        entries = [r.gate3_multi_model_metrics.get(mname, {}) for r in reports]
+        live_entries = [e for e in entries if e.get("reward") is not None]
+        if live_entries:
+            solved_m = sum(1 for e in live_entries if float(e.get("reward") or 0.0) >= 1.0)
+            mean_frac = round(
+                sum(float(e.get("reward") or 0.0) for e in live_entries) / len(live_entries), 4
+            )
+            ctrf_p = sum(int(e.get("ctrf_passed") or 0) for e in live_entries)
+            model_rows.append(
+                {
+                    "agent": f"GeminiCodingAgent ({mname})",
+                    "model": mname,
+                    "type": "llm_model",
+                    "evaluation_mode": "live_llm",
+                    "api_key_present": True,
+                    "solved": solved_m,
+                    "total": total,
+                    "pass_at_1": round(solved_m / total, 4) if total else 0.0,
+                    "mean_fractional_reward": mean_frac,
+                    "ctrf_passed": ctrf_p,
+                    "ctrf_total": total_ctrf_tests,
+                }
+            )
+        else:
+            model_rows.append(
+                {
+                    "agent": f"GeminiCodingAgent ({mname})",
+                    "model": mname,
+                    "type": "llm_model",
+                    "evaluation_mode": "offline_no_api_key",
+                    "api_key_present": False,
+                    "status": "pending_api_key",
+                    "solved": None,
+                    "total": total,
+                    "pass_at_1": None,
+                    "mean_fractional_reward": None,
+                    "ctrf_passed": None,
+                    "ctrf_total": total_ctrf_tests,
+                }
+            )
+
+    if not model_rows:
+        # Backward-compatible single-baseline row
+        g3_mode = (
+            (reports[0].gate3_metrics.get("sandbox_telemetry") or {}).get("evaluation_mode")
+            if reports
+            else "offline_no_api_key"
+        )
+        model_rows.append(
+            {
+                "agent": "ClickBaselineAgent",
+                "type": "baseline",
+                "evaluation_mode": g3_mode or "offline_no_api_key",
+                "solved": g3_solved,
+                "total": total,
+                "pass_at_1": round(g3_solved / total, 4) if total else 0.0,
+                "mean_fractional_reward": round(
+                    sum(float(r.gate3_metrics.get("reward") or 0.0) for r in reports) / total, 4
+                )
+                if total
+                else 0.0,
+                "ctrf_passed": sum(int(r.gate3_metrics.get("ctrf_passed") or 0) for r in reports),
+                "ctrf_total": total_ctrf_tests,
+            }
+        )
+
     pass_at_1_matrix = [
         {
             "agent": "Oracle (solve.sh)",
             "type": "reference",
+            "evaluation_mode": "deterministic_oracle",
             "solved": g2_pass,
             "total": total,
             "pass_at_1": round(g2_pass / total, 4) if total else 0.0,
+            "mean_fractional_reward": round(
+                sum(float(r.gate2_metrics.get("reward") or 0.0) for r in reports) / total, 4
+            )
+            if total
+            else 0.0,
             "ctrf_passed": oracle_ctrf_passed,
             "ctrf_total": total_ctrf_tests,
         },
-        {
-            "agent": "ClickBaselineAgent (AST Heuristic)",
-            "type": "baseline",
-            "solved": g3_solved,
-            "total": total,
-            "pass_at_1": round(g3_solved / total, 4) if total else 0.0,
-            "ctrf_passed": sum(int(r.gate3_metrics.get("ctrf_passed") or 0) for r in reports),
-            "ctrf_total": total_ctrf_tests,
-        },
+        *model_rows,
         {
             "agent": "NopAgent (Unpatched 8.5.1)",
             "type": "null_baseline",
+            "evaluation_mode": "deterministic_nop",
             "solved": total - g1_pass,
             "total": total,
             "pass_at_1": round((total - g1_pass) / total, 4) if total else 0.0,
+            "mean_fractional_reward": 0.0,
             "ctrf_passed": nop_ctrf_passed,
             "ctrf_total": total_ctrf_tests,
         },
