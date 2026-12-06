@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Click Harbor Task Factory — Verification & Benchmark Studio</title>
+  <meta name="description" content="Harbor v0.25.0 automated coding task factory, AST zero-leakage auditor, mutation testing harness, and agent benchmark studio for pallets/click." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>Click Harbor Task Factory</h1>
+        <span class="brand-meta" id="headerMeta">pallets/click@8.5.1 · Harbor v0.25.0</span>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn" id="exportCsvBtn" href="/api/leaderboard.csv" download="click-harbor-leaderboard.csv">Export CSV</a>
+        <a class="btn" id="exportJsonBtn" href="/api/leaderboard.json" download="click-harbor-leaderboard.json">Export JSON</a>
+        <button class="btn" id="themeToggleBtn" type="button">Dark Mode</button>
+        <button class="btn btn-primary" id="openRunModalBtn" type="button">Run Pipeline</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Top KPI Rail -->
+    <section class="kpi-rail" aria-label="Pipeline Summary Metrics">
+      <div class="kpi-cell">
+        <div class="kpi-label">Verified Harbor Tasks</div>
+        <div class="kpi-value ok" id="kpiVerified">—</div>
+        <div class="kpi-sub" id="kpiArchetypes">4 feature archetypes · 8.5.1</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">Harbor Lint &amp; Leakage</div>
+        <div class="kpi-value ok" id="kpiLintLeak">—</div>
+        <div class="kpi-sub">17/17 rules · 6 leak vectors</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">Spec Completeness</div>
+        <div class="kpi-value accent" id="kpiSpecScore">—</div>
+        <div class="kpi-sub">Deterministic 0–100 rubric</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">AST Mutation Kill Rate</div>
+        <div class="kpi-value ok" id="kpiMutationKill">—</div>
+        <div class="kpi-sub" id="kpiMutationCounts">Gate 2.5 verifier strength</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">Pass@1 Signal</div>
+        <div class="kpi-value compact" id="kpiPassAt1">Oracle 100% · Base 12.5%</div>
+        <div class="kpi-sub" id="kpiCtrfTotal">Nop 0% · SWE-bench F2P + P2P checks</div>
+      </div>
+    </section>
+
+    <!-- Primary Tabs -->
+    <nav class="tabs-bar" aria-label="Observability Views">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" role="tab" data-tab="matrix" id="tabMatrix">Verification Matrix</button>
+        <button class="tab-btn" role="tab" data-tab="inspector" id="tabInspector">Task &amp; Diff Inspector</button>
+        <button class="tab-btn" role="tab" data-tab="ast" id="tabAst">AST Dependency Graph</button>
+        <button class="tab-btn" role="tab" data-tab="analytics" id="tabAnalytics">Benchmark &amp; Failure Taxonomy</button>
+      </div>
+      <div class="status-inline" id="pipelineStatusInline">Pipeline: idle</div>
+    </nav>
+
+    <!-- PANEL 1: VERIFICATION MATRIX -->
+    <section class="panel active" id="panel-matrix">
+      <div class="filter-bar">
+        <div class="filter-group">
+          <input class="input" id="searchInput" type="search" placeholder="Filter tasks or modules..." aria-label="Filter tasks" />
+          <select class="select" id="archetypeFilter" aria-label="Filter by archetype">
+            <option value="all">All Archetypes</option>
+            <option value="option_and_param_rules">option_and_param_rules</option>
+            <option value="parser_and_group_rules">parser_and_group_rules</option>
+            <option value="validation_and_type_ux">validation_and_type_ux</option>
+            <option value="formatting_and_output_layout">formatting_and_output_layout</option>
+          </select>
+          <select class="select" id="difficultyFilter" aria-label="Filter by difficulty">
+            <option value="all">All Difficulties</option>
+            <option value="easy">easy</option>
+            <option value="medium">medium</option>
+            <option value="hard">hard</option>
+          </select>
+        </div>
+        <div class="mono" style="font-size: 12px; color: var(--ink-muted);" id="rowCountLabel">Showing 0 tasks</div>
+      </div>
+
+      <div class="surface table-wrap">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th>Task Bundle</th>
+              <th>Archetype</th>
+              <th>Diff</th>
+              <th>ΔCC / Coupling</th>
+              <th>Spec Score</th>
+              <th>Gate 0 (Lint + Leak)</th>
+              <th>Gate 1 (nop)</th>
+              <th>Gate 2 (oracle)</th>
+              <th>Gate 2.5 (Mutation Kill)</th>
+              <th>Gate 3 (Baseline &amp; Taxonomy)</th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody">
+            <tr><td colspan="10" style="text-align:center; padding: 32px; color: var(--ink-muted);">Loading Harbor verification report...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PANEL 2: TASK INSPECTOR & SIDE-BY-SIDE DIFF VIEWER -->
+    <section class="panel" id="panel-inspector">
+      <div class="inspector-head">
+        <div class="filter-group">
+          <label for="inspectorSelect" style="font-size: 12.5px; font-weight: 500; color: var(--ink-muted);">Inspect Task:</label>
+          <select class="select mono" id="inspectorSelect"></select>
+        </div>
+        <div class="filter-group" id="inspectorBadges"></div>
+      </div>
+
+      <div class="inspector-grid">
+        <!-- Left: Spec + Rubric + Live Reward.txt -->
+        <div class="surface">
+          <div class="pane-header">
+            <span class="pane-title">instruction.md (Zero-Leakage Spec)</span>
+            <span class="tag tag-accent" id="inspectorSpecBadge">Spec —/100</span>
+          </div>
+          <div class="pane-body">
+            <div class="spec-prose" id="specProse">Select a task to view its audited specification.</div>
+            <div class="rubric-list" id="rubricBreakdown"></div>
+            <div class="reward-strip" id="rewardStrip"></div>
+          </div>
+        </div>
+
+        <!-- Right: Side-by-Side Code / Diff / Mutation Ledger -->
+        <div class="surface">
+          <div class="pane-header">
+            <div class="subtabs" id="fileSubtabs">
+              <button class="subtab active" data-file="solution/solve.sh">solve.sh (diff)</button>
+              <button class="subtab" data-file="tests/test_outputs.py">test_outputs.py</button>
+              <button class="subtab" data-file="tests/fail_to_pass.json">fail_to_pass.json</button>
+              <button class="subtab" data-file="tests/pass_to_pass.json">pass_to_pass.json</button>
+              <button class="subtab" data-file="tests/grade.py">grade.py</button>
+              <button class="subtab" data-file="task.toml">task.toml</button>
+              <button class="subtab" data-file="__mutants__">Gate 2.5 Mutants</button>
+            </div>
+          </div>
+          <div class="pane-body">
+            <div id="codeViewerContainer">
+              <pre class="code-viewer" id="codeViewer">Loading file...</pre>
+            </div>
+            <div id="mutantLedgerContainer" style="display:none;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: AST DEPENDENCY GRAPH -->
+    <section class="panel" id="panel-ast">
+      <div class="inspector-head">
+        <div class="filter-group">
+          <label for="astTaskSelect" style="font-size: 12.5px; font-weight: 500; color: var(--ink-muted);">AST Call-Graph:</label>
+          <select class="select mono" id="astTaskSelect"></select>
+        </div>
+        <div class="graph-legend">
+          <span><i class="legend-dot" style="background: var(--accent);"></i>Modified Public Symbol</span>
+          <span><i class="legend-dot" style="background: var(--fail);"></i>Scrubbed Private Helper</span>
+          <span><i class="legend-dot" style="background: var(--ink-muted);"></i>Coupled Caller / Callee</span>
+        </div>
+      </div>
+      <div class="surface">
+        <div class="pane-header">
+          <span class="pane-title" id="astGraphTitle">Symbol Dependency &amp; Cross-File Coupling Graph</span>
+          <span class="mono" style="font-size: 12px; color: var(--ink-muted);" id="astGraphStats">—</span>
+        </div>
+        <div class="graph-canvas-wrap" id="astSvgWrap"></div>
+      </div>
+    </section>
+
+    <!-- PANEL 4: BENCHMARK ANALYTICS & FAILURE TAXONOMY -->
+    <section class="panel" id="panel-analytics">
+      <div class="analytics-grid">
+        <div class="surface">
+          <div class="pane-header">
+            <span class="pane-title">Pass@1 Agent Comparison Matrix</span>
+            <span class="mono" style="font-size: 11.5px; color: var(--ink-muted);">Harbor v0.25.0 Live Trials</span>
+          </div>
+          <div class="pane-body">
+            <div class="chart-stack" id="passAt1Chart"></div>
+          </div>
+        </div>
+
+        <div class="surface">
+          <div class="pane-header">
+            <span class="pane-title">Automated Agent Failure Taxonomy</span>
+            <span class="mono" style="font-size: 11.5px; color: var(--ink-muted);">Gate 3 Baseline Breakdown</span>
+          </div>
+          <div class="pane-body">
+            <div class="chart-stack" id="taxonomyChart"></div>
+          </div>
+        </div>
+
+        <div class="surface">
+          <div class="pane-header">
+            <span class="pane-title">4-Archetype &amp; Difficulty Calibration</span>
+            <span class="mono" style="font-size: 11.5px; color: var(--ink-muted);">ΔCC + Coupling Calibrated</span>
+          </div>
+          <div class="pane-body" id="archetypeBreakdown"></div>
+        </div>
+
+        <div class="surface">
+          <div class="pane-header">
+            <span class="pane-title">Gate 2.5 AST Mutation Strength by Task</span>
+            <span class="mono" style="font-size: 11.5px; color: var(--ink-muted);">Kill Rate (%)</span>
+          </div>
+          <div class="pane-body">
+            <div class="chart-stack" id="mutationChart"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Live Pipeline Trigger Modal -->
+  <div class="modal-backdrop" id="runModal" role="dialog" aria-modal="true" aria-labelledby="runModalTitle">
+    <div class="modal">
+      <h2 id="runModalTitle">Trigger 4-Stage Pipeline Run</h2>
+      <p>Mines <code>pallets/click</code> via Python AST, generates audited Harbor v0.25.0 bundles, and optionally executes live Docker verification.</p>
+      <div class="form-field">
+        <label for="runNumTasks">Number of Archetype-Balanced Tasks (1–10)</label>
+        <input class="input mono" id="runNumTasks" type="number" min="1" max="10" value="8" />
+      </div>
+      <div class="form-field">
+        <label for="runModel">Optional LLM Model (LiteLLM format, leave blank for deterministic offline)</label>
+        <input class="input mono" id="runModel" type="text" placeholder="e.g. anthropic/claude-sonnet-4-6" />
+      </div>
+      <label class="form-check">
+        <input type="checkbox" id="runVerifyCheck" checked />
+        Run Stage 4 Docker Verification (Gate 0 + Gate 1 nop + Gate 2 oracle)
+      </label>
+      <label class="form-check">
+        <input type="checkbox" id="runMutationCheck" checked />
+        Run Gate 2.5 AST Mutation Kill Verification
+      </label>
+      <div class="modal-actions">
+        <button class="btn" id="closeRunModalBtn" type="button">Cancel</button>
+        <button class="btn btn-primary" id="submitRunBtn" type="button">Start Run</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
