@@ -1,0 +1,7 @@
+[
+  "src/__tests__/array.test.ts::min",
+  "src/__tests__/array.test.ts::max",
+  "src/__tests__/array.test.ts::length",
+  "src/__tests__/array.test.ts::nonempty",
+  "src/__tests__/array.test.ts::parse empty array in nonempty"
+]

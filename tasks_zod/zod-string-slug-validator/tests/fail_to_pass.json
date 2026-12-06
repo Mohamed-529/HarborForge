@@ -1,0 +1,6 @@
+[
+  "tests/test_outputs.test.ts::slug accepts valid lowercase hyphenated slugs",
+  "tests/test_outputs.test.ts::slug rejects uppercase, spaces, underscores, and malformed hyphens",
+  "tests/test_outputs.test.ts::slug supports custom error message and emits invalid_string issue",
+  "tests/test_outputs.test.ts::slug composes cleanly with trim and min/max length constraints"
+]

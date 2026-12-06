@@ -1,0 +1,6 @@
+[
+  "tests/test_outputs.test.ts::unique accepts arrays with distinct primitive values",
+  "tests/test_outputs.test.ts::unique rejects duplicate primitives and reports duplicate index path",
+  "tests/test_outputs.test.ts::unique supports keyFn selector for object arrays",
+  "tests/test_outputs.test.ts::unique composes with min and max length checks"
+]

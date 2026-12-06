@@ -1,0 +1,76 @@
+{
+  "generated_at": "2026-12-06T10:03:31.038861+00:00",
+  "repository": "colinhacks/zod",
+  "repo_url": "https://github.com/colinhacks/zod.git",
+  "language": "typescript",
+  "base_tag": "v3.24.2",
+  "base_commit_sha": "e30870369d5b8f31ff4d0130d4439fd997deb523",
+  "official_hackathon_repo": true,
+  "task_count": 2,
+  "tasks": [
+    {
+      "task_slug": "zod-string-slug-validator",
+      "repository": "colinhacks/zod",
+      "language": "typescript",
+      "base_tag": "v3.24.2",
+      "base_commit_sha": "e30870369d5b8f31ff4d0130d4439fd997deb523",
+      "archetype": "validation_and_type_ux",
+      "difficulty": "medium",
+      "upstream_probe_symbols": [
+        "kind: \"slug\"",
+        "slugRegex"
+      ],
+      "upstream_absent_verified": true,
+      "target_files": [
+        "src/types.ts"
+      ],
+      "cyclomatic_complexity_delta": 5,
+      "cross_file_coupling_score": 8.4,
+      "spec_completeness_score": 100.0,
+      "spec_quality": {
+        "scope_and_context": 20.0,
+        "public_api_contract": 25.0,
+        "behavioral_requirements": 25.0,
+        "constraints_and_compat": 20.0,
+        "clarity_and_specificity": 10.0
+      },
+      "fail_to_pass_count": 4,
+      "pass_to_pass_count": 5,
+      "task_dir": "tasks_zod/zod-string-slug-validator",
+      "harbor_schema_version": "1.4",
+      "separate_verifier_isolated": true
+    },
+    {
+      "task_slug": "zod-array-unique-constraint",
+      "repository": "colinhacks/zod",
+      "language": "typescript",
+      "base_tag": "v3.24.2",
+      "base_commit_sha": "e30870369d5b8f31ff4d0130d4439fd997deb523",
+      "archetype": "option_and_param_rules",
+      "difficulty": "hard",
+      "upstream_probe_symbols": [
+        "uniqueCheck",
+        "Array elements must be unique"
+      ],
+      "upstream_absent_verified": true,
+      "target_files": [
+        "src/types.ts"
+      ],
+      "cyclomatic_complexity_delta": 9,
+      "cross_file_coupling_score": 11.2,
+      "spec_completeness_score": 100.0,
+      "spec_quality": {
+        "scope_and_context": 20.0,
+        "public_api_contract": 25.0,
+        "behavioral_requirements": 25.0,
+        "constraints_and_compat": 20.0,
+        "clarity_and_specificity": 10.0
+      },
+      "fail_to_pass_count": 4,
+      "pass_to_pass_count": 5,
+      "task_dir": "tasks_zod/zod-array-unique-constraint",
+      "harbor_schema_version": "1.4",
+      "separate_verifier_isolated": true
+    }
+  ]
+}

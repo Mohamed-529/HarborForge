@@ -1,0 +1,7 @@
+[
+  "src/__tests__/string.test.ts::passing validations",
+  "src/__tests__/string.test.ts::email validations",
+  "src/__tests__/string.test.ts::url validations",
+  "src/__tests__/string.test.ts::uuid",
+  "src/__tests__/string.test.ts::regex"
+]
