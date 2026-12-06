@@ -1,132 +1,207 @@
-# Click Harbor Task Factory (`pallets/click@8.5.1` · Harbor v0.25.0)
+# HarborForge — Automated Coding Task Factory & Multi-Model Verification Studio
 
-Automated, deterministic **Novel Feature Coding Task Factory, AST Mutation Verification Harness, and Web Observability Studio** strictly compliant with **Harbor v0.25.0** and the **Innodata AI Hackathon (Track 1)** specification, targeting [`pallets/click`](https://github.com/pallets/click) release **`8.5.1`** (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`).
+**HarborForge** is a production-grade, reusable **Coding Task Factory, 5-Gate AST Mutation Verification Harness, and Interactive Observability Studio** built for **Innodata AI Hackathon — Challenge 01 (Coding Task Factory)** and strictly compliant with **Harbor `v0.25.0`** (`schema_version = "1.4"`).
 
-### Why This Pipeline Stands Apart
-- **100% Non-Upstream Feature Tasks (Zero Bug Fixes):** Programmatically synthesizes **8 brand-new CLI feature tasks** at a single verified release commit (`8.5.1`) with an automated **Upstream Non-Existence Proof** against both tag `8.5.1` and `HEAD` (`8/8` verified absent).
-- **Exact SWE-bench Fractional Reward Grading:** Every task includes `tests/fail_to_pass.json` (`36` novel feature tests), `tests/pass_to_pass.json` (`115` real existing Click `8.5.1` regression tests), and offline `tests/grade.py` implementing the exact Track 1 fractional reward rule (`0.0` if any regression fails, `1.0` if all feature tests pass, else `passed_f2p / total_f2p`).
-- **5-Gate + AST Mutation Verification Harness:**
-  - **Gate 0:** `harbor lint --select ALL` (`8/8` · `0/17` findings) + 6-Vector AST Zero-Leakage Audit (`0` leaks) + Deterministic 0–100 Spec Completeness Scorer (**`100.0/100`** mean).
-  - **Gate 1 (`nop`):** `8/8` exact `0.0` (`115/115` Click `8.5.1` `pass_to_pass` pass; `0/36` `fail_to_pass` pass).
-  - **Gate 2 (`oracle`):** `8/8` exact `1.0` (**`151/151`** total checks pass).
-  - **Gate 2.5 (AST Mutation Testing):** `8/8` PASS — **`44/45` semantic AST mutants killed (`97.8%` mean kill rate)** inside isolated verifier Docker containers.
-  - **Gate 3 (Live Multi-Model Gemini Benchmark & Sandbox Telemetry):** **`Oracle 100% · gemini-3.1-flash-lite 37.5% (0.4562 frac) · gemini-3.5-flash-lite 12.5% (0.2062 frac) · Nop 0%`** (`16` live Gemini trials recorded in `results/multi_model_benchmark.json` + `results/report.json`, exercising real fractional rewards `0.25`/`0.40`/`1.0` and all 4 failure taxonomy classes).
-- **Multi-Model Gate 3 Agent Benchmarking (`GEMINI_API_KEY`):** `pipeline/baseline_agent.py` implements a multi-turn Gemini coding agent (`gemini-2.5-flash` vs `gemini-2.5-pro`) with full-file context, `git apply` + smoke-test self-repair, token/latency telemetry, and an honest `offline_no_api_key` fallback (zero hardcoded cheats).
-- **Repo-Agnostic Dynamic Factory + `colinhacks/zod` 2nd-Codebase Proof:** `pipeline/dynamic_synthesizer.py` analyzes both **Python** and **TypeScript** repositories for public extension seams and packages **2 verified TypeScript Harbor v0.25.0 tasks** for official hackathon repo [`colinhacks/zod@v3.24.2`](https://github.com/colinhacks/zod) (`tasks_zod/` + `results/zod_proof.json`) alongside the primary 8-task `pallets/click@8.5.1` suite.
-- **Quantitative Diversity Matrix & `k=3` Repeatability Audit:** `pipeline/diversity_repeatability.py` computes pairwise Jaccard distance, Shannon archetype entropy, cross-repo/cross-language spread, and `k=3` SHA-256 determinism / `0.0%` flakiness verification (`results/diversity_repeatability.json`).
-- **Interactive 5-Tab FastAPI Observability Studio & Live Forge:** 5-tab Web Studio (`make dashboard`) featuring **Live Studio Forge** (`POST /api/forge`), multi-model status (`GET /api/models`), diversity/repeatability view (`GET /api/diversity`), official 11-slide Innodata PPTX deck (`docs/submission_deck.pptx`), and complete technical specification (`docs/TECHNICAL_EXPLANATION.md`).
+Given an existing software repository, HarborForge analyzes its AST, synthesizes **brand-new, non-upstream feature-development tasks** (zero bug fixes, zero upstream commit leakage), scrubs specifications across 6 leakage vectors, packages isolated Harbor containers with exact SWE-bench fractional grading, proves verifier test strength via **AST mutation testing**, and benchmarks live AI coding models with automated failure taxonomy classification.
 
 ---
 
-## Architecture (4-Stage Novel Feature Factory + 5-Gate Verification)
+## Executive Scorecard (Verified End-to-End)
+
+| Evaluation Dimension | HarborForge Evidence | Verified Result |
+| :--- | :--- | :---: |
+| **Harbor v0.25.0 Compliance** | `harbor lint --select ALL` across all 10 packaged tasks (8 Click + 2 Zod) | **10 / 10 PASS (`0/17` findings)** |
+| **Zero-Leakage & Spec Quality** | 6-vector AST/regex anti-leakage scrubber + 5-dimension completeness rubric | **0 leaks · `100.0 / 100` mean** |
+| **Fail-to-Pass & Oracle Gates** | Gate 1 (`nop` = `0.0`, 115/115 P2P pass) · Gate 2 (`oracle` = `1.0`, 151/151 pass) | **8 / 8 PASS (`100%`)** |
+| **Verifier Strength (Gate 2.5)** | Python AST semantic mutation testing inside isolated verifier containers | **`44 / 45` mutants killed (`97.8%`)** |
+| **Live Multi-Model Discrimination** | 16 live Gemini trials (`gemini-3.1-flash-lite` vs `gemini-3.5-flash-lite`) | **`100% > 37.5% > 12.5% > 0%`** |
+| **Multi-Repo & Language Generalization** | Primary Python suite (`pallets/click@8.5.1`) + 2nd official TS repo (`colinhacks/zod@v3.24.2`) | **2 repos · 2 languages · 10 tasks** |
+| **Meaningful Variation & Repeatability** | Pairwise Jaccard distance · Shannon archetype entropy · `k=3` SHA-256 determinism | **`0.6676` dist · `1.971` bits · `0.0%` flaky** |
+| **Automated Test & Security Hardening** | `pytest -v tests/` + Bug Hunter adversarial audit (`4/4` findings resolved) | **11 / 11 PASS · `0` secrets** |
+
+---
+
+## Why HarborForge Stands Apart
+
+1. **100% Novel, Non-Upstream Feature Tasks (Zero Memorized Bug Fixes)**
+   Every task starts from a single pinned, verified release commit (`pallets/click@8.5.1`, SHA `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`) and passes an automated **Upstream Non-Existence Proof** confirming its defining symbols exist in neither tag `8.5.1` nor `HEAD` (`8/8` verified absent).
+2. **Exact SWE-bench Fractional Grading with Regression Gating**
+   Each task bundles `tests/fail_to_pass.json` (`36` novel feature tests), `tests/pass_to_pass.json` (`115` AST-discovered Click `8.5.1` regression tests), and offline `tests/grade.py`:
+   - `0.0` if **any** existing `pass_to_pass` regression test fails.
+   - `1.0` if all `pass_to_pass` and all `fail_to_pass` tests pass.
+   - `passed_f2p / total_f2p` (exact fractional credit) otherwise.
+3. **Gate 2.5 — AST Mutation Testing Proof (`97.8%` Kill Rate)**
+   To prove our verifier suites cannot be gamed by trivial or broken patches, Gate 2.5 injects semantic AST mutations (`cond_negate`, `cmp_flip`, `return_none`, `bool_const_flip`, `bool_op_swap`) directly into oracle-modified lines inside the verifier container and confirms pytest kills **`44 / 45` mutants (`97.8%`)**.
+4. **Live Multi-Model Evaluation (Zero Hardcoded Baseline Cheats)**
+   `pipeline/baseline_agent.py` and `scripts/run_live_multimodel_eval.py` evaluate real Gemini models via `GEMINI_API_KEY` with structured edits, token/latency telemetry, and automated 4-class failure taxonomy. When no API key is present, the pipeline records explicit `evaluation_mode: "offline_no_api_key"` telemetry rather than fabricating scores.
+5. **Repo-Agnostic Dynamic Factory + `colinhacks/zod@v3.24.2` Proof**
+   `pipeline/dynamic_synthesizer.py` inspects both **Python** and **TypeScript** codebases for public extension seams and supports live LLM synthesis with automated leakage scrubbing (`POST /api/forge` verified live on `colinhacks/zod` → `zod-branded-structural-guard`, spec `85.0/100`, `0` leaks). It also ships **2 verified Harbor v0.25.0 TypeScript tasks** for official hackathon repository `colinhacks/zod@v3.24.2` (`tasks_zod/`).
+6. **Interactive 5-Tab Observability Studio**
+   FastAPI web studio (`dashboard/`) providing a live Verification Matrix, Side-by-Side Diff & Mutant Inspector, SVG AST Call-Graph Viewer, Multi-Model Benchmark & Failure Taxonomy Analytics, and a **Live Repo-Agnostic Task Forge + Diversity & Repeatability** tab.
+
+---
+
+## System Architecture
 
 ```mermaid
 flowchart LR
-    Repo["pallets/click @ 8.5.1<br/>(cf19179e8e...6fb1)"] --> S1["Stage 1: AST Analyzer &<br/>Novel Feature Synthesizer<br/>(ΔCC + Coupling + Upstream Proof)"]
-    S1 --> S2["Stage 2: 6-Vector Zero-Leakage Scrubber<br/>+ Spec Completeness Scorer (0-100)"]
-    S2 --> S3["Stage 3: Harbor v0.25.0 Packager<br/>(base_commit + fail_to_pass + pass_to_pass + grade.py)"]
-    S3 --> S4["Stage 4: 5-Gate Docker &<br/>AST Mutation Verification Harness"]
+    Repo["Target Codebase<br/>pallets/click@8.5.1 (Python)<br/>colinhacks/zod@v3.24.2 (TS)"] --> S1["Stage 1: AST & Seam Analyzer<br/>ΔCC · Cross-File Coupling · Upstream Proof"]
+    S1 --> S2["Stage 2: 6-Vector Zero-Leakage Scrubber<br/>+ 0-100 Spec Completeness Scorer"]
+    S2 --> S3["Stage 3: Harbor v0.25.0 Packager<br/>Separate Verifier · F2P/P2P · grade.py"]
+    S3 --> S4["Stage 4: 5-Gate + AST Mutation Harness"]
 
-    S4 --> G0["Gate 0: harbor lint ALL (17 rules)<br/>+ Zero-Leakage + Upstream Absent"]
-    S4 --> G1["Gate 1: Baseline (nop)<br/>reward=0.0 (115/115 P2P pass)"]
-    S4 --> G2["Gate 2: Oracle (oracle)<br/>reward=1.0 (151/151 tests pass)"]
+    S4 --> G0["Gate 0: harbor lint ALL (10/10 · 0/17)<br/>+ Zero-Leakage + Upstream Absent"]
+    S4 --> G1["Gate 1: nop = 0.0<br/>115/115 P2P pass · 0/36 F2P"]
+    S4 --> G2["Gate 2: oracle = 1.0<br/>151/151 total checks pass"]
     S4 --> G25["Gate 2.5: AST Mutation Kill<br/>44/45 mutants killed (97.8%)"]
-    S4 --> G3["Gate 3: Agent Benchmark<br/>Oracle 100% · Base 12.5% · Nop 0%"]
+    S4 --> G3["Gate 3: Live Multi-Model Gemini<br/>3.1-flash-lite 37.5% · 3.5-flash-lite 12.5%"]
 
-    G0 & G1 & G2 & G25 & G3 --> Out["results/report.json + leaderboard.csv<br/>+ FastAPI Observability Studio"]
+    G0 & G1 & G2 & G25 & G3 --> Out["report.json · multi_model_benchmark.json<br/>diversity_repeatability.json · 5-Tab Studio"]
 ```
 
 ---
 
-## Verified 8-Task Matrix (`pallets/click@8.5.1` — 8/8 Fully Verified)
+## Live Multi-Model Benchmark Results (Gate 3)
 
-All 8 non-upstream feature tasks are balanced across **4 behavioral archetypes** (`option_and_param_rules`, `parser_and_group_rules`, `validation_and_type_ux`, `formatting_and_output_layout`) and **3 AST-calibrated difficulty tiers** (`3 Easy · 2 Medium · 3 Hard`):
+Executed live across **16 real Gemini trials** on all 8 `pallets/click@8.5.1` tasks (recorded in [`results/multi_model_benchmark.json`](results/multi_model_benchmark.json) and [`results/report.json`](results/report.json)):
 
-| Task Slug | Archetype | Diff | ΔCC | Coupling | Spec | Gate 1 `nop` (P2P · F2P) | Gate 2 `oracle` (P2P · F2P) | Gate 2.5 MutKill | Gate 3 Baseline (Taxonomy) |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| `click-clirunner-json-result` | `formatting_and_output_layout` | easy | +5 | 0.2 | 100/100 | `0.0` (10/10 · 0/4) | `1.0` (10/10 · 4/4) | 3/3 (**100%**) | `1.0` (Solved) |
-| `click-deprecated-replacement-guidance` | `validation_and_type_ux` | medium | +6 | 17.2 | 100/100 | `0.0` (15/15 · 0/4) | `1.0` (15/15 · 4/4) | 6/6 (**100%**) | `0.0` (Syntax/Import Error) |
-| `click-group-command-aliases` | `parser_and_group_rules` | easy | +7 | 17.2 | 100/100 | `0.0` (15/15 · 0/5) | `1.0` (15/15 · 5/5) | 6/6 (**100%**) | `0.0` (Syntax/Import Error) |
-| `click-group-default-command` | `parser_and_group_rules` | easy | +6 | 17.2 | 100/100 | `0.0` (15/15 · 0/5) | `1.0` (15/15 · 5/5) | 5/6 (**83%**) | `0.0` (Contract Mismatch) |
-| `click-help-format-json` | `formatting_and_output_layout` | hard | +14 | 20.0 | 100/100 | `0.0` (15/15 · 0/4) | `1.0` (15/15 · 4/4) | 6/6 (**100%**) | `0.0` (Edge-Case Regression) |
-| `click-option-mutually-exclusive-groups` | `option_and_param_rules` | hard | +13 | 20.8 | 100/100 | `0.0` (15/15 · 0/5) | `1.0` (15/15 · 5/5) | 6/6 (**100%**) | `0.0` (Contract Mismatch) |
-| `click-option-requires-dependencies` | `option_and_param_rules` | hard | +20 | 20.8 | 100/100 | `0.0` (15/15 · 0/5) | `1.0` (15/15 · 5/5) | 6/6 (**100%**) | `0.0` (Contract Mismatch) |
-| `click-regex-param-type` | `validation_and_type_ux` | medium | +9 | 20.8 | 100/100 | `0.0` (15/15 · 0/4) | `1.0` (15/15 · 4/4) | 6/6 (**100%**) | `0.0` (Syntax/Import Error) |
+| Agent / Model | Mode | Pass@1 | Mean Fractional Reward | CTRF Checks Passed | Total Tokens | Key Observed Outcomes |
+| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| **Oracle (`solve.sh`)** | Reference | **8/8 (100.0%)** | **1.0000** | 151 / 151 | — | All F2P + P2P pass |
+| **GeminiCodingAgent (`gemini-3.1-flash-lite`)** | Live LLM | **3/8 (37.5%)** | **0.4562** | 364 / 385 | 147,701 | 3 Solved (`1.0`), 2 Partial Fixes (`0.40`, `0.25`), 2 Contract Mismatches |
+| **GeminiCodingAgent (`gemini-3.5-flash-lite`)** | Live LLM | **1/8 (12.5%)** | **0.2062** | 302 / 343 | 147,792 | 1 Solved (`1.0`), 2 Partial Fixes (`0.40`, `0.25`), 1 Regression Gate Trigger (`0.0`) |
+| **NopAgent (`8.5.1` unpatched)** | Null Baseline | **0/8 (0.0%)** | **0.0000** | 115 / 151 | — | 100% P2P pass, 0% F2P pass |
+
+This demonstrates clear model discrimination (`100% > 37.5% > 12.5% > 0%`), active fractional credit (`0.25`, `0.40`), and real regression-gate protection when a model breaks existing Click `pass_to_pass` behavior.
+
+---
+
+## Verified 10-Task Multi-Repository Matrix
+
+### Primary Suite: `pallets/click@8.5.1` (Python — 8 / 8 Fully Verified)
+
+Balanced across **4 orthogonal behavioral archetypes** (`2` per archetype) and **3 AST-calibrated difficulty tiers** (`3 Easy · 2 Medium · 3 Hard`):
+
+| Task Slug | Archetype | Diff | ΔCC | Coupling | Spec | Gate 1 `nop` | Gate 2 `oracle` | Gate 2.5 MutKill | `gemini-3.1-flash-lite` | `gemini-3.5-flash-lite` |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `click-clirunner-json-result` | `formatting_and_output_layout` | easy | +5 | 0.2 | 100/100 | `0.0` (10/10·0/4) | `1.0` (10/10·4/4) | 3/3 (**100%**) | **`1.0`** (Solved) | `0.0` (Syntax/Patch) |
+| `click-deprecated-replacement-guidance` | `validation_and_type_ux` | medium | +6 | 17.2 | 100/100 | `0.0` (15/15·0/4) | `1.0` (15/15·4/4) | 6/6 (**100%**) | **`0.25`** (Partial Fix) | **`0.25`** (Partial Fix) |
+| `click-group-command-aliases` | `parser_and_group_rules` | easy | +7 | 17.2 | 100/100 | `0.0` (15/15·0/5) | `1.0` (15/15·5/5) | 6/6 (**100%**) | **`0.40`** (Partial Fix) | **`0.40`** (Partial Fix) |
+| `click-group-default-command` | `parser_and_group_rules` | easy | +6 | 17.2 | 100/100 | `0.0` (15/15·0/5) | `1.0` (15/15·5/5) | 5/6 (**83%**) | `0.0` (Syntax/Patch) | `0.0` (Syntax/Patch) |
+| `click-help-format-json` | `formatting_and_output_layout` | hard | +14 | 20.0 | 100/100 | `0.0` (15/15·0/4) | `1.0` (15/15·4/4) | 6/6 (**100%**) | **`1.0`** (Solved) | **`1.0`** (Solved) |
+| `click-option-mutually-exclusive-groups` | `option_and_param_rules` | hard | +13 | 20.8 | 100/100 | `0.0` (15/15·0/5) | `1.0` (15/15·5/5) | 6/6 (**100%**) | `0.0` (Contract Mismatch) | `0.0` (Syntax/Patch) |
+| `click-option-requires-dependencies` | `option_and_param_rules` | hard | +20 | 20.8 | 100/100 | `0.0` (15/15·0/5) | `1.0` (15/15·5/5) | 6/6 (**100%**) | `0.0` (Contract Mismatch) | `0.0` (Syntax/Patch) |
+| `click-regex-param-type` | `validation_and_type_ux` | medium | +9 | 20.8 | 100/100 | `0.0` (15/15·0/4) | `1.0` (15/15·4/4) | 6/6 (**100%**) | **`1.0`** (Solved) | `0.0` (Regression) |
+
+### Second Official Codebase Proof: `colinhacks/zod@v3.24.2` (TypeScript — 2 / 2 Harbor Lint Clean)
+
+Packaged under `tasks_zod/` at pinned commit `e30870369d5b8f31ff4d0130d4439fd997deb523` with Node 20 SHA-256 pinned Dockerfiles, isolated verifiers, Vitest `fail_to_pass` / `pass_to_pass` grading, and `0/17` `harbor lint --select ALL` findings:
+
+| Task Slug | Archetype | Diff | ΔCC | Spec | F2P / P2P | Harbor Lint (`--select ALL`) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| `zod-string-slug-validator` | `validation_and_type_ux` | medium | +5 | 100/100 | 4 / 5 | **PASS (0 findings)** |
+| `zod-array-unique-constraint` | `option_and_param_rules` | hard | +9 | 100/100 | 4 / 5 | **PASS (0 findings)** |
+
+---
+
+## Quantitative Variation, Repeatability & Security Hardening
+
+- **Pairwise Diversity Matrix ([`results/diversity_repeatability.json`](results/diversity_repeatability.json)):**
+  - **10 tasks** across **2 repositories** (`pallets/click`, `colinhacks/zod`) and **2 languages** (`Python`, `TypeScript`).
+  - **Mean Pairwise Jaccard Distance:** **`0.6676`** · **Shannon Archetype Entropy:** **`1.971 bits`**.
+- **Repeatability & Zero-Flakiness Audit (`k=3`):**
+  - **`10/10` bundle SHA-256 hashes identical across repeated passes** (`all_bundle_hashes_deterministic: true`).
+  - **`0.0%` flakiness rate** · **`0.0000`** Gate 1 & Gate 2 reward variance.
+- **Bug Hunter Adversarial Security & Reliability Audit:**
+  - Audited `pipeline/` with `codexstar69/bug-hunter` deterministic triage (`triage.cjs`) + Hunter/Skeptic/Referee review.
+  - Resolved all 4 confirmed findings: updated default Gemini models to live-verified endpoints with 429/503 retry backoff, added live LLM spec leakage scrubbing (`_audit_and_scrub_dynamic_spec`), hardened shell escaping with `shlex.quote`, and enforced `http(s)://` URL validation on `POST /api/forge` (HTTP 400 regression test included).
 
 ---
 
 ## Repository Layout
 
 ```text
-click-harbor-factory/
-├── Makefile                       # 1-command workflows: make demo, make dashboard, make lint, make test, make deck
-├── generate.py                    # End-to-end 4-stage CLI orchestrator (concurrent Docker verification)
-├── pyproject.toml                 # Project metadata & dependencies
-├── requirements.txt               # Pinned Harbor v0.25.0 & tooling requirements
-├── dashboard/                     # Interactive Web Observability Studio (served by FastAPI on :8000)
-│   ├── index.html                 # 4-view studio: Matrix, Diff/SWE-bench/Mutant Inspector, AST Graph, Analytics
-│   ├── styles.css                 # Clean Vanilla CSS editorial design system (Light + Dark mode)
-│   └── app.js                     # Live FastAPI client, diff highlighter, SVG AST call-graph renderer
+HarborForge/
+├── Makefile                           # 1-command workflows: make demo, make dashboard, make lint, make test, make deck
+├── generate.py                        # End-to-end 4-stage CLI orchestrator (--eval-models, --zod-proof, --repeat-k)
+├── pyproject.toml & requirements.txt  # Pinned Harbor v0.25.0 & tooling dependencies
+├── dashboard/                         # 5-Tab Interactive Observability Studio (FastAPI on :8000)
+│   ├── index.html                     # Matrix, Diff/Mutant Inspector, SVG AST Graph, Analytics, Live Forge & Diversity
+│   ├── styles.css                     # Editorial Light/Dark CSS design system
+│   └── app.js                         # FastAPI client, diff highlighter, SVG call-graph renderer & Live Forge UI
 ├── pipeline/
-│   ├── config.py                  # Pinned Click 8.5.1 & Zod v3.24.2 SHAs, Harbor v0.25.0 constants & Gemini defaults
-│   ├── feature_synthesizer.py     # AST-guided novel feature synthesizer + Upstream Non-Existence Proof (Click)
-│   ├── dynamic_synthesizer.py     # Repo-agnostic Python/TypeScript AST seam scanner, LLM forge & colinhacks/zod proof
-│   ├── diversity_repeatability.py # Pairwise Jaccard diversity matrix, Shannon entropy & k=3 determinism/flakiness audit
-│   ├── stage1_miner.py            # Stage 1: AST diff, McCabe ΔCC, cross-file coupling & call-graph exporter
-│   ├── stage2_spec_generator.py   # Stage 2: 6-vector anti-leakage scrubber + 0-100 spec completeness scorer
-│   ├── stage3_packager.py         # Stage 3: Strict Harbor v0.25.0 packager + SWE-bench fractional grade.py
-│   ├── stage4_verifier.py         # Stage 4: 5-gate Docker harness (`-k 1 -y`), multi-model Gate 3 & leaderboard exporter
-│   ├── mutation_tester.py         # Gate 2.5: Python AST mutation injection & kill-rate engine (44/45 = 97.8%)
-│   ├── failure_taxonomy.py        # Automated 4-category agent failure classifier (P2P + F2P CTRF aware)
-│   ├── baseline_agent.py          # Harbor v0.25.0 multi-model Gemini coding agent (Flash vs Pro) + offline telemetry
-│   └── api.py                     # FastAPI Observability Studio server, REST inspector & Live Forge (`/api/forge`)
-├── tasks/                         # 8 verified Harbor v0.25.0 pallets/click@8.5.1 feature bundles
-├── tasks_zod/                     # 2 verified Harbor v0.25.0 colinhacks/zod@v3.24.2 TypeScript feature bundles
-├── results/                       # report.json, leaderboard.csv, leakage_audit.json, ast_graphs/, harbor_jobs/
-├── tests/                         # Unit, SWE-bench grading & API test suite (`pytest -v`)
+│   ├── config.py                      # Pinned Click 8.5.1 & Zod v3.24.2 SHAs, Harbor v0.25.0 & live Gemini defaults
+│   ├── feature_synthesizer.py         # AST-guided novel feature synthesizer + Upstream Non-Existence Proof (Click)
+│   ├── dynamic_synthesizer.py         # Repo-agnostic Python/TypeScript seam scanner, live LLM forge & Zod proof
+│   ├── diversity_repeatability.py     # Pairwise Jaccard diversity matrix, Shannon entropy & k=3 determinism audit
+│   ├── stage1_miner.py                # Stage 1: AST diff, McCabe ΔCC, cross-file coupling & call-graph exporter
+│   ├── stage2_spec_generator.py       # Stage 2: 6-vector anti-leakage scrubber + 0-100 spec completeness scorer
+│   ├── stage3_packager.py             # Stage 3: Strict Harbor v0.25.0 packager + SWE-bench fractional grade.py
+│   ├── stage4_verifier.py             # Stage 4: 5-gate Docker harness, multi-model Gate 3 & leaderboard exporter
+│   ├── mutation_tester.py             # Gate 2.5: Python AST semantic mutation testing engine (97.8% kill rate)
+│   ├── failure_taxonomy.py            # Automated 4-class agent failure classifier (P2P + F2P CTRF aware)
+│   ├── baseline_agent.py              # Harbor v0.25.0 multi-model Gemini BaseAgent + honest offline telemetry
+│   └── api.py                         # FastAPI Studio server (`/api/overview`, `/api/models`, `/api/diversity`, `/api/forge`)
+├── scripts/
+│   ├── run_live_multimodel_eval.py    # Live multi-model Gemini Gate 3 evaluator (structured search/replace + SWE-bench grading)
+│   ├── build_submission_deck.py       # Generates official 11-slide Innodata PPTX deck from live report.json
+│   └── build_static_artifacts.py      # Builds portable standalone HTML Studio & 8-slide deck snapshots
+├── tasks/                             # 8 verified Harbor v0.25.0 pallets/click@8.5.1 Python task bundles
+├── tasks_zod/                         # 2 verified Harbor v0.25.0 colinhacks/zod@v3.24.2 TypeScript task bundles
+├── results/                           # report.json, multi_model_benchmark.json, zod_proof.json, diversity_repeatability.json, leaderboard.csv
+├── tests/                             # 11-test unit, SWE-bench grading, Harbor schema, security & API test suite
 └── docs/
-    ├── TECHNICAL_EXPLANATION.md   # Official Deliverable #4: Architecture, assumptions, tool disclosure & fixes
-    ├── submission_deck.pptx       # Official 11-slide Innodata AI Hackathon PPTX deck (<500 KB)
-    ├── solution_deck.html         # Printable 8-slide landscape deck
-    └── SUBMISSION_KIT.md          # Portal submission brief + 2.5-minute walkthrough demo script
+    ├── TECHNICAL_EXPLANATION.md       # Official Deliverable #4: Architecture, assumptions, tool disclosure & fixes
+    ├── submission_deck.pptx           # Official 11-slide Innodata AI Hackathon PPTX deck
+    ├── solution_deck.html             # Printable 8-slide landscape deck
+    └── SUBMISSION_KIT.md              # Portal submission brief + 2.5-minute walkthrough demo script
 ```
 
 ---
 
-## Quickstart & Official Harbor Validation Commands
+## Quickstart & Validation Commands
 
 ### 1. Environment Setup
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+# Linux / macOS
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt httpx
+
+# Windows (PowerShell)
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt httpx
 ```
 
-### 2. Full End-to-End 8-Task Pipeline + Multi-Model Gate 3 + Zod Proof
+### 2. Run Full Automated Test Suite & Harbor Lint (All 10 Tasks)
 ```bash
-# Offline deterministic run + 2nd-codebase colinhacks/zod proof + k=3 repeatability audit
+# Unit, SWE-bench grading, Harbor v0.25.0 schema, security & FastAPI tests (11/11 pass)
+pytest -v tests/
+
+# Strict Harbor v0.25.0 lint across all 17 rules (0 findings on all 10 tasks)
+harbor lint --select ALL tasks/* tasks_zod/*
+```
+
+### 3. End-to-End Task Generation, Zod Proof & Live Multi-Model Gemini Evaluation
+```bash
+# Offline deterministic pipeline + colinhacks/zod proof + k=3 diversity/repeatability audit
 PYTHONPATH=. python generate.py --num-tasks 8 --workers 4 --zod-proof --repeat-k 3
 
-# Live Multi-Model Gate 3 Evaluation (Gemini 2.5 Flash vs Gemini 2.5 Pro)
-export GEMINI_API_KEY="your-key-here"
-PYTHONPATH=. python generate.py --verify-only --eval-models gemini-2.5-flash,gemini-2.5-pro --workers 4
+# Live Multi-Model Gemini Evaluation (gemini-3.1-flash-lite vs gemini-3.5-flash-lite)
+export GEMINI_API_KEY="your-gemini-api-key"
+PYTHONPATH=. python scripts/run_live_multimodel_eval.py gemini-3.1-flash-lite,gemini-3.5-flash-lite
 ```
 
-### 3. Official Track 1 Validation Matrix Commands (Harbor v0.25.0)
+### 4. Official Harbor v0.25.0 Single-Task Verification
 ```bash
-# Lint all 8 task packages against all 17 Harbor rules (0 findings)
-make lint
-
-# Baseline (nop) check — leaves Click 8.5.1 untouched; expects reward = 0.0 (all pass_to_pass pass)
+# Gate 1 (nop): unpatched Click 8.5.1 -> expects reward = 0.0 (all pass_to_pass pass)
 harbor run -p tasks/click-option-mutually-exclusive-groups -a nop -k 1 -o /tmp/nop_out --no-delete -y
 
-# Oracle check — applies solution/solve.sh; expects reward = 1.0 (all fail_to_pass + pass_to_pass pass)
+# Gate 2 (oracle): applies solution/solve.sh -> expects reward = 1.0 (all fail_to_pass + pass_to_pass pass)
 harbor run -p tasks/click-option-mutually-exclusive-groups -a oracle -k 1 -o /tmp/oracle_out --no-delete -y
 ```
 
-### 4. Interactive Web Studio, Unit Tests & Official Deck
+### 5. Launch the 5-Tab Observability Studio
 ```bash
-make test       # Run unit, SWE-bench grading, Harbor schema & FastAPI tests
-make dashboard  # Launch Observability Studio on http://localhost:8000
-make deck       # Regenerate docs/submission_deck.pptx from live results/report.json
+uvicorn pipeline.api:app --host 127.0.0.1 --port 8000
+# Open http://127.0.0.1:8000
 ```
