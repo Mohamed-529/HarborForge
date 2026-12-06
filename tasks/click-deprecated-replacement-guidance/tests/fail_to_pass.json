@@ -1,0 +1,6 @@
+[
+  "/tests/test_outputs.py::test_deprecated_command_replacement_warning_and_help",
+  "/tests/test_outputs.py::test_deprecated_option_replacement_with_custom_reason",
+  "/tests/test_outputs.py::test_deprecated_without_replacement_preserves_existing_format",
+  "/tests/test_outputs.py::test_replacement_exposed_in_to_info_dict"
+]

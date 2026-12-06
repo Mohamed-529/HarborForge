@@ -1,0 +1,6 @@
+[
+  "/tests/test_outputs.py::test_regex_param_type_fullmatch_accepts_and_rejects",
+  "/tests/test_outputs.py::test_regex_param_type_search_mode_and_flags",
+  "/tests/test_outputs.py::test_regex_param_type_compiled_pattern_and_custom_error",
+  "/tests/test_outputs.py::test_regex_param_type_metavar_and_info_dict"
+]

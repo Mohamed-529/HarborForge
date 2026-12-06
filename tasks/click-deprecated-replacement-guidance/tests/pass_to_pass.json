@@ -1,0 +1,17 @@
+[
+  "/app/tests/test_options.py::test_prefixes",
+  "/app/tests/test_options.py::test_invalid_option",
+  "/app/tests/test_options.py::test_deprecated_usage",
+  "/app/tests/test_options.py::test_deprecated_empty_help_no_leading_space",
+  "/app/tests/test_options.py::test_help_spec",
+  "/app/tests/test_commands.py::test_other_command_invoke",
+  "/app/tests/test_commands.py::test_other_command_forward",
+  "/app/tests/test_commands.py::test_forwarded_params_consistency",
+  "/app/tests/test_commands.py::test_auto_shorthelp",
+  "/app/tests/test_commands.py::test_command_no_args_is_help",
+  "/app/tests/test_info_dict.py::test_parameter",
+  "/app/tests/test_info_dict.py::test_command",
+  "/app/tests/test_info_dict.py::test_context",
+  "/app/tests/test_info_dict.py::test_paramtype_no_name",
+  "/app/tests/test_info_dict.py::test_param_to_info_dict_help"
+]
