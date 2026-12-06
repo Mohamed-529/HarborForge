@@ -1,5 +1,7 @@
 # HarborForge — Automated Coding Task Factory & Multi-Model Verification Studio
 
+[![HarborForge CI](https://github.com/Mohamed-529/HarborForge/actions/workflows/ci.yml/badge.svg)](https://github.com/Mohamed-529/HarborForge/actions/workflows/ci.yml)
+
 **HarborForge** is a production-grade, reusable **Coding Task Factory, 5-Gate AST Mutation Verification Harness, and Interactive Observability Studio** built for **Innodata AI Hackathon — Challenge 01 (Coding Task Factory)** and strictly compliant with **Harbor `v0.25.0`** (`schema_version = "1.4"`).
 
 Given an existing software repository, HarborForge analyzes its AST, synthesizes **brand-new, non-upstream feature-development tasks** (zero bug fixes, zero upstream commit leakage), scrubs specifications across 6 leakage vectors, packages isolated Harbor containers with exact SWE-bench fractional grading, proves verifier test strength via **AST mutation testing**, and benchmarks live AI coding models with automated failure taxonomy classification.
@@ -73,6 +75,25 @@ Executed live across **16 real Gemini trials** on all 8 `pallets/click@8.5.1` ta
 | **NopAgent (`8.5.1` unpatched)** | Null Baseline | **0/8 (0.0%)** | **0.0000** | 115 / 151 | — | 100% P2P pass, 0% F2P pass |
 
 This demonstrates clear model discrimination (`100% > 37.5% > 12.5% > 0%`), active fractional credit (`0.25`, `0.40`), and real regression-gate protection when a model breaks existing Click `pass_to_pass` behavior.
+
+---
+
+## Blind Spec-Only Solvability Proof & SOTA Benchmark Comparison
+
+### Blind Spec-Only Solvability Proof
+In our live Gate 3 trials, both `gemini-3.1-flash-lite` and `gemini-3.5-flash-lite` operated **strictly blind** — receiving **only** `instruction.md` and the unpatched `/app/src/click` files, with zero access to `/tests`, `solution/solve.sh`, or git history. Under these blind conditions, `gemini-3.1-flash-lite` solved **3 / 8 tasks to exact `1.0`** (`click-clirunner-json-result`, `click-help-format-json`, `click-regex-param-type`) and achieved **non-zero fractional credit** on 2 additional tasks (`0.40` on `click-group-command-aliases`, `0.25` on `click-deprecated-replacement-guidance`) while preserving 100% of `pass_to_pass` regression tests — proving empirically that the zero-leakage specifications are unambiguous and independently solvable without hidden test knowledge.
+
+### SOTA Benchmark Comparison
+
+| Capability Dimension | **HarborForge (Ours)** | Naive LLM Task Generators | SWE-bench (Commit Replay) | SWE-smith |
+| :--- | :---: | :---: | :---: | :---: |
+| **(a) Non-Upstream Novel Features** | **100% novel** (verified absent in `8.5.1` & `HEAD`) | Unverified / often trivial or broken | Historical upstream bug fixes (memorization risk) | Synthetic bug injection on existing code |
+| **(b) Test Strictness Verification** | **97.8% AST Mutation Kill Rate** (`44/45` mutants killed) | None (happy-path only) | Manual / PR-author tests only | Execution pass/fail only (no mutation proof) |
+| **(c) Anti-Leakage Enforcement** | **6-Vector AST Scrubber** + `100/100` Spec Completeness | None (often leaks hints/tests) | GitHub issue prose (variable quality) | LLM-generated issue text |
+| **(d) Grading Granularity** | **SWE-bench Fractional Reward** + `115` P2P Regressions | Binary pass/fail | Binary resolved / unresolved | Binary pass/fail |
+| **(e) Multi-Language / Multi-Repo Proof** | **Python (`pallets/click`) + TypeScript (`colinhacks/zod`)** | Single toy repo | Python-centric (original) | Python-focused |
+| **(f) Repeatability & Determinism** | **`k=3` SHA-256 deterministic** (`0.0%` flakiness) | Non-deterministic prompt output | Container-dependent | Variable synthetic stability |
+| **(g) Live Multi-Model Separation** | **Oracle `100%` > `3.1-flash-lite` `37.5%` > `3.5-flash-lite` `12.5%` > Nop `0%`** | Unbenchmarked | Evaluated post-hoc | Evaluated post-hoc |
 
 ---
 

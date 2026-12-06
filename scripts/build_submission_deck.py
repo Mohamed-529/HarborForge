@@ -26,11 +26,8 @@ from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.util import Inches, Pt
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_TEMPLATE = Path(
-    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/"
-    "54d11908-7deb-4e0d-a2d0-a7a5b15ea1c8/scratch/official_template.pptx"
-)
 OUTPUT_PPTX = PROJECT_ROOT / "docs" / "submission_deck.pptx"
+DEFAULT_TEMPLATE = OUTPUT_PPTX
 
 # Brand-aligned Innodata | H2S editorial palette
 INK_DARK = RGBColor(0x0F, 0x17, 0x2A)

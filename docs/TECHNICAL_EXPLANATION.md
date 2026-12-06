@@ -155,6 +155,25 @@ Per the official Innodata AI Hackathon disclosure policy, all reused open-source
 
 ---
 
+## 5.5 Blind Spec-Only Solvability Proof & SOTA Benchmark Comparison
+
+### Blind Spec-Only Solvability Proof
+To verify that our zero-leakage `instruction.md` files are genuinely solvable without access to verifier tests or oracle diffs, we evaluated live Gemini models (`gemini-3.1-flash-lite` and `gemini-3.5-flash-lite`) strictly blind against `instruction.md` and unpatched `/app/src/click@8.5.1` source files (`16` total trials in `results/multi_model_benchmark.json`). `gemini-3.1-flash-lite` achieved **`3/8 (37.5%)` exact `1.0` Pass@1** (`0.4562` mean fractional reward across `0.25`, `0.40`, and `1.0` scores), outperforming `gemini-3.5-flash-lite` (`1/8 = 12.5%`, `0.2062` mean fractional reward) and `Nop` (`0.0%`), while trailing `Oracle` (`100.0%`).
+
+### SOTA Benchmark Comparison
+
+| Capability Dimension | **HarborForge (Ours)** | Naive LLM Task Generators | SWE-bench (Commit Replay) | SWE-smith |
+| :--- | :---: | :---: | :---: | :---: |
+| **(a) Non-Upstream Novel Features** | **100% novel** (verified absent in `8.5.1` & `HEAD`) | Unverified / often trivial | Historical upstream bug fixes | Synthetic bug injection |
+| **(b) Test Strictness Verification** | **97.8% AST Mutation Kill Rate** (`44/45` killed) | None | PR-author tests only | Execution check only |
+| **(c) Anti-Leakage Enforcement** | **6-Vector AST Scrubber** + `100/100` Spec Score | None | Raw GitHub issue text | LLM-generated prose |
+| **(d) Grading Granularity** | **SWE-bench Fractional Reward** + `115` P2P Regressions | Binary pass/fail | Binary resolved/unresolved | Binary pass/fail |
+| **(e) Multi-Language / Multi-Repo Proof** | **`pallets/click` (Python) + `colinhacks/zod` (TypeScript)** | Single toy repo | Python-centric | Python-focused |
+| **(f) Repeatability & Determinism** | **`k=3` SHA-256 deterministic** (`0.0%` flakiness) | Non-deterministic | Container-dependent | Variable stability |
+| **(g) Live Multi-Model Separation** | **Oracle `100%` > `3.1-flash-lite` `37.5%` > `3.5-flash-lite` `12.5%` > Nop `0%`** | Unbenchmarked | Post-hoc evaluation | Post-hoc evaluation |
+
+---
+
 ## 6. Reproducing Every Result
 
 ```bash
