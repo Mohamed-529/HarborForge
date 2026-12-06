@@ -1,0 +1,283 @@
+{
+  "generated_at": "2026-12-06T10:03:31.247800+00:00",
+  "diversity_matrix": {
+    "total_tasks": 10,
+    "repositories": {
+      "pallets/click": 8,
+      "colinhacks/zod": 2
+    },
+    "languages": {
+      "python": 8,
+      "typescript": 2
+    },
+    "archetype_counts": {
+      "formatting_and_output_layout": 2,
+      "validation_and_type_ux": 3,
+      "parser_and_group_rules": 2,
+      "option_and_param_rules": 3
+    },
+    "difficulty_counts": {
+      "easy": 3,
+      "medium": 3,
+      "hard": 4
+    },
+    "shannon_archetype_entropy": 1.971,
+    "mean_pairwise_jaccard_distance": 0.6676,
+    "min_pairwise_jaccard_distance": 0.2816,
+    "max_pairwise_jaccard_distance": 0.9245,
+    "slugs": [
+      "click-clirunner-json-result",
+      "click-deprecated-replacement-guidance",
+      "click-group-command-aliases",
+      "click-group-default-command",
+      "click-help-format-json",
+      "click-option-mutually-exclusive-groups",
+      "click-option-requires-dependencies",
+      "click-regex-param-type",
+      "zod-array-unique-constraint",
+      "zod-string-slug-validator"
+    ],
+    "matrix": [
+      [
+        0.0,
+        0.6272,
+        0.5592,
+        0.5068,
+        0.5867,
+        0.597,
+        0.5703,
+        0.5146,
+        0.9087,
+        0.898
+      ],
+      [
+        0.6272,
+        0.0,
+        0.4932,
+        0.5719,
+        0.5446,
+        0.5429,
+        0.5281,
+        0.5755,
+        0.9003,
+        0.9091
+      ],
+      [
+        0.5592,
+        0.4932,
+        0.0,
+        0.4463,
+        0.4948,
+        0.4964,
+        0.4944,
+        0.551,
+        0.9053,
+        0.9186
+      ],
+      [
+        0.5068,
+        0.5719,
+        0.4463,
+        0.0,
+        0.5552,
+        0.5095,
+        0.5137,
+        0.5045,
+        0.9042,
+        0.9108
+      ],
+      [
+        0.5867,
+        0.5446,
+        0.4948,
+        0.5552,
+        0.0,
+        0.5595,
+        0.5204,
+        0.5949,
+        0.9245,
+        0.9228
+      ],
+      [
+        0.597,
+        0.5429,
+        0.4964,
+        0.5095,
+        0.5595,
+        0.0,
+        0.2816,
+        0.562,
+        0.9067,
+        0.9088
+      ],
+      [
+        0.5703,
+        0.5281,
+        0.4944,
+        0.5137,
+        0.5204,
+        0.2816,
+        0.0,
+        0.5447,
+        0.9062,
+        0.9122
+      ],
+      [
+        0.5146,
+        0.5755,
+        0.551,
+        0.5045,
+        0.5949,
+        0.562,
+        0.5447,
+        0.0,
+        0.8819,
+        0.876
+      ],
+      [
+        0.9087,
+        0.9003,
+        0.9053,
+        0.9042,
+        0.9245,
+        0.9067,
+        0.9062,
+        0.8819,
+        0.0,
+        0.6989
+      ],
+      [
+        0.898,
+        0.9091,
+        0.9186,
+        0.9108,
+        0.9228,
+        0.9088,
+        0.9122,
+        0.876,
+        0.6989,
+        0.0
+      ]
+    ]
+  },
+  "repeatability_audit": {
+    "repeat_k": 3,
+    "tasks_audited": 10,
+    "all_bundle_hashes_deterministic": true,
+    "mean_nop_reward_variance": 0.0,
+    "mean_oracle_reward_variance": 0.0,
+    "flakiness_rate": 0.0,
+    "tasks": [
+      {
+        "task_slug": "click-clirunner-json-result",
+        "repository": "pallets/click",
+        "language": "python",
+        "repeat_k": 3,
+        "bundle_sha256": "2c538a5ae7c076f8",
+        "hash_stable": true,
+        "nop_reward_variance": 0.0,
+        "oracle_reward_variance": 0.0,
+        "flaky": false
+      },
+      {
+        "task_slug": "click-deprecated-replacement-guidance",
+        "repository": "pallets/click",
+        "language": "python",
+        "repeat_k": 3,
+        "bundle_sha256": "194d61194b6584d1",
+        "hash_stable": true,
+        "nop_reward_variance": 0.0,
+        "oracle_reward_variance": 0.0,
+        "flaky": false
+      },
+      {
+        "task_slug": "click-group-command-aliases",
+        "repository": "pallets/click",
+        "language": "python",
+        "repeat_k": 3,
+        "bundle_sha256": "1321ddb9ce292501",
+        "hash_stable": true,
+        "nop_reward_variance": 0.0,
+        "oracle_reward_variance": 0.0,
+        "flaky": false
+      },
+      {
+        "task_slug": "click-group-default-command",
+        "repository": "pallets/click",
+        "language": "python",
+        "repeat_k": 3,
+        "bundle_sha256": "03b8514846de8db5",
+        "hash_stable": true,
+        "nop_reward_variance": 0.0,
+        "oracle_reward_variance": 0.0,
+        "flaky": false
+      },
+      {
+        "task_slug": "click-help-format-json",
+        "repository": "pallets/click",
+        "language": "python",
+        "repeat_k": 3,
+        "bundle_sha256": "6af2c2b3a5d1a3c0",
+        "hash_stable": true,
+        "nop_reward_variance": 0.0,
+        "oracle_reward_variance": 0.0,
+        "flaky": false
+      },
+      {
+        "task_slug": "click-option-mutually-exclusive-groups",
+        "repository": "pallets/click",
+        "language": "python",
+        "repeat_k": 3,
+        "bundle_sha256": "1680d9a27f5661c6",
+        "hash_stable": true,
+        "nop_reward_variance": 0.0,
+        "oracle_reward_variance": 0.0,
+        "flaky": false
+      },
+      {
+        "task_slug": "click-option-requires-dependencies",
+        "repository": "pallets/click",
+        "language": "python",
+        "repeat_k": 3,
+        "bundle_sha256": "d5dc903555ba390f",
+        "hash_stable": true,
+        "nop_reward_variance": 0.0,
+        "oracle_reward_variance": 0.0,
+        "flaky": false
+      },
+      {
+        "task_slug": "click-regex-param-type",
+        "repository": "pallets/click",
+        "language": "python",
+        "repeat_k": 3,
+        "bundle_sha256": "0cbfa9b12214ed9f",
+        "hash_stable": true,
+        "nop_reward_variance": 0.0,
+        "oracle_reward_variance": 0.0,
+        "flaky": false
+      },
+      {
+        "task_slug": "zod-array-unique-constraint",
+        "repository": "colinhacks/zod",
+        "language": "typescript",
+        "repeat_k": 3,
+        "bundle_sha256": "f89972ecd0ada13d",
+        "hash_stable": true,
+        "nop_reward_variance": 0.0,
+        "oracle_reward_variance": 0.0,
+        "flaky": false
+      },
+      {
+        "task_slug": "zod-string-slug-validator",
+        "repository": "colinhacks/zod",
+        "language": "typescript",
+        "repeat_k": 3,
+        "bundle_sha256": "ff667f3e62e53da2",
+        "hash_stable": true,
+        "nop_reward_variance": 0.0,
+        "oracle_reward_variance": 0.0,
+        "flaky": false
+      }
+    ]
+  }
+}
