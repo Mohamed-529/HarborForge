@@ -1,0 +1,6 @@
+[
+  "/tests/test_outputs.py::test_result_json_parses_stdout_ignoring_stderr_noise",
+  "/tests/test_outputs.py::test_result_json_forwards_json_loads_kwargs",
+  "/tests/test_outputs.py::test_result_json_raises_descriptive_value_error_on_empty_or_invalid",
+  "/tests/test_outputs.py::test_result_output_lines_splits_cleanly"
+]

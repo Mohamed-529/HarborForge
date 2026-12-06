@@ -1,0 +1,12 @@
+[
+  "/app/tests/test_testing.py::test_runner",
+  "/app/tests/test_testing.py::test_runner_with_stream",
+  "/app/tests/test_testing.py::test_catch_exceptions",
+  "/app/tests/test_testing.py::test_catch_exceptions_cli_runner",
+  "/app/tests/test_testing.py::test_with_color",
+  "/app/tests/test_basic.py::test_basic_functionality",
+  "/app/tests/test_basic.py::test_param_named_help",
+  "/app/tests/test_basic.py::test_param_squatting_help_option_name",
+  "/app/tests/test_basic.py::test_option_reusing_help_flag",
+  "/app/tests/test_basic.py::test_repr"
+]

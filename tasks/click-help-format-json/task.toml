@@ -1,0 +1,69 @@
+schema_version = "1.4"
+
+[[artifacts]]
+source = "/app/src/click"
+exclude = [
+    "**/__pycache__",
+    "**/*.pyc",
+]
+
+[task]
+name = "click-factory/click-help-format-json"
+version = "1.0.0"
+description = "Add machine-readable `--help-json` option via `Context(help_json_option_names=...)`"
+authors = [
+    { name = "Click Harbor Task Factory", email = "factory@click-harbor.local" },
+]
+keywords = [
+    "python",
+    "cli",
+    "pallets-click",
+    "formatting_and_output_layout",
+    "feature-development",
+    "core",
+    "decorators",
+]
+
+[metadata]
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_tag = "8.5.1"
+repository = "https://github.com/pallets/click"
+license = "BSD-3-Clause"
+archetype = "formatting_and_output_layout"
+difficulty = "hard"
+category = "feature-development"
+tags = [
+    "python",
+    "cli",
+    "pallets-click",
+    "formatting_and_output_layout",
+    "feature-development",
+    "core",
+    "decorators",
+]
+upstream_absent_verified = true
+fail_to_pass_count = 4
+pass_to_pass_count = 15
+ast_complexity_score = 47.15
+cyclomatic_complexity_delta = 14
+cross_file_coupling_score = 20.0
+spec_completeness_score = 100.0
+multi_file = true
+zero_leakage_audited = true
+
+[verifier]
+timeout_sec = 180.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 300.0
+user = "agent"
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 600.0
+os = "linux"
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
+workdir = "/app"

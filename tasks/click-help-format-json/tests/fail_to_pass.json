@@ -1,0 +1,6 @@
+[
+  "/tests/test_outputs.py::test_help_json_outputs_valid_command_schema",
+  "/tests/test_outputs.py::test_help_json_works_on_groups_and_inherits_to_subcommands",
+  "/tests/test_outputs.py::test_help_json_listed_in_standard_help_output",
+  "/tests/test_outputs.py::test_help_json_disabled_by_default_and_respects_user_flag_override"
+]
