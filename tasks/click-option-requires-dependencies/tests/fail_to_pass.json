@@ -1,0 +1,7 @@
+[
+  "/tests/test_outputs.py::test_requires_options_fails_when_dependency_missing",
+  "/tests/test_outputs.py::test_requires_options_passes_when_dependency_supplied_via_cli_or_env",
+  "/tests/test_outputs.py::test_requires_options_inactive_when_parent_option_not_passed",
+  "/tests/test_outputs.py::test_requires_options_multiple_dependencies_and_string_shorthand",
+  "/tests/test_outputs.py::test_requires_options_help_annotation_and_info_dict"
+]

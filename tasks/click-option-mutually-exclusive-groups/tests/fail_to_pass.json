@@ -1,0 +1,7 @@
+[
+  "/tests/test_outputs.py::test_exclusive_group_rejects_conflicting_cli_options",
+  "/tests/test_outputs.py::test_exclusive_group_allows_single_option_or_none",
+  "/tests/test_outputs.py::test_exclusive_group_ignores_default_values",
+  "/tests/test_outputs.py::test_different_exclusive_groups_do_not_conflict",
+  "/tests/test_outputs.py::test_exclusive_group_help_and_info_dict"
+]

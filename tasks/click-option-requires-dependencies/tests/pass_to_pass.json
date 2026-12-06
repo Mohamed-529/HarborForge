@@ -1,0 +1,17 @@
+[
+  "/app/tests/test_basic.py::test_basic_functionality",
+  "/app/tests/test_basic.py::test_param_named_help",
+  "/app/tests/test_basic.py::test_param_squatting_help_option_name",
+  "/app/tests/test_basic.py::test_option_reusing_help_flag",
+  "/app/tests/test_basic.py::test_repr",
+  "/app/tests/test_options.py::test_prefixes",
+  "/app/tests/test_options.py::test_invalid_option",
+  "/app/tests/test_options.py::test_deprecated_usage",
+  "/app/tests/test_options.py::test_deprecated_empty_help_no_leading_space",
+  "/app/tests/test_options.py::test_help_spec",
+  "/app/tests/test_info_dict.py::test_parameter",
+  "/app/tests/test_info_dict.py::test_command",
+  "/app/tests/test_info_dict.py::test_context",
+  "/app/tests/test_info_dict.py::test_paramtype_no_name",
+  "/app/tests/test_info_dict.py::test_param_to_info_dict_help"
+]
