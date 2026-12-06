@@ -259,7 +259,7 @@
       .join("");
 
     const bundle = await fetchTaskFiles(slug);
-    $("specProse").innerHTML = renderSimpleMarkdown(bundle.files["instruction.md"]);
+    $("specProse").innerHTML = renderCompactSpec(bundle.files["instruction.md"]);
 
     const rw = bundle.rewards || {};
     const tel = (taskMeta.gate3_metrics || {}).sandbox_telemetry || {};
@@ -272,6 +272,55 @@
 
     renderActiveFilePane(bundle, taskMeta);
     renderAstGraph(bundle.ast_graph, taskMeta);
+  }
+
+  function renderCompactSpec(md) {
+    const raw = String(md || "");
+    const lines = raw.split("\n");
+    const titleLine = lines.find((l) => l.startsWith("# ")) || "# Feature Specification";
+    const title = titleLine.replace(/^#\s+/, "").trim();
+
+    let section = "";
+    const reqs = [];
+    const apis = [];
+    let targetMod = "";
+
+    for (const rawLine of lines) {
+      const l = rawLine.trim();
+      if (l.startsWith("## ")) {
+        section = l.slice(3).toLowerCase();
+        continue;
+      }
+      if (section.includes("behavioral requirements") && l.startsWith("- ")) {
+        reqs.push(l.slice(2));
+      } else if (section.includes("public api contract") && l.startsWith("- ")) {
+        apis.push(l.slice(2));
+      } else if (section.includes("scope") && l.includes("/app/src/")) {
+        const m = l.match(/\/app\/src\/[^\s`),]+/);
+        if (m) targetMod = m[0];
+      }
+    }
+
+    const fmtInline = (s) =>
+      escapeHtml(s)
+        .replace(/`([^`]+)`/g, '<code style="background:var(--accent-soft);color:var(--accent);padding:1px 5px;border-radius:4px;font-weight:600;">$1</code>')
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+
+    const reqHtml = reqs.slice(0, 5).map((r) => `<li style="margin:6px 0;">${fmtInline(r)}</li>`).join("");
+    const apiHtml = apis.slice(0, 4).map((a) => `<div class="mono" style="font-size:12px;padding:4px 8px;margin:4px 0;background:var(--bg-subtle);border-radius:6px;">${fmtInline(a)}</div>`).join("");
+
+    return `
+      <div style="margin-bottom:10px;">
+        <div style="font-size:15px;font-weight:700;color:var(--ink-primary);margin-bottom:8px;">${fmtInline(title)}</div>
+        ${targetMod ? `<div class="mono" style="font-size:11.5px;color:var(--ink-muted);margin-bottom:10px;">Target: <strong>${escapeHtml(targetMod)}</strong></div>` : ""}
+        ${reqs.length ? `<div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-muted);margin-bottom:4px;">Key Requirements</div><ul style="padding-left:18px;margin:0 0 12px 0;font-size:13px;line-height:1.5;">${reqHtml}</ul>` : ""}
+        ${apis.length ? `<div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-muted);margin-bottom:4px;">Public API Contract</div>${apiHtml}` : ""}
+        <details style="margin-top:12px;border-top:1px solid var(--border-hairline);padding-top:8px;">
+          <summary style="cursor:pointer;font-size:12px;font-weight:600;color:var(--accent);">View Full Raw instruction.md</summary>
+          <div style="margin-top:8px;">${renderSimpleMarkdown(raw)}</div>
+        </details>
+      </div>
+    `;
   }
 
   function renderActiveFilePane(bundle, taskMeta) {
@@ -535,8 +584,10 @@
     updatePipelineStatusBanner(overview.pipeline_state);
     if (!overview.report) return;
     const report = overview.report;
-    const tagStr = report.base_tag ? `@${report.base_tag}` : "";
-    $("headerMeta").textContent = `${report.target_repository}${tagStr} · Harbor v${report.harbor_version} · ${report.summary.fully_verified_tasks}/${report.summary.total_tasks} verified`;
+    if ($("headerMeta")) {
+      const tagStr = report.base_tag ? `@${report.base_tag}` : "";
+      $("headerMeta").textContent = `${report.target_repository}${tagStr} · Harbor v${report.harbor_version}`;
+    }
     renderKpis(report);
     renderMatrix(report);
     populateSelects(report);
