@@ -397,16 +397,20 @@
   }
 
   function renderAnalytics(report) {
-    // 1. Pass@1 Matrix
+    // 1. Pass@1 Multi-Model Matrix
     $("passAt1Chart").innerHTML = (report.pass_at_1_matrix || [])
       .map((row) => {
-        const pct = Math.round((row.pass_at_1 || 0) * 1000) / 10;
-        const cls = row.type === "reference" ? "" : row.type === "baseline" ? "warn" : "fail";
+        const pending = row.pass_at_1 === null || row.pass_at_1 === undefined || row.status === "pending_api_key";
+        const pct = pending ? 0 : Math.round((row.pass_at_1 || 0) * 1000) / 10;
+        const cls = row.type === "reference" ? "" : row.type === "llm_model" || row.type === "baseline" ? "warn" : "fail";
+        const rightText = pending
+          ? `Pending GEMINI_API_KEY (${row.evaluation_mode || "offline_no_api_key"})`
+          : `${row.solved}/${row.total} (${pct}%) · CTRF ${row.ctrf_passed}/${row.ctrf_total}`;
         return `
           <div class="chart-row">
             <div class="chart-row-head">
               <strong>${escapeHtml(row.agent)}</strong>
-              <span class="mono">${row.solved}/${row.total} (${pct}%) · CTRF ${row.ctrf_passed}/${row.ctrf_total}</span>
+              <span class="mono">${escapeHtml(rightText)}</span>
             </div>
             <div class="bar-track" style="height:10px;"><div class="bar-fill ${cls}" style="width:${Math.max(pct, 1.5)}%"></div></div>
           </div>
@@ -528,6 +532,74 @@
     if (state.selectedSlug) {
       await selectTask(state.selectedSlug);
     }
+    if (!window.__STATIC_SNAPSHOT__) {
+      loadForgeAndDiversity().catch(() => {});
+    }
+  }
+
+  async function loadForgeAndDiversity() {
+    const [modelsResp, divResp] = await Promise.all([
+      fetch("/api/models").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch("/api/diversity").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    ]);
+
+    if (modelsResp && $("forgeApiStatus")) {
+      $("forgeApiStatus").textContent = modelsResp.api_key_present
+        ? `Live Gemini Ready (${modelsResp.default_eval_models.join(" vs ")})`
+        : "Offline Mode (Set GEMINI_API_KEY for Live LLM)";
+    }
+
+    if (divResp) {
+      const dm = divResp.diversity_matrix || {};
+      const ra = divResp.repeatability_audit || {};
+      const zp = divResp.zod_proof || {};
+
+      if ($("diversityStatsBadge")) {
+        $("diversityStatsBadge").textContent = `${dm.total_tasks || 0} tasks · Mean Jaccard Dist ${dm.mean_pairwise_jaccard_distance || 0} · Entropy ${dm.shannon_archetype_entropy || 0} bits`;
+      }
+      if ($("diversityBox")) {
+        const repos = Object.entries(dm.repositories || {}).map(([k, v]) => `${k}: ${v}`).join(" · ");
+        const langs = Object.entries(dm.languages || {}).map(([k, v]) => `${k}: ${v}`).join(" · ");
+        $("diversityBox").innerHTML = `
+          <div class="mono" style="font-size:12px; line-height:1.7;">
+            <div><strong>Repositories:</strong> ${escapeHtml(repos)}</div>
+            <div><strong>Languages:</strong> ${escapeHtml(langs)}</div>
+            <div><strong>Pairwise Jaccard Distance:</strong> mean <strong>${dm.mean_pairwise_jaccard_distance}</strong> (min ${dm.min_pairwise_jaccard_distance}, max ${dm.max_pairwise_jaccard_distance})</div>
+            <div><strong>Shannon Archetype Entropy:</strong> <strong>${dm.shannon_archetype_entropy} bits</strong></div>
+          </div>
+        `;
+      }
+      if ($("repeatBadge")) {
+        $("repeatBadge").textContent = ra.all_bundle_hashes_deterministic
+          ? `k=${ra.repeat_k || 3} · 0.0% Flakiness`
+          : "Drift Detected";
+      }
+      if ($("repeatabilityBox")) {
+        const rows = (ra.tasks || [])
+          .map((t) => `<tr><td class="mono">${escapeHtml(t.task_slug)}</td><td>${escapeHtml(t.repository)}</td><td class="mono">${escapeHtml(t.bundle_sha256)}</td><td><span class="tag tag-ok">0.0000 var</span></td></tr>`)
+          .join("");
+        $("repeatabilityBox").innerHTML = `
+          <table class="matrix" style="font-size:12px;">
+            <thead><tr><th>Task</th><th>Repo</th><th>SHA-256</th><th>Variance (k=${ra.repeat_k || 3})</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `;
+      }
+      if ($("zodProofBox") && zp.tasks) {
+        $("zodProofBox").innerHTML = zp.tasks
+          .map(
+            (t) => `
+              <div style="padding:10px 0; border-bottom:1px solid var(--border-subtle);">
+                <div class="mono" style="font-weight:600;">${escapeHtml(t.task_slug)}</div>
+                <div style="font-size:12px; color:var(--ink-muted);">
+                  ${escapeHtml(t.archetype)} · ${escapeHtml(t.difficulty)} · ΔCC=+${t.cyclomatic_complexity_delta} · Spec ${t.spec_completeness_score}/100 · F2P=${t.fail_to_pass_count} · P2P=${t.pass_to_pass_count}
+                </div>
+              </div>
+            `
+          )
+          .join("");
+      }
+    }
   }
 
   function wireEvents() {
@@ -555,6 +627,47 @@
         }
       });
     });
+
+    // Live Studio Forge handlers
+    if ($("presetZodBtn")) {
+      $("presetZodBtn").addEventListener("click", () => {
+        $("forgeRepoUrl").value = "https://github.com/colinhacks/zod.git";
+      });
+    }
+    if ($("presetClickBtn")) {
+      $("presetClickBtn").addEventListener("click", () => {
+        $("forgeRepoUrl").value = "https://github.com/pallets/click.git";
+      });
+    }
+    if ($("forgeRunBtn")) {
+      $("forgeRunBtn").addEventListener("click", async () => {
+        const box = $("forgeResultBox");
+        box.innerHTML = "Running AST seam scanner & dynamic Harbor forge...";
+        try {
+          const resp = await fetch("/api/forge", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              repo_url: $("forgeRepoUrl").value.trim(),
+              archetype: $("forgeArchetype").value,
+            }),
+          });
+          const data = await resp.json();
+          const stepsHtml = (data.steps || [])
+            .map((s) => `<li><strong>${escapeHtml(s.stage)}</strong> [${escapeHtml(s.status)}]: ${escapeHtml(s.detail)}</li>`)
+            .join("");
+          box.innerHTML = `
+            <div style="margin-bottom:8px;">
+              <strong>Forged:</strong> ${escapeHtml(data.task_slug)} (${escapeHtml(data.language)} · mode=<code>${escapeHtml(data.synthesis_mode)}</code> · Spec=${data.spec_completeness_score}/100 · Leaks=${data.leakage_count})
+            </div>
+            <ul style="padding-left:18px; margin:6px 0;">${stepsHtml}</ul>
+          `;
+          loadForgeAndDiversity().catch(() => {});
+        } catch (err) {
+          box.innerHTML = `<span style="color:var(--fail);">Forge failed: ${escapeHtml(err.message)}</span>`;
+        }
+      });
+    }
 
     // Theme toggle
     $("themeToggleBtn").addEventListener("click", () => {

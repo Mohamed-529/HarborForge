@@ -18,8 +18,19 @@ from fastapi.responses import FileResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from dataclasses import asdict
 from generate import run_pipeline
-from pipeline.config import DEFAULT_RESULTS_DIR, DEFAULT_TASKS_DIR, PROJECT_ROOT, PipelineConfig
+from pipeline.baseline_agent import detect_llm_credentials
+from pipeline.config import (
+    DEFAULT_EVAL_MODELS,
+    DEFAULT_RESULTS_DIR,
+    DEFAULT_TASKS_DIR,
+    PROJECT_ROOT,
+    ZOD_REPO_URL,
+    PipelineConfig,
+)
+from pipeline.diversity_repeatability import compute_diversity_and_repeatability
+from pipeline.dynamic_synthesizer import forge_dynamic_task, generate_zod_proof
 
 DASHBOARD_DIR = PROJECT_ROOT / "dashboard"
 
@@ -50,6 +61,12 @@ class GenerateRequest(BaseModel):
     run_gate3: bool = Field(default=True)
     run_mutation: bool = Field(default=True)
     llm_model: str | None = Field(default=None)
+
+
+class ForgeRequest(BaseModel):
+    repo_url: str = Field(default=ZOD_REPO_URL)
+    archetype: str = Field(default="validation_and_type_ux")
+    model_name: str | None = Field(default=None)
 
 
 def _read_json(path: Path) -> dict[str, Any]:
@@ -252,6 +269,51 @@ def _run_pipeline_bg(req: GenerateRequest) -> None:
     finally:
         _pipeline_state["running"] = False
         _pipeline_state["finished_at"] = datetime.now(timezone.utc).isoformat()
+
+
+@app.get("/api/models")
+def get_multi_model_status() -> dict[str, Any]:
+    """Return multi-model Gate 3 evaluation ladder and Gemini API credential status."""
+    creds = detect_llm_credentials(DEFAULT_EVAL_MODELS[0])
+    report = _read_optional_json(DEFAULT_RESULTS_DIR / "report.json") or {}
+    return {
+        "api_key_present": creds["available"],
+        "provider": creds["provider"],
+        "env_var": creds["env_var"],
+        "default_eval_models": list(DEFAULT_EVAL_MODELS),
+        "pass_at_1_matrix": report.get("pass_at_1_matrix", []),
+    }
+
+
+@app.get("/api/diversity")
+def get_diversity_and_repeatability() -> dict[str, Any]:
+    """Return pairwise task diversity matrix, repeatability audit, and 2nd-repo Zod proof."""
+    div_path = DEFAULT_RESULTS_DIR / "diversity_repeatability.json"
+    zod_path = DEFAULT_RESULTS_DIR / "zod_proof.json"
+    if not zod_path.exists():
+        generate_zod_proof(results_dir=DEFAULT_RESULTS_DIR)
+    if not div_path.exists():
+        div_data = compute_diversity_and_repeatability(results_dir=DEFAULT_RESULTS_DIR)
+    else:
+        div_data = _read_json(div_path)
+    return {
+        **div_data,
+        "zod_proof": _read_optional_json(zod_path),
+    }
+
+
+@app.post("/api/forge")
+def live_studio_forge(req: ForgeRequest) -> dict[str, Any]:
+    """Live Studio Forge: analyze any Python/TypeScript repo, synthesize & audit a Harbor task."""
+    result = forge_dynamic_task(
+        repo_url=req.repo_url,
+        archetype=req.archetype,
+        model_name=req.model_name,
+    )
+    # Refresh diversity & repeatability metrics if a new task was packaged
+    if result.task_dir:
+        compute_diversity_and_repeatability(results_dir=DEFAULT_RESULTS_DIR)
+    return asdict(result)
 
 
 @app.post("/pipeline/run")
