@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "click-harbor-factory"
+version = "0.1.0"
+description = "Automated AST-driven Harbor v0.25.x Coding Task Factory & 3-Gate Verification Harness for pallets/click"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "harbor==0.25.0",
+    "gitpython>=3.1.43",
+    "pydantic>=2.10.0",
+    "pytest>=8.4.1",
+    "tomli-w>=1.0.0",
+    "rich>=13.9.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+]
+
+[project.scripts]
+click-harbor = "generate:main"
+
+[tool.setuptools.packages.find]
+include = ["pipeline*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
