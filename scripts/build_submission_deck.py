@@ -223,18 +223,18 @@ def build_deck(template_path: Path = DEFAULT_TEMPLATE, output_path: Path = OUTPU
     s1 = prs.slides[0]
     _clear_slide_overlays(s1)
     _add_text(
-        s1, 0.38, 3.16, 9.25, 0.42,
-        [("HarborForge — Automated Harbor v0.25.0 Coding Task Factory & Multi-Model Studio", 16.0, True, BRAND_BLUE)],
+        s1, 0.38, 3.12, 9.25, 0.38,
+        [("HarborForge — Automated Harbor v0.25.0 Coding Task Factory", 15.5, True, BRAND_BLUE)],
     )
     _add_text(
-        s1, 0.38, 3.58, 9.25, 1.15,
+        s1, 0.38, 3.60, 9.25, 1.05,
         [
-            ("Team Name:  HarborForge", 12.5, True, INK_DARK),
-            ("Team Leader Name:  A Mohamed Yusuff", 12.5, True, INK_DARK),
+            ("Team Name:  HarborForge", 12.0, True, INK_DARK),
+            ("Team Leader Name:  A Mohamed Yusuff", 12.0, True, INK_DARK),
             (
                 f"Problem Statement (Track 1):  Automated Coding Task Factory targeting pallets/click@{base_tag} "
-                f"({base_sha[:10]}) — synthesizing {total_tasks} verified, zero-leakage, non-upstream feature tasks in Harbor v0.25.0.",
-                11.0,
+                f"({base_sha[:10]}) — {total_tasks} verified, zero-leakage, non-upstream feature tasks in Harbor v0.25.0.",
+                10.5,
                 False,
                 INK_BODY,
             ),
@@ -344,13 +344,13 @@ def build_deck(template_path: Path = DEFAULT_TEMPLATE, output_path: Path = OUTPU
     rows = len(tasks) + 1
     tbl_shape = s4.shapes.add_table(rows, 7, Inches(0.36), Inches(1.46), Inches(9.28), Inches(3.80))
     tbl = tbl_shape.table
-    col_widths = [2.62, 1.68, 0.66, 0.68, 1.18, 1.18, 1.28]
+    col_widths = [2.46, 1.94, 0.60, 0.64, 1.16, 1.16, 1.32]
     for ci, w in enumerate(col_widths):
         tbl.columns[ci].width = Inches(w)
 
     headers = ["Task Slug", "Archetype", "Diff", "ΔCC", "Gate 1 nop", "Gate 2 oracle", "Gate 2.5 MutKill"]
     for ci, h in enumerate(headers):
-        _style_cell(tbl.cell(0, ci), h, 8.6, True, WHITE, fill=INK_DARK, align=PP_ALIGN.CENTER if ci >= 2 else PP_ALIGN.LEFT)
+        _style_cell(tbl.cell(0, ci), h, 8.2, True, WHITE, fill=INK_DARK, align=PP_ALIGN.CENTER if ci >= 2 else PP_ALIGN.LEFT)
 
     for ri, t in enumerate(tasks, 1):
         bg = WHITE if ri % 2 == 1 else SURFACE_ALT
@@ -372,7 +372,7 @@ def build_deck(template_path: Path = DEFAULT_TEMPLATE, output_path: Path = OUTPU
             _style_cell(
                 tbl.cell(ri, ci),
                 v,
-                7.6 if ci in (0, 1) else 7.8,
+                6.8 if ci in (0, 1) else 7.4,
                 ci in (0, 5, 6),
                 col,
                 fill=bg,
@@ -442,13 +442,13 @@ def build_deck(template_path: Path = DEFAULT_TEMPLATE, output_path: Path = OUTPU
         (f"{verified_tasks}/{total_tasks}", "Verified", EMERALD),
         ("0 / 0", "Lint & Leak", EMERALD),
         (f"{mut_pct}%", "MutKill", BRAND_BLUE),
-        (f"100% / {base_pct}%", "Oracle/Base", BRAND_ORANGE),
+        ("37.5% vs 12.5%", "Live Gemini · Oracle 100%", BRAND_ORANGE),
     ]
     for idx, (mv, ml, mc) in enumerate(mini):
         mx = 0.50 + idx * 1.44
-        _add_card(s6, mx, 1.94, 1.34, 0.62, fill=SURFACE_ALT, border=BORDER_LIGHT)
-        _add_text(s6, mx + 0.06, 2.00, 1.22, 0.26, [(mv, 10.5, True, mc)], align=PP_ALIGN.CENTER, font_name=FONT_MONO)
-        _add_text(s6, mx + 0.06, 2.30, 1.22, 0.20, [(ml, 7.6, False, INK_MUTED)], align=PP_ALIGN.CENTER)
+        _add_card(s6, mx, 1.94, 1.34, 0.64, fill=SURFACE_ALT, border=BORDER_LIGHT)
+        _add_text(s6, mx + 0.04, 2.01, 1.26, 0.26, [(mv, 8.4 if idx == 3 else 10.2, True, mc)], align=PP_ALIGN.CENTER, font_name=FONT_MONO)
+        _add_text(s6, mx + 0.04, 2.33, 1.26, 0.20, [(ml, 6.6 if idx == 3 else 7.4, False, INK_MUTED)], align=PP_ALIGN.CENTER)
 
     # 4 Interactive Tabs inside wireframe (concise 1-line labels)
     tabs = [
@@ -502,33 +502,33 @@ def build_deck(template_path: Path = DEFAULT_TEMPLATE, output_path: Path = OUTPU
         ],
         line_spacing=1.20,
     )
-    # Layer 2: Two Isolated Docker Containers side-by-side
-    _add_card(s7, 0.36, 2.80, 4.34, 2.44, fill=WHITE, border=BRAND_ORANGE, accent_top=BRAND_ORANGE)
+    # Layer 2: Two Isolated Docker Containers side-by-side (generous 0.96" center channel for arrow + label)
+    _add_card(s7, 0.36, 2.80, 4.14, 2.44, fill=WHITE, border=BRAND_ORANGE, accent_top=BRAND_ORANGE)
     _add_text(
-        s7, 0.54, 2.98, 3.98, 2.14,
+        s7, 0.52, 2.98, 3.82, 2.14,
         [
-            ("Container A — Agent Environment", 11.0, True, BRAND_ORANGE),
-            ("• Base: python:3.12-slim@sha256:5b5fe805...", 8.8, False, INK_BODY),
-            ("• Runs as non-root Linux user `agent` (0 root privs)", 8.8, False, INK_BODY),
-            ("• Pinned Click 8.5.1 snapshot squashed to 1 commit", 8.8, False, INK_BODY),
-            ("• ZERO access to `/tests` or `solution/solve.sh`", 8.8, True, INK_DARK),
-            ("• Outputs ONLY `/app/src/click` artifact on exit", 8.8, False, INK_BODY),
+            ("Container A — Agent Environment", 10.8, True, BRAND_ORANGE),
+            ("• Base: python:3.12-slim@sha256:5b5fe805...", 8.6, False, INK_BODY),
+            ("• Runs as non-root Linux user `agent` (0 root privs)", 8.6, False, INK_BODY),
+            ("• Pinned Click 8.5.1 snapshot squashed to 1 commit", 8.6, False, INK_BODY),
+            ("• ZERO access to `/tests` or `solution/solve.sh`", 8.6, True, INK_DARK),
+            ("• Outputs ONLY `/app/src/click` artifact on exit", 8.6, False, INK_BODY),
         ],
         line_spacing=1.24,
     )
-    _add_arrow(s7, 4.78, 3.88, 0.34, 0.24, color=EMERALD)
-    _add_text(s7, 4.68, 3.56, 0.56, 0.28, [("src/click", 7.2, True, EMERALD)], align=PP_ALIGN.CENTER, font_name=FONT_MONO)
+    _add_text(s7, 4.54, 3.54, 0.88, 0.26, [("src/click", 7.6, True, EMERALD)], align=PP_ALIGN.CENTER, font_name=FONT_MONO)
+    _add_arrow(s7, 4.74, 3.88, 0.48, 0.24, color=EMERALD)
 
-    _add_card(s7, 5.20, 2.80, 4.44, 2.44, fill=EMERALD_SOFT, border=EMERALD, accent_top=EMERALD)
+    _add_card(s7, 5.46, 2.80, 4.18, 2.44, fill=EMERALD_SOFT, border=EMERALD, accent_top=EMERALD)
     _add_text(
-        s7, 5.38, 2.98, 4.08, 2.14,
+        s7, 5.62, 2.98, 3.86, 2.14,
         [
-            ("Container B — Separate Harbor Verifier", 11.0, True, EMERALD),
-            ("• `environment_mode = \"separate\"` (fresh clean OS)", 8.8, False, INK_DARK),
-            ("• Mounts collected `/app/src/click` onto Click 8.5.1", 8.8, False, INK_DARK),
-            ("• Offline `grade.py`: runs pass_to_pass + fail_to_pass", 8.8, False, INK_DARK),
-            ("• Emits `/logs/verifier/reward.txt` + CTRF JSON", 8.8, False, INK_DARK),
-            ("• Gate 2.5 injects AST mutants & proves kill rate", 8.8, True, EMERALD),
+            ("Container B — Separate Harbor Verifier", 10.8, True, EMERALD),
+            ("• `environment_mode = \"separate\"` (fresh clean OS)", 8.6, False, INK_DARK),
+            ("• Mounts collected `/app/src/click` onto Click 8.5.1", 8.6, False, INK_DARK),
+            ("• Offline `grade.py`: runs pass_to_pass + fail_to_pass", 8.6, False, INK_DARK),
+            ("• Emits `/logs/verifier/reward.txt` + CTRF JSON", 8.6, False, INK_DARK),
+            ("• Gate 2.5 injects AST mutants & proves kill rate", 8.6, True, EMERALD),
         ],
         line_spacing=1.24,
     )
