@@ -1,0 +1,68 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 4,
+            "passed": 0,
+            "failed": 4,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796481710.9927588,
+            "stop": 1796481711.0928369
+        },
+        "tests": [
+            {
+                "name": "::test_result_json_parses_stdout_ignoring_stderr_noise",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0019248529970354866,
+                "start": 1796481711.0287595,
+                "stop": 1796481711.0525696,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py",
+                "trace": "runner = <click.testing.CliRunner object at 0x7f5300d3d940>\n\n    def test_result_json_parses_stdout_ignoring_stderr_noise(runner):\n        @click.command()\n        def emit():\n            click.echo(\"warning: noisy log\", err=True)\n            click.echo(json.dumps({\"status\": \"ok\", \"count\": 42}))\n    \n        res = runner.invoke(emit)\n        assert res.exit_code == 0\n>       assert res.json() == {\"status\": \"ok\", \"count\": 42}\n               ^^^^^^^^\nE       AttributeError: 'Result' object has no attribute 'json'\n\n/tests/test_outputs.py:24: AttributeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "::test_result_json_forwards_json_loads_kwargs",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.001585439000336919,
+                "start": 1796481711.052958,
+                "stop": 1796481711.0598361,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py",
+                "trace": "runner = <click.testing.CliRunner object at 0x7f5300d3fb30>\n\n    def test_result_json_forwards_json_loads_kwargs(runner):\n        @click.command()\n        def emit():\n            click.echo('{\"price\": 19.5}')\n    \n        res = runner.invoke(emit)\n>       parsed = res.json(parse_float=str)\n                 ^^^^^^^^\nE       AttributeError: 'Result' object has no attribute 'json'\n\n/tests/test_outputs.py:33: AttributeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "::test_result_json_raises_descriptive_value_error_on_empty_or_invalid",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0060616569990088465,
+                "start": 1796481711.060375,
+                "stop": 1796481711.074702,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py",
+                "trace": "runner = <click.testing.CliRunner object at 0x7f5300b95a00>\n\n    def test_result_json_raises_descriptive_value_error_on_empty_or_invalid(runner):\n        @click.command()\n        def silent():\n            pass\n    \n        @click.command()\n        def broken():\n            click.echo(\"not-json-output\")\n    \n        res_empty = runner.invoke(silent)\n        with pytest.raises(ValueError, match=\"empty CLI output\"):\n>           res_empty.json()\n            ^^^^^^^^^^^^^^\nE           AttributeError: 'Result' object has no attribute 'json'\n\n/tests/test_outputs.py:48: AttributeError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "::test_result_output_lines_splits_cleanly",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0019369869987713173,
+                "start": 1796481711.0750546,
+                "stop": 1796481711.092486,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py",
+                "trace": "runner = <click.testing.CliRunner object at 0x7f5300b97650>\n\n    def test_result_output_lines_splits_cleanly(runner):\n        @click.command()\n        def lines():\n            click.echo(\"alpha\")\n            click.echo(\"beta\")\n            click.echo(\"gamma\")\n    \n        res = runner.invoke(lines)\n>       assert res.output_lines == [\"alpha\", \"beta\", \"gamma\"]\n               ^^^^^^^^^^^^^^^^\nE       AttributeError: 'Result' object has no attribute 'output_lines'. Did you mean: 'output_bytes'?\n\n/tests/test_outputs.py:63: AttributeError",
+                "message": "The test failed in the call phase"
+            }
+        ]
+    }
+}

@@ -1,0 +1,113 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 10,
+            "passed": 10,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796481804.4341748,
+            "stop": 1796481805.57842
+        },
+        "tests": [
+            {
+                "name": "tests/test_testing.py::test_runner",
+                "status": "passed",
+                "duration": 0.00438969700189773,
+                "start": 1796481805.4826357,
+                "stop": 1796481805.4875984,
+                "retries": 0,
+                "file_path": "tests/test_testing.py"
+            },
+            {
+                "name": "tests/test_testing.py::test_runner_with_stream",
+                "status": "passed",
+                "duration": 0.010432053000840824,
+                "start": 1796481805.4879858,
+                "stop": 1796481805.4987376,
+                "retries": 0,
+                "file_path": "tests/test_testing.py"
+            },
+            {
+                "name": "tests/test_testing.py::test_catch_exceptions",
+                "status": "passed",
+                "duration": 0.0061482640012400225,
+                "start": 1796481805.4990873,
+                "stop": 1796481805.5054915,
+                "retries": 0,
+                "file_path": "tests/test_testing.py"
+            },
+            {
+                "name": "tests/test_testing.py::test_catch_exceptions_cli_runner",
+                "status": "passed",
+                "duration": 0.0015469919999304693,
+                "start": 1796481805.5059428,
+                "stop": 1796481805.5077744,
+                "retries": 0,
+                "file_path": "tests/test_testing.py"
+            },
+            {
+                "name": "tests/test_testing.py::test_with_color",
+                "status": "passed",
+                "duration": 0.010083977002068423,
+                "start": 1796481805.5081925,
+                "stop": 1796481805.5185785,
+                "retries": 0,
+                "file_path": "tests/test_testing.py"
+            },
+            {
+                "name": "tests/test_basic.py::test_basic_functionality",
+                "status": "passed",
+                "duration": 0.01285666100193339,
+                "start": 1796481805.5193028,
+                "stop": 1796481805.5327172,
+                "retries": 0,
+                "file_path": "tests/test_basic.py"
+            },
+            {
+                "name": "tests/test_basic.py::test_param_named_help",
+                "status": "passed",
+                "duration": 0.006510698000056436,
+                "start": 1796481805.5330486,
+                "stop": 1796481805.5399482,
+                "retries": 3,
+                "file_path": "tests/test_basic.py",
+                "tags": [
+                    "parametrize::('help_names', 'params', 'args', 'expected_output')::[(['--help'], [], [], '\\n'), (['--help'], [<Argument help>], ['value'], 'value\\n'), (['--help'], [<Option help>], ['--assist', 'value'], 'value\\n'), (['--man'], [<Option man>], ['--foo', 'value'], 'value\\n')]::ids_['no-collision', 'argument', 'option', 'custom-flags']"
+                ]
+            },
+            {
+                "name": "tests/test_basic.py::test_param_squatting_help_option_name",
+                "status": "passed",
+                "duration": 0.0061231199997564545,
+                "start": 1796481805.56382,
+                "stop": 1796481805.5703206,
+                "retries": 0,
+                "file_path": "tests/test_basic.py"
+            },
+            {
+                "name": "tests/test_basic.py::test_option_reusing_help_flag",
+                "status": "passed",
+                "duration": 0.0014429789989662822,
+                "start": 1796481805.5706942,
+                "stop": 1796481805.5724463,
+                "retries": 0,
+                "file_path": "tests/test_basic.py"
+            },
+            {
+                "name": "tests/test_basic.py::test_repr",
+                "status": "passed",
+                "duration": 0.0049290820006717695,
+                "start": 1796481805.5727928,
+                "stop": 1796481805.5780482,
+                "retries": 0,
+                "file_path": "tests/test_basic.py"
+            }
+        ]
+    }
+}

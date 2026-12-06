@@ -1,0 +1,15 @@
+{
+    "job_name": "click-deprecated-replacement-guidance",
+    "jobs_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate1_nop",
+    "quiet": true,
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "/home/antigravity/click-harbor-factory/tasks/click-deprecated-replacement-guidance"
+        }
+    ]
+}

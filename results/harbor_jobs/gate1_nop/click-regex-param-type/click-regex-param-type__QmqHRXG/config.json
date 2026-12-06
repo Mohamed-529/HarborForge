@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "/home/antigravity/click-harbor-factory/tasks/click-regex-param-type"
+    },
+    "trial_name": "click-regex-param-type__QmqHRXG",
+    "trials_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate1_nop/click-regex-param-type",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "44299cc6-3cb2-46a5-8660-d489ed0e9864"
+}

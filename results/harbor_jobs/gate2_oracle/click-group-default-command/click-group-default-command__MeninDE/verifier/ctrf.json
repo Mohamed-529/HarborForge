@@ -1,0 +1,65 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 5,
+            "passed": 5,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796481806.3686903,
+            "stop": 1796481806.6027107
+        },
+        "tests": [
+            {
+                "name": "::test_default_command_runs_when_no_subcommand_given",
+                "status": "passed",
+                "duration": 0.002901986001234036,
+                "start": 1796481806.5540934,
+                "stop": 1796481806.5660129,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py"
+            },
+            {
+                "name": "::test_default_command_forwards_unmatched_positional_args",
+                "status": "passed",
+                "duration": 0.002036485999269644,
+                "start": 1796481806.5665321,
+                "stop": 1796481806.568842,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py"
+            },
+            {
+                "name": "::test_default_command_preserves_group_help",
+                "status": "passed",
+                "duration": 0.010808160999658867,
+                "start": 1796481806.5692263,
+                "stop": 1796481806.5804274,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py"
+            },
+            {
+                "name": "::test_invalid_default_command_raises_no_such_command",
+                "status": "passed",
+                "duration": 0.010112868001669995,
+                "start": 1796481806.5807605,
+                "stop": 1796481806.591265,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py"
+            },
+            {
+                "name": "::test_default_command_in_to_info_dict",
+                "status": "passed",
+                "duration": 0.010262304000207223,
+                "start": 1796481806.5917227,
+                "stop": 1796481806.6024203,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py"
+            }
+        ]
+    }
+}

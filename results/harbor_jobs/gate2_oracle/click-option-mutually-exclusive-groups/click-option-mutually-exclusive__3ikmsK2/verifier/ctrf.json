@@ -1,0 +1,65 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 5,
+            "passed": 5,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796482039.9310908,
+            "stop": 1796482040.0384326
+        },
+        "tests": [
+            {
+                "name": "::test_exclusive_group_rejects_conflicting_cli_options",
+                "status": "passed",
+                "duration": 0.0030546580001100665,
+                "start": 1796482040.001173,
+                "stop": 1796482040.0046859,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py"
+            },
+            {
+                "name": "::test_exclusive_group_allows_single_option_or_none",
+                "status": "passed",
+                "duration": 0.01202740999906382,
+                "start": 1796482040.005033,
+                "stop": 1796482040.0176432,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py"
+            },
+            {
+                "name": "::test_exclusive_group_ignores_default_values",
+                "status": "passed",
+                "duration": 0.0023865839993959526,
+                "start": 1796482040.0180411,
+                "stop": 1796482040.023635,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py"
+            },
+            {
+                "name": "::test_different_exclusive_groups_do_not_conflict",
+                "status": "passed",
+                "duration": 0.006414770999981556,
+                "start": 1796482040.0239878,
+                "stop": 1796482040.030757,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py"
+            },
+            {
+                "name": "::test_exclusive_group_help_and_info_dict",
+                "status": "passed",
+                "duration": 0.006595854996703565,
+                "start": 1796482040.0311286,
+                "stop": 1796482040.0380504,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py"
+            }
+        ]
+    }
+}

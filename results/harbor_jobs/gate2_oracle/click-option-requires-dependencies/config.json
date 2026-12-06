@@ -1,0 +1,10 @@
+{
+    "job_name": "click-option-requires-dependencies",
+    "jobs_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate2_oracle",
+    "quiet": true,
+    "tasks": [
+        {
+            "path": "/home/antigravity/click-harbor-factory/tasks/click-option-requires-dependencies"
+        }
+    ]
+}

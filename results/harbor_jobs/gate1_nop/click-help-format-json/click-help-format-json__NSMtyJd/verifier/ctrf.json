@@ -1,0 +1,68 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 4,
+            "passed": 0,
+            "failed": 4,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796481940.5426133,
+            "stop": 1796481940.6368103
+        },
+        "tests": [
+            {
+                "name": "::test_help_json_outputs_valid_command_schema",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0019265689970779931,
+                "start": 1796481940.5887272,
+                "stop": 1796481940.61508,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py",
+                "trace": "runner = <click.testing.CliRunner object at 0x7f2403bd7530>\n\n    def test_help_json_outputs_valid_command_schema(runner):\n        @click.command(context_settings={\"help_json_option_names\": [\"--help-json\"]})\n        @click.option(\"--count\", default=3, type=int, help=\"Repeat count.\")\n        @click.argument(\"target\")\n        def greet(count, target):\n            \"\"\"Greet a target.\"\"\"\n            click.echo(target)\n    \n        res = runner.invoke(greet, [\"--help-json\"])\n>       assert res.exit_code == 0\nE       assert 1 == 0\nE        +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'help_json_option_names'\")>.exit_code\n\n/tests/test_outputs.py:25: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "::test_help_json_works_on_groups_and_inherits_to_subcommands",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0012996820005355403,
+                "start": 1796481940.6155736,
+                "stop": 1796481940.6219933,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py",
+                "trace": "runner = <click.testing.CliRunner object at 0x7f2403bd5eb0>\n\n    def test_help_json_works_on_groups_and_inherits_to_subcommands(runner):\n        @click.group(context_settings={\"help_json_option_names\": [\"--help-json\"]})\n        def cli():\n            \"\"\"Root CLI.\"\"\"\n    \n        @cli.command()\n        @click.option(\"--force\", is_flag=True)\n        def deploy(force):\n            \"\"\"Deploy release.\"\"\"\n    \n        res_root = runner.invoke(cli, [\"--help-json\"])\n>       assert res_root.exit_code == 0\nE       assert 1 == 0\nE        +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'help_json_option_names'\")>.exit_code\n\n/tests/test_outputs.py:44: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "::test_help_json_listed_in_standard_help_output",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0010861560022021877,
+                "start": 1796481940.6224468,
+                "stop": 1796481940.6277976,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py",
+                "trace": "runner = <click.testing.CliRunner object at 0x7f2403a2ddf0>\n\n    def test_help_json_listed_in_standard_help_output(runner):\n        @click.command(context_settings={\"help_json_option_names\": [\"--help-json\"]})\n        def cli():\n            pass\n    \n        res = runner.invoke(cli, [\"--help\"])\n>       assert res.exit_code == 0\nE       assert 1 == 0\nE        +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'help_json_option_names'\")>.exit_code\n\n/tests/test_outputs.py:60: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "::test_help_json_disabled_by_default_and_respects_user_flag_override",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.002730628999415785,
+                "start": 1796481940.6281712,
+                "stop": 1796481940.6364787,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py",
+                "trace": "runner = <click.testing.CliRunner object at 0x7f2403a2f1a0>\n\n    def test_help_json_disabled_by_default_and_respects_user_flag_override(runner):\n        @click.command()\n        def plain():\n            click.echo(\"plain\")\n    \n        res_plain = runner.invoke(plain, [\"--help\"])\n        assert \"--help-json\" not in res_plain.output\n    \n        @click.command(context_settings={\"help_json_option_names\": [\"--help-json\"]})\n        @click.option(\"--help-json\", \"custom\", is_flag=True)\n        def overridden(custom):\n            click.echo(f\"custom={custom}\")\n    \n        res_ov = runner.invoke(overridden, [\"--help-json\"])\n>       assert res_ov.exit_code == 0\nE       assert 1 == 0\nE        +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'help_json_option_names'\")>.exit_code\n\n/tests/test_outputs.py:79: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

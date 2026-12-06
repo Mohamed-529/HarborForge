@@ -1,0 +1,56 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 4,
+            "passed": 4,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796481806.5700865,
+            "stop": 1796481806.7311435
+        },
+        "tests": [
+            {
+                "name": "::test_deprecated_command_replacement_warning_and_help",
+                "status": "passed",
+                "duration": 0.01301550699827203,
+                "start": 1796481806.700429,
+                "stop": 1796481806.7139993,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py"
+            },
+            {
+                "name": "::test_deprecated_option_replacement_with_custom_reason",
+                "status": "passed",
+                "duration": 0.0021155470003577648,
+                "start": 1796481806.71448,
+                "stop": 1796481806.7169023,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py"
+            },
+            {
+                "name": "::test_deprecated_without_replacement_preserves_existing_format",
+                "status": "passed",
+                "duration": 0.0027973719988949597,
+                "start": 1796481806.721704,
+                "stop": 1796481806.7248418,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py"
+            },
+            {
+                "name": "::test_replacement_exposed_in_to_info_dict",
+                "status": "passed",
+                "duration": 0.005302977000610554,
+                "start": 1796481806.7252371,
+                "stop": 1796481806.7308207,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py"
+            }
+        ]
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "/home/antigravity/click-harbor-factory/tasks/click-option-mutually-exclusive-groups"
+    },
+    "trial_name": "click-option-mutually-exclusive__U9hQfp3",
+    "trials_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate1_nop/click-option-mutually-exclusive-groups",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "22329c13-141e-4dc9-af9d-c1b3b18138ec"
+}

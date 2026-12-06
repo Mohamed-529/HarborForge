@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "/home/antigravity/click-harbor-factory/tasks/click-option-requires-dependencies"
+    },
+    "trial_name": "click-option-requires-dependenci__S95kboh",
+    "trials_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate1_nop/click-option-requires-dependencies",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "239f541a-875e-45e8-ab1d-018b7dffa812"
+}

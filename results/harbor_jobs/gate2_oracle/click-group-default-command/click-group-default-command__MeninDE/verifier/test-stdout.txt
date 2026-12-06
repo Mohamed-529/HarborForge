@@ -1,0 +1,77 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: json-ctrf-0.3.5
+collected 43 items
+
+tests/test_commands.py .....                                             [ 11%]
+tests/test_basic.py ........                                             [ 30%]
+tests/test_info_dict.py ..............................                   [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_commands.py::test_other_command_invoke
+PASSED tests/test_commands.py::test_other_command_forward
+PASSED tests/test_commands.py::test_forwarded_params_consistency
+PASSED tests/test_commands.py::test_auto_shorthelp
+PASSED tests/test_commands.py::test_command_no_args_is_help
+PASSED tests/test_basic.py::test_basic_functionality
+PASSED tests/test_basic.py::test_param_named_help[no-collision]
+PASSED tests/test_basic.py::test_param_named_help[argument]
+PASSED tests/test_basic.py::test_param_named_help[option]
+PASSED tests/test_basic.py::test_param_named_help[custom-flags]
+PASSED tests/test_basic.py::test_param_squatting_help_option_name
+PASSED tests/test_basic.py::test_option_reusing_help_flag
+PASSED tests/test_basic.py::test_repr
+PASSED tests/test_info_dict.py::test_parameter[Func ParamType]
+PASSED tests/test_info_dict.py::test_parameter[UNPROCESSED ParamType]
+PASSED tests/test_info_dict.py::test_parameter[STRING ParamType]
+PASSED tests/test_info_dict.py::test_parameter[Choice ParamType]
+PASSED tests/test_info_dict.py::test_parameter[DateTime ParamType]
+PASSED tests/test_info_dict.py::test_parameter[INT ParamType]
+PASSED tests/test_info_dict.py::test_parameter[IntRange ParamType]
+PASSED tests/test_info_dict.py::test_parameter[FLOAT ParamType]
+PASSED tests/test_info_dict.py::test_parameter[FloatRange ParamType]
+PASSED tests/test_info_dict.py::test_parameter[Bool ParamType]
+PASSED tests/test_info_dict.py::test_parameter[UUID ParamType]
+PASSED tests/test_info_dict.py::test_parameter[File ParamType]
+PASSED tests/test_info_dict.py::test_parameter[Path ParamType]
+PASSED tests/test_info_dict.py::test_parameter[Tuple ParamType]
+PASSED tests/test_info_dict.py::test_parameter[Option]
+PASSED tests/test_info_dict.py::test_parameter[Flag Option]
+PASSED tests/test_info_dict.py::test_parameter[Argument]
+PASSED tests/test_info_dict.py::test_command[Command]
+PASSED tests/test_info_dict.py::test_command[Group]
+PASSED tests/test_info_dict.py::test_command[Nested Group]
+PASSED tests/test_info_dict.py::test_context
+PASSED tests/test_info_dict.py::test_paramtype_no_name
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[None-option]
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[None-argument]
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[empty-option]
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[empty-argument]
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[single-line-option]
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[single-line-argument]
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[multi-line-option]
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[multi-line-argument]
+============================== 43 passed in 1.41s ==============================
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: json-ctrf-0.3.5
+collected 5 items
+
+. .....                                                                  [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ::test_default_command_runs_when_no_subcommand_given
+PASSED ::test_default_command_forwards_unmatched_positional_args
+PASSED ::test_default_command_preserves_group_help
+PASSED ::test_invalid_default_command_raises_no_such_command
+PASSED ::test_default_command_in_to_info_dict
+============================== 5 passed in 0.22s ===============================
+=== [1/2] Running pass_to_pass regression suite ===
+=== [2/2] Running fail_to_pass feature suite ===
+=== Grading Summary: reward=1.0 | pass_to_pass=15/15 | fail_to_pass=5/5 ===

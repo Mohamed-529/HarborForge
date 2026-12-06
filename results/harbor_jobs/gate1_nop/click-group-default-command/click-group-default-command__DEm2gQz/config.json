@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "/home/antigravity/click-harbor-factory/tasks/click-group-default-command"
+    },
+    "trial_name": "click-group-default-command__DEm2gQz",
+    "trials_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate1_nop/click-group-default-command",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "12211ffa-09ee-47f8-b3ca-7e63572d9bc3"
+}

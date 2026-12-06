@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "/home/antigravity/click-harbor-factory/tasks/click-deprecated-replacement-guidance"
+    },
+    "trial_name": "click-deprecated-replacement-gui__djgRCMw",
+    "trials_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate1_nop/click-deprecated-replacement-guidance",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "a6bbee73-34bd-4d91-a9ed-0ed87602140c"
+}

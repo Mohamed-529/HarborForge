@@ -1,0 +1,56 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 4,
+            "passed": 4,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796482006.2716467,
+            "stop": 1796482006.3446512
+        },
+        "tests": [
+            {
+                "name": "::test_help_json_outputs_valid_command_schema",
+                "status": "passed",
+                "duration": 0.005415307998191565,
+                "start": 1796482006.322894,
+                "stop": 1796482006.3290153,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py"
+            },
+            {
+                "name": "::test_help_json_works_on_groups_and_inherits_to_subcommands",
+                "status": "passed",
+                "duration": 0.0028772619989467785,
+                "start": 1796482006.3295605,
+                "stop": 1796482006.3327363,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py"
+            },
+            {
+                "name": "::test_help_json_listed_in_standard_help_output",
+                "status": "passed",
+                "duration": 0.00551818000167259,
+                "start": 1796482006.3330836,
+                "stop": 1796482006.3392994,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py"
+            },
+            {
+                "name": "::test_help_json_disabled_by_default_and_respects_user_flag_override",
+                "status": "passed",
+                "duration": 0.003431236000324134,
+                "start": 1796482006.3396478,
+                "stop": 1796482006.3436496,
+                "retries": 0,
+                "file_path": "../tests/test_outputs.py"
+            }
+        ]
+    }
+}

@@ -1,0 +1,306 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: json-ctrf-0.3.5
+collected 51 items
+
+tests/test_options.py ................                                   [ 31%]
+tests/test_commands.py .....                                             [ 41%]
+tests/test_info_dict.py ..............................                   [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_options.py::test_prefixes
+PASSED tests/test_options.py::test_invalid_option
+PASSED tests/test_options.py::test_deprecated_usage[True]
+PASSED tests/test_options.py::test_deprecated_usage[USE B INSTEAD]
+PASSED tests/test_options.py::test_deprecated_empty_help_no_leading_space[-True-(DEPRECATED)]
+PASSED tests/test_options.py::test_deprecated_empty_help_no_leading_space[-USE B INSTEAD-(DEPRECATED: USE B INSTEAD)]
+PASSED tests/test_options.py::test_deprecated_empty_help_no_leading_space[None-True-(DEPRECATED)]
+PASSED tests/test_options.py::test_deprecated_empty_help_no_leading_space[None-USE B INSTEAD-(DEPRECATED: USE B INSTEAD)]
+PASSED tests/test_options.py::test_help_spec[False-param_decls0-kwargs0--v, --verbose]
+PASSED tests/test_options.py::test_help_spec[False-param_decls1-kwargs1---config TEXT]
+PASSED tests/test_options.py::test_help_spec[False-param_decls2-kwargs2---color / --no-color]
+PASSED tests/test_options.py::test_help_spec[False-param_decls3-kwargs3-/debug; /no-debug]
+PASSED tests/test_options.py::test_help_spec[True-param_decls0-kwargs0--v, --verbose]
+PASSED tests/test_options.py::test_help_spec[True-param_decls1-kwargs1---config TEXT]
+PASSED tests/test_options.py::test_help_spec[True-param_decls2-kwargs2---color / --no-color]
+PASSED tests/test_options.py::test_help_spec[True-param_decls3-kwargs3-/debug; /no-debug]
+PASSED tests/test_commands.py::test_other_command_invoke
+PASSED tests/test_commands.py::test_other_command_forward
+PASSED tests/test_commands.py::test_forwarded_params_consistency
+PASSED tests/test_commands.py::test_auto_shorthelp
+PASSED tests/test_commands.py::test_command_no_args_is_help
+PASSED tests/test_info_dict.py::test_parameter[Func ParamType]
+PASSED tests/test_info_dict.py::test_parameter[UNPROCESSED ParamType]
+PASSED tests/test_info_dict.py::test_parameter[STRING ParamType]
+PASSED tests/test_info_dict.py::test_parameter[Choice ParamType]
+PASSED tests/test_info_dict.py::test_parameter[DateTime ParamType]
+PASSED tests/test_info_dict.py::test_parameter[INT ParamType]
+PASSED tests/test_info_dict.py::test_parameter[IntRange ParamType]
+PASSED tests/test_info_dict.py::test_parameter[FLOAT ParamType]
+PASSED tests/test_info_dict.py::test_parameter[FloatRange ParamType]
+PASSED tests/test_info_dict.py::test_parameter[Bool ParamType]
+PASSED tests/test_info_dict.py::test_parameter[UUID ParamType]
+PASSED tests/test_info_dict.py::test_parameter[File ParamType]
+PASSED tests/test_info_dict.py::test_parameter[Path ParamType]
+PASSED tests/test_info_dict.py::test_parameter[Tuple ParamType]
+PASSED tests/test_info_dict.py::test_parameter[Option]
+PASSED tests/test_info_dict.py::test_parameter[Flag Option]
+PASSED tests/test_info_dict.py::test_parameter[Argument]
+PASSED tests/test_info_dict.py::test_command[Command]
+PASSED tests/test_info_dict.py::test_command[Group]
+PASSED tests/test_info_dict.py::test_command[Nested Group]
+PASSED tests/test_info_dict.py::test_context
+PASSED tests/test_info_dict.py::test_paramtype_no_name
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[None-option]
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[None-argument]
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[empty-option]
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[empty-argument]
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[single-line-option]
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[single-line-argument]
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[multi-line-option]
+PASSED tests/test_info_dict.py::test_param_to_info_dict_help[multi-line-argument]
+============================== 51 passed in 1.01s ==============================
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: json-ctrf-0.3.5
+collected 4 items
+
+. FFFF                                                                   [100%]
+
+=================================== FAILURES ===================================
+_____________ test_deprecated_command_replacement_warning_and_help _____________
+
+runner = <click.testing.CliRunner object at 0x7f3c82388320>
+
+    def test_deprecated_command_replacement_warning_and_help(runner):
+        @click.group()
+        def cli():
+            pass
+    
+>       @cli.command(deprecated=True, replacement="deploy-v2")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+f = <function test_deprecated_command_replacement_warning_and_help.<locals>.deploy at 0x7f3c821f2700>
+
+    def decorator(f: _AnyCallable) -> CmdType:
+        if isinstance(f, Command):
+            raise TypeError("Attempted to convert a callback into a command twice.")
+    
+        attr_params = attrs.pop("params", None)
+        params = attr_params if attr_params is not None else []
+    
+        try:
+            decorator_params = f.__click_params__  # type: ignore
+        except AttributeError:
+            pass
+        else:
+            del f.__click_params__  # type: ignore
+            params.extend(reversed(decorator_params))
+    
+        if attrs.get("help") is None:
+            attrs["help"] = f.__doc__
+    
+        if t.TYPE_CHECKING:
+            assert cls is not None
+            assert not callable(name)
+    
+        if name is not None:
+            cmd_name = name
+        else:
+            cmd_name = f.__name__.lower().replace("_", "-")
+            cmd_left, sep, suffix = cmd_name.rpartition("-")
+    
+            if sep and suffix in {"command", "cmd", "group", "grp"}:
+                cmd_name = cmd_left
+    
+>       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Command.__init__() got an unexpected keyword argument 'replacement'
+
+src/click/decorators.py:248: TypeError
+____________ test_deprecated_option_replacement_with_custom_reason _____________
+
+runner = <click.testing.CliRunner object at 0x7f3c821f5ee0>
+
+    def test_deprecated_option_replacement_with_custom_reason(runner):
+        @click.command()
+>       @click.option(
+            "--old-flag",
+            deprecated="Will be removed in v9.",
+            replacement="--new-flag",
+            help="Legacy flag.",
+        )
+
+/tests/test_outputs.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f3c821f6240>
+param_decls = ('--old-flag',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = 'Legacy flag.', hidden = False
+show_choices = True, show_envvar = False, deprecated = 'Will be removed in v9.'
+attrs = {'replacement': '--new-flag'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'replacement'
+
+src/click/core.py:3004: TypeError
+________ test_deprecated_without_replacement_preserves_existing_format _________
+
+runner = <click.testing.CliRunner object at 0x7f3c821f5880>
+
+    def test_deprecated_without_replacement_preserves_existing_format(runner):
+>       @click.command(deprecated=True, replacement=None)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+f = <function test_deprecated_without_replacement_preserves_existing_format.<locals>.legacy at 0x7f3c821f25c0>
+
+    def decorator(f: _AnyCallable) -> CmdType:
+        if isinstance(f, Command):
+            raise TypeError("Attempted to convert a callback into a command twice.")
+    
+        attr_params = attrs.pop("params", None)
+        params = attr_params if attr_params is not None else []
+    
+        try:
+            decorator_params = f.__click_params__  # type: ignore
+        except AttributeError:
+            pass
+        else:
+            del f.__click_params__  # type: ignore
+            params.extend(reversed(decorator_params))
+    
+        if attrs.get("help") is None:
+            attrs["help"] = f.__doc__
+    
+        if t.TYPE_CHECKING:
+            assert cls is not None
+            assert not callable(name)
+    
+        if name is not None:
+            cmd_name = name
+        else:
+            cmd_name = f.__name__.lower().replace("_", "-")
+            cmd_left, sep, suffix = cmd_name.rpartition("-")
+    
+            if sep and suffix in {"command", "cmd", "group", "grp"}:
+                cmd_name = cmd_left
+    
+>       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Command.__init__() got an unexpected keyword argument 'replacement'
+
+src/click/decorators.py:248: TypeError
+___________________ test_replacement_exposed_in_to_info_dict ___________________
+
+runner = <click.testing.CliRunner object at 0x7f3c821f6330>
+
+    def test_replacement_exposed_in_to_info_dict(runner):
+        @click.command(deprecated=True, replacement="new-cmd")
+>       @click.option("--old", deprecated=True, replacement="--new")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f3c8238a150>
+param_decls = ('--old',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = True
+attrs = {'replacement': '--new'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'replacement'
+
+src/click/core.py:3004: TypeError
+=========================== short test summary info ============================
+FAILED ::test_deprecated_command_replacement_warning_and_help - TypeError: Co...
+FAILED ::test_deprecated_option_replacement_with_custom_reason - TypeError: P...
+FAILED ::test_deprecated_without_replacement_preserves_existing_format - Type...
+FAILED ::test_replacement_exposed_in_to_info_dict - TypeError: Parameter.__in...
+============================== 4 failed in 0.53s ===============================
+=== [1/2] Running pass_to_pass regression suite ===
+=== [2/2] Running fail_to_pass feature suite ===
+=== Grading Summary: reward=0.0 | pass_to_pass=15/15 | fail_to_pass=0/4 ===

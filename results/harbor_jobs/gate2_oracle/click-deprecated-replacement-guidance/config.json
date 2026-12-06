@@ -1,0 +1,10 @@
+{
+    "job_name": "click-deprecated-replacement-guidance",
+    "jobs_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate2_oracle",
+    "quiet": true,
+    "tasks": [
+        {
+            "path": "/home/antigravity/click-harbor-factory/tasks/click-deprecated-replacement-guidance"
+        }
+    ]
+}

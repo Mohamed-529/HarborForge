@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "/home/antigravity/click-harbor-factory/tasks/click-help-format-json"
+    },
+    "trial_name": "click-help-format-json__NSMtyJd",
+    "trials_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate1_nop/click-help-format-json",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "d55c724c-5941-43bf-bc55-c8069e0a1b1c"
+}

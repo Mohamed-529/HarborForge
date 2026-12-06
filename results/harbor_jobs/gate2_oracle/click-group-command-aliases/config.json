@@ -1,0 +1,10 @@
+{
+    "job_name": "click-group-command-aliases",
+    "jobs_dir": "/home/antigravity/click-harbor-factory/results/harbor_jobs/gate2_oracle",
+    "quiet": true,
+    "tasks": [
+        {
+            "path": "/home/antigravity/click-harbor-factory/tasks/click-group-command-aliases"
+        }
+    ]
+}
