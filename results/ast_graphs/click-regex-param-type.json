@@ -1,0 +1,457 @@
+{
+  "task_slug": "click-regex-param-type",
+  "archetype": "validation_and_type_ux",
+  "difficulty": "medium",
+  "base_tag": "8.5.1",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream_absent_verified": true,
+  "cyclomatic_complexity_before": 0,
+  "cyclomatic_complexity_after": 9,
+  "cyclomatic_complexity_delta": 9,
+  "cross_file_coupling_score": 20.75,
+  "nodes": [
+    {
+      "id": "src/click/types.py::RegexParamType",
+      "label": "RegexParamType",
+      "file": "src/click/types.py",
+      "kind": "class",
+      "is_private": false,
+      "cyclomatic_complexity": 5,
+      "modified": true
+    },
+    {
+      "id": "src/click/types.py::RegexParamType.__init__",
+      "label": "RegexParamType.__init__",
+      "file": "src/click/types.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 2,
+      "modified": true
+    },
+    {
+      "id": "src/click/types.py::RegexParamType.to_info_dict",
+      "label": "RegexParamType.to_info_dict",
+      "file": "src/click/types.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": true
+    },
+    {
+      "id": "src/click/types.py::RegexParamType.get_metavar",
+      "label": "RegexParamType.get_metavar",
+      "file": "src/click/types.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": true
+    },
+    {
+      "id": "src/click/types.py::RegexParamType.convert",
+      "label": "RegexParamType.convert",
+      "file": "src/click/types.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 4,
+      "modified": true
+    },
+    {
+      "id": "src/click/types.py::RegexParamType.__repr__",
+      "label": "RegexParamType.__repr__",
+      "file": "src/click/types.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": true
+    },
+    {
+      "id": "src/click/core.py::Context.to_info_dict",
+      "label": "Context.to_info_dict",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/core.py::Command.to_info_dict",
+      "label": "Command.to_info_dict",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/core.py::Group.to_info_dict",
+      "label": "Group.to_info_dict",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/core.py::Parameter.to_info_dict",
+      "label": "Parameter.to_info_dict",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/core.py::Option.to_info_dict",
+      "label": "Option.to_info_dict",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/types.py::ParamType.to_info_dict",
+      "label": "ParamType.to_info_dict",
+      "file": "src/click/types.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/types.py::FuncParamType.to_info_dict",
+      "label": "FuncParamType.to_info_dict",
+      "file": "src/click/types.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/types.py::Choice.to_info_dict",
+      "label": "Choice.to_info_dict",
+      "file": "src/click/types.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/types.py::DateTime.to_info_dict",
+      "label": "DateTime.to_info_dict",
+      "file": "src/click/types.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/types.py::_NumberRangeBase.to_info_dict",
+      "label": "_NumberRangeBase.to_info_dict",
+      "file": "src/click/types.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/types.py::File.to_info_dict",
+      "label": "File.to_info_dict",
+      "file": "src/click/types.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/types.py::Path.to_info_dict",
+      "label": "Path.to_info_dict",
+      "file": "src/click/types.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/types.py::Tuple.to_info_dict",
+      "label": "Tuple.to_info_dict",
+      "file": "src/click/types.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/_termui_impl.py::ProgressBar.update",
+      "label": "ProgressBar.update",
+      "file": "src/click/_termui_impl.py",
+      "kind": "method",
+      "is_private": true,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/core.py::Context.fail",
+      "label": "Context.fail",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/types.py::ParamType.fail",
+      "label": "ParamType.fail",
+      "file": "src/click/types.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/core.py::Parameter.make_metavar",
+      "label": "Parameter.make_metavar",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/core.py::Parameter.type_cast_value",
+      "label": "Parameter.type_cast_value",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/core.py::Argument.make_metavar",
+      "label": "Argument.make_metavar",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/types.py::ParamType.__call__",
+      "label": "ParamType.__call__",
+      "file": "src/click/types.py",
+      "kind": "method",
+      "is_private": true,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/types.py::_NumberRangeBase.convert",
+      "label": "_NumberRangeBase.convert",
+      "file": "src/click/types.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    }
+  ],
+  "edges": [
+    {
+      "source": "src/click/types.py::RegexParamType.to_info_dict",
+      "target": "src/click/core.py::Context.to_info_dict",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/types.py::RegexParamType.to_info_dict",
+      "target": "src/click/core.py::Command.to_info_dict",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/types.py::RegexParamType.to_info_dict",
+      "target": "src/click/core.py::Group.to_info_dict",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/types.py::RegexParamType.to_info_dict",
+      "target": "src/click/core.py::Parameter.to_info_dict",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/types.py::RegexParamType.to_info_dict",
+      "target": "src/click/core.py::Option.to_info_dict",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/types.py::RegexParamType.to_info_dict",
+      "target": "src/click/types.py::ParamType.to_info_dict",
+      "direction": "outgoing",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/types.py::RegexParamType.to_info_dict",
+      "target": "src/click/types.py::FuncParamType.to_info_dict",
+      "direction": "outgoing",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/types.py::RegexParamType.to_info_dict",
+      "target": "src/click/types.py::Choice.to_info_dict",
+      "direction": "outgoing",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/types.py::RegexParamType.to_info_dict",
+      "target": "src/click/types.py::DateTime.to_info_dict",
+      "direction": "outgoing",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/types.py::RegexParamType.to_info_dict",
+      "target": "src/click/types.py::_NumberRangeBase.to_info_dict",
+      "direction": "outgoing",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/types.py::RegexParamType.to_info_dict",
+      "target": "src/click/types.py::File.to_info_dict",
+      "direction": "outgoing",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/types.py::RegexParamType.to_info_dict",
+      "target": "src/click/types.py::Path.to_info_dict",
+      "direction": "outgoing",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/types.py::RegexParamType.to_info_dict",
+      "target": "src/click/types.py::Tuple.to_info_dict",
+      "direction": "outgoing",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/types.py::RegexParamType.to_info_dict",
+      "target": "src/click/_termui_impl.py::ProgressBar.update",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/types.py::RegexParamType.convert",
+      "target": "src/click/core.py::Context.fail",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/types.py::RegexParamType.convert",
+      "target": "src/click/types.py::ParamType.fail",
+      "direction": "outgoing",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/core.py::Context.to_info_dict",
+      "target": "src/click/types.py::RegexParamType.to_info_dict",
+      "direction": "incoming",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/core.py::Command.to_info_dict",
+      "target": "src/click/types.py::RegexParamType.to_info_dict",
+      "direction": "incoming",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/core.py::Group.to_info_dict",
+      "target": "src/click/types.py::RegexParamType.to_info_dict",
+      "direction": "incoming",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/core.py::Parameter.to_info_dict",
+      "target": "src/click/types.py::RegexParamType.to_info_dict",
+      "direction": "incoming",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/core.py::Parameter.make_metavar",
+      "target": "src/click/types.py::RegexParamType.get_metavar",
+      "direction": "incoming",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/core.py::Parameter.type_cast_value",
+      "target": "src/click/types.py::RegexParamType.convert",
+      "direction": "incoming",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/core.py::Option.to_info_dict",
+      "target": "src/click/types.py::RegexParamType.to_info_dict",
+      "direction": "incoming",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/core.py::Argument.make_metavar",
+      "target": "src/click/types.py::RegexParamType.get_metavar",
+      "direction": "incoming",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/types.py::ParamType.__call__",
+      "target": "src/click/types.py::RegexParamType.convert",
+      "direction": "incoming",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/types.py::FuncParamType.to_info_dict",
+      "target": "src/click/types.py::RegexParamType.to_info_dict",
+      "direction": "incoming",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/types.py::Choice.to_info_dict",
+      "target": "src/click/types.py::RegexParamType.to_info_dict",
+      "direction": "incoming",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/types.py::DateTime.to_info_dict",
+      "target": "src/click/types.py::RegexParamType.to_info_dict",
+      "direction": "incoming",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/types.py::_NumberRangeBase.to_info_dict",
+      "target": "src/click/types.py::RegexParamType.to_info_dict",
+      "direction": "incoming",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/types.py::_NumberRangeBase.convert",
+      "target": "src/click/types.py::RegexParamType.convert",
+      "direction": "incoming",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/types.py::File.to_info_dict",
+      "target": "src/click/types.py::RegexParamType.to_info_dict",
+      "direction": "incoming",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/types.py::Path.to_info_dict",
+      "target": "src/click/types.py::RegexParamType.to_info_dict",
+      "direction": "incoming",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/types.py::Tuple.to_info_dict",
+      "target": "src/click/types.py::RegexParamType.to_info_dict",
+      "direction": "incoming",
+      "cross_file": false
+    }
+  ]
+}

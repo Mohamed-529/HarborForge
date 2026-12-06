@@ -1,0 +1,311 @@
+{
+  "all_passed": true,
+  "tasks_audited": 8,
+  "total_leaks_detected": 0,
+  "total_tokens_scrubbed": 0,
+  "mean_spec_completeness_score": 100.0,
+  "audits": [
+    {
+      "task_slug": "click-option-mutually-exclusive-groups",
+      "passed": true,
+      "total_leaks": 0,
+      "spec_completeness_score": 100.0,
+      "spec_quality": {
+        "completeness_score": 100.0,
+        "grade": "A",
+        "dimension_scores": {
+          "public_api_signature_coverage": 30.0,
+          "parameter_type_coverage": 20.0,
+          "test_contract_alignment": 20.0,
+          "workspace_and_acceptance_clarity": 15.0,
+          "ambiguity_free_prose": 15.0
+        },
+        "covered_public_symbols": [
+          "Command",
+          "Command.parse_args",
+          "Option",
+          "Option.__init__",
+          "Option.get_help_extra",
+          "Option.get_help_record",
+          "Option.to_info_dict",
+          "OptionHelpExtra"
+        ],
+        "missing_public_contracts": [],
+        "ambiguity_flags": []
+      },
+      "scrubbed_tokens": [],
+      "checked_private_symbols": [],
+      "checked_test_functions": [
+        "test_different_exclusive_groups_do_not_conflict",
+        "test_exclusive_group_allows_single_option_or_none",
+        "test_exclusive_group_help_and_info_dict",
+        "test_exclusive_group_ignores_default_values",
+        "test_exclusive_group_rejects_conflicting_cli_options"
+      ],
+      "findings": []
+    },
+    {
+      "task_slug": "click-group-command-aliases",
+      "passed": true,
+      "total_leaks": 0,
+      "spec_completeness_score": 100.0,
+      "spec_quality": {
+        "completeness_score": 100.0,
+        "grade": "A",
+        "dimension_scores": {
+          "public_api_signature_coverage": 30.0,
+          "parameter_type_coverage": 20.0,
+          "test_contract_alignment": 20.0,
+          "workspace_and_acceptance_clarity": 15.0,
+          "ambiguity_free_prose": 15.0
+        },
+        "covered_public_symbols": [
+          "Command",
+          "Command.__init__",
+          "Command.to_info_dict",
+          "Group",
+          "Group.format_commands",
+          "Group.get_command",
+          "Group.resolve_command"
+        ],
+        "missing_public_contracts": [],
+        "ambiguity_flags": []
+      },
+      "scrubbed_tokens": [],
+      "checked_private_symbols": [],
+      "checked_test_functions": [
+        "test_command_to_info_dict_exposes_aliases_when_present",
+        "test_group_dispatches_subcommand_by_alias",
+        "test_group_help_renders_aliases_and_list_commands_stays_canonical",
+        "test_group_resolves_canonical_name_for_alias",
+        "test_primary_command_name_takes_precedence_over_alias"
+      ],
+      "findings": []
+    },
+    {
+      "task_slug": "click-regex-param-type",
+      "passed": true,
+      "total_leaks": 0,
+      "spec_completeness_score": 100.0,
+      "spec_quality": {
+        "completeness_score": 100.0,
+        "grade": "A",
+        "dimension_scores": {
+          "public_api_signature_coverage": 30.0,
+          "parameter_type_coverage": 20.0,
+          "test_contract_alignment": 20.0,
+          "workspace_and_acceptance_clarity": 15.0,
+          "ambiguity_free_prose": 15.0
+        },
+        "covered_public_symbols": [
+          "RegexParamType",
+          "RegexParamType.__init__",
+          "RegexParamType.__repr__",
+          "RegexParamType.convert",
+          "RegexParamType.get_metavar",
+          "RegexParamType.to_info_dict"
+        ],
+        "missing_public_contracts": [],
+        "ambiguity_flags": []
+      },
+      "scrubbed_tokens": [],
+      "checked_private_symbols": [],
+      "checked_test_functions": [
+        "test_regex_param_type_compiled_pattern_and_custom_error",
+        "test_regex_param_type_fullmatch_accepts_and_rejects",
+        "test_regex_param_type_metavar_and_info_dict",
+        "test_regex_param_type_search_mode_and_flags"
+      ],
+      "findings": []
+    },
+    {
+      "task_slug": "click-help-format-json",
+      "passed": true,
+      "total_leaks": 0,
+      "spec_completeness_score": 100.0,
+      "spec_quality": {
+        "completeness_score": 100.0,
+        "grade": "A",
+        "dimension_scores": {
+          "public_api_signature_coverage": 30.0,
+          "parameter_type_coverage": 20.0,
+          "test_contract_alignment": 20.0,
+          "workspace_and_acceptance_clarity": 15.0,
+          "ambiguity_free_prose": 15.0
+        },
+        "covered_public_symbols": [
+          "Command",
+          "Command.__init__",
+          "Command.get_help_json_option",
+          "Command.get_help_json_option_names",
+          "Command.get_params",
+          "Context",
+          "Context.__init__",
+          "help_json_option"
+        ],
+        "missing_public_contracts": [],
+        "ambiguity_flags": []
+      },
+      "scrubbed_tokens": [],
+      "checked_private_symbols": [],
+      "checked_test_functions": [
+        "test_help_json_disabled_by_default_and_respects_user_flag_override",
+        "test_help_json_listed_in_standard_help_output",
+        "test_help_json_outputs_valid_command_schema",
+        "test_help_json_works_on_groups_and_inherits_to_subcommands"
+      ],
+      "findings": []
+    },
+    {
+      "task_slug": "click-option-requires-dependencies",
+      "passed": true,
+      "total_leaks": 0,
+      "spec_completeness_score": 100.0,
+      "spec_quality": {
+        "completeness_score": 100.0,
+        "grade": "A",
+        "dimension_scores": {
+          "public_api_signature_coverage": 30.0,
+          "parameter_type_coverage": 20.0,
+          "test_contract_alignment": 20.0,
+          "workspace_and_acceptance_clarity": 15.0,
+          "ambiguity_free_prose": 15.0
+        },
+        "covered_public_symbols": [
+          "Command",
+          "Command.parse_args",
+          "Option",
+          "Option.__init__",
+          "Option.get_help_extra",
+          "Option.get_help_record",
+          "Option.to_info_dict",
+          "OptionHelpExtra"
+        ],
+        "missing_public_contracts": [],
+        "ambiguity_flags": []
+      },
+      "scrubbed_tokens": [],
+      "checked_private_symbols": [],
+      "checked_test_functions": [
+        "test_requires_options_fails_when_dependency_missing",
+        "test_requires_options_help_annotation_and_info_dict",
+        "test_requires_options_inactive_when_parent_option_not_passed",
+        "test_requires_options_multiple_dependencies_and_string_shorthand",
+        "test_requires_options_passes_when_dependency_supplied_via_cli_or_env"
+      ],
+      "findings": []
+    },
+    {
+      "task_slug": "click-group-default-command",
+      "passed": true,
+      "total_leaks": 0,
+      "spec_completeness_score": 100.0,
+      "spec_quality": {
+        "completeness_score": 100.0,
+        "grade": "A",
+        "dimension_scores": {
+          "public_api_signature_coverage": 30.0,
+          "parameter_type_coverage": 20.0,
+          "test_contract_alignment": 20.0,
+          "workspace_and_acceptance_clarity": 15.0,
+          "ambiguity_free_prose": 15.0
+        },
+        "covered_public_symbols": [
+          "Group",
+          "Group.__init__",
+          "Group.invoke",
+          "Group.resolve_command",
+          "Group.to_info_dict"
+        ],
+        "missing_public_contracts": [],
+        "ambiguity_flags": []
+      },
+      "scrubbed_tokens": [],
+      "checked_private_symbols": [],
+      "checked_test_functions": [
+        "test_default_command_forwards_unmatched_positional_args",
+        "test_default_command_in_to_info_dict",
+        "test_default_command_preserves_group_help",
+        "test_default_command_runs_when_no_subcommand_given",
+        "test_invalid_default_command_raises_no_such_command"
+      ],
+      "findings": []
+    },
+    {
+      "task_slug": "click-deprecated-replacement-guidance",
+      "passed": true,
+      "total_leaks": 0,
+      "spec_completeness_score": 100.0,
+      "spec_quality": {
+        "completeness_score": 100.0,
+        "grade": "A",
+        "dimension_scores": {
+          "public_api_signature_coverage": 30.0,
+          "parameter_type_coverage": 20.0,
+          "test_contract_alignment": 20.0,
+          "workspace_and_acceptance_clarity": 15.0,
+          "ambiguity_free_prose": 15.0
+        },
+        "covered_public_symbols": [
+          "Command",
+          "Command.__init__",
+          "Command.format_help_text",
+          "Command.get_short_help_str",
+          "Command.invoke",
+          "Command.to_info_dict",
+          "Parameter",
+          "Parameter.__init__",
+          "Parameter.handle_parse_result",
+          "Parameter.to_info_dict"
+        ],
+        "missing_public_contracts": [],
+        "ambiguity_flags": []
+      },
+      "scrubbed_tokens": [],
+      "checked_private_symbols": [
+        "_format_deprecated_label",
+        "_format_deprecated_suffix"
+      ],
+      "checked_test_functions": [
+        "test_deprecated_command_replacement_warning_and_help",
+        "test_deprecated_option_replacement_with_custom_reason",
+        "test_deprecated_without_replacement_preserves_existing_format",
+        "test_replacement_exposed_in_to_info_dict"
+      ],
+      "findings": []
+    },
+    {
+      "task_slug": "click-clirunner-json-result",
+      "passed": true,
+      "total_leaks": 0,
+      "spec_completeness_score": 100.0,
+      "spec_quality": {
+        "completeness_score": 100.0,
+        "grade": "A",
+        "dimension_scores": {
+          "public_api_signature_coverage": 30.0,
+          "parameter_type_coverage": 20.0,
+          "test_contract_alignment": 20.0,
+          "workspace_and_acceptance_clarity": 15.0,
+          "ambiguity_free_prose": 15.0
+        },
+        "covered_public_symbols": [
+          "Result",
+          "Result.json",
+          "Result.output_lines"
+        ],
+        "missing_public_contracts": [],
+        "ambiguity_flags": []
+      },
+      "scrubbed_tokens": [],
+      "checked_private_symbols": [],
+      "checked_test_functions": [
+        "test_result_json_forwards_json_loads_kwargs",
+        "test_result_json_parses_stdout_ignoring_stderr_noise",
+        "test_result_json_raises_descriptive_value_error_on_empty_or_invalid",
+        "test_result_output_lines_splits_cleanly"
+      ],
+      "findings": []
+    }
+  ]
+}

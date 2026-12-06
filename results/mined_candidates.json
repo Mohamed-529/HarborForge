@@ -1,0 +1,3332 @@
+{
+  "base_tag": "8.5.1",
+  "base_commit_sha": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "total_candidates": 8,
+  "all_upstream_absent_verified": true,
+  "archetype_distribution": {
+    "option_and_param_rules": 2,
+    "parser_and_group_rules": 2,
+    "validation_and_type_ux": 2,
+    "formatting_and_output_layout": 2
+  },
+  "difficulty_distribution": {
+    "easy": 3,
+    "medium": 2,
+    "hard": 3
+  },
+  "candidates": [
+    {
+      "task_slug": "click-option-mutually-exclusive-groups",
+      "commit_sha": "novel-8.5.1-click-option-mutually-exclusive-groups",
+      "base_commit_sha": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "base_tag": "8.5.1",
+      "commit_date": "2026-11-05",
+      "commit_summary": "Add mutually exclusive option groups via `Option(exclusive_group=...)`",
+      "commit_body": "Support declaring mutually exclusive option groups on Click options with CLI conflict validation, help annotations, and info-dict export.",
+      "archetype": "option_and_param_rules",
+      "upstream_absent_verified": true,
+      "upstream_probe_symbols": [
+        "exclusive_group"
+      ],
+      "src_files": [
+        "src/click/core.py",
+        "src/click/types.py"
+      ],
+      "test_files": [
+        "tests/test_basic.py",
+        "tests/test_options.py",
+        "tests/test_info_dict.py"
+      ],
+      "lines_added": 33,
+      "lines_removed": 0,
+      "modified_symbols": [
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Command",
+          "kind": "class",
+          "is_private": false,
+          "lineno": 960,
+          "end_lineno": 1674,
+          "signature": "class Command",
+          "cyclomatic_complexity": 108,
+          "docstring": "Commands are the basic building block of command line interfaces in\nClick.  A basic command handles command line parsing and might dispatch\nmore parsing to commands nested below it.\n\n:param name: the name of the command to use unless a group overrides it.\n:param context_settings: an optional dictionary with defaults that are\n                         passed to the context object.\n:param callback: the callback to invoke.  This is optional.\n:param params: the parameters to register with this command.  This can\n               be either :class:`Option` or :class:`Argument` objects.\n:param help: the help string to use for this command.\n:param epilog: like the help string but it's printed at the end of the\n               help page after everything else.\n:param short_help: the short help to use for this command.  This is\n                   shown on the command listing of the parent command.\n:param add_help_option: by default each command registers a ``--help``\n                        option.  This can be disabled by this parameter.\n:param no_args_is_help: this controls what happens if no arguments are\n                        provided.  This option is disabled by default.\n                        If enabled this will add ``--help`` as argument\n                        if no arguments are passed\n:param hidden: hide this command from help outputs.\n:param deprecated: If ``True`` or non-empty string, issues a message\n                    indicating that the command is deprecated and highlights\n                    its deprecation in --help. The message can be customized\n                    by using a string as the value.\n\n.. versionchanged:: 8.2\n    This is the base class for all commands, not ``BaseCommand``.\n    ``deprecated`` can be set to a string as well to customize the\n    deprecation message.\n\n.. versionchanged:: 8.1\n    ``help``, ``epilog``, and ``short_help`` are stored unprocessed,\n    all formatting is done when outputting help text, not at init,\n    and is done even if not using the ``@command`` decorator.\n\n.. versionchanged:: 8.0\n    Added a ``repr`` showing the command name.\n\n.. versionchanged:: 7.1\n    Added the ``no_args_is_help`` parameter.\n\n.. versionchanged:: 2.0\n    Added the ``context_settings`` parameter.",
+          "calls": []
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Command.parse_args",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 1367,
+          "end_lineno": 1419,
+          "signature": "def parse_args(self, ctx: Context, args: list[str]) -> list[str]",
+          "cyclomatic_complexity": 20,
+          "docstring": null,
+          "calls": [
+            "NoArgsIsHelpError",
+            "UsageError",
+            "append",
+            "fail",
+            "format",
+            "get_parameter_source",
+            "get_params",
+            "handle_parse_result",
+            "isinstance",
+            "items",
+            "iter_params_for_processing",
+            "join",
+            "len",
+            "make_parser",
+            "map",
+            "ngettext",
+            "parse_args",
+            "setdefault",
+            "update"
+          ]
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Option",
+          "kind": "class",
+          "is_private": false,
+          "lineno": 2912,
+          "end_lineno": 3727,
+          "signature": "class Option",
+          "cyclomatic_complexity": 164,
+          "docstring": "Options are usually optional values on the command line and\nhave some extra features that arguments don't have.\n\nAll other parameters are passed onwards to the parameter constructor.\n\n:param show_default: Show the default value for this option in its\n    help text. Values are not shown by default, unless\n    :attr:`Context.show_default` is ``True``. If this value is a\n    string, it shows that string in parentheses instead of the\n    actual value. This is particularly useful for dynamic options.\n    For single option boolean flags, the default remains hidden if\n    its value is ``False``.\n:param show_envvar: Controls if an environment variable should be\n    shown on the help page and error messages.\n    Normally, environment variables are not shown.\n:param prompt: If set to ``True`` or a non empty string then the\n    user will be prompted for input. If set to ``True`` the prompt\n    will be the option name capitalized. A deprecated option cannot be\n    prompted.\n:param confirmation_prompt: Prompt a second time to confirm the\n    value if it was prompted for. Can be set to a string instead of\n    ``True`` to customize the message.\n:param prompt_required: If set to ``False``, the user will be\n    prompted for input only when the option was specified as a flag\n    without a value.\n:param hide_input: If this is ``True`` then the input on the prompt\n    will be hidden from the user. This is useful for password input.\n:param is_flag: forces this option to act as a flag.  The default is\n                auto detection.\n:param flag_value: which value should be used for this flag if it's\n                   enabled.  This is set to a boolean automatically if\n                   the option string contains a slash to mark two options.\n:param multiple: if this is set to `True` then the argument is accepted\n                 multiple times and recorded.  This is similar to ``nargs``\n                 in how it works but supports arbitrary number of\n                 arguments.\n:param count: this flag makes an option increment an integer.\n:param allow_from_autoenv: if this is enabled then the value of this\n                           parameter will be pulled from an environment\n                           variable in case a prefix is defined on the\n                           context.\n:param help: the help string.\n:param hidden: hide this option from help outputs.\n:param attrs: Other command arguments described in :class:`Parameter`.\n\n.. versionchanged:: 8.4.0\n    Non-basic ``flag_value`` types (not ``str``, ``int``, ``float``, or\n    ``bool``) are passed through unchanged instead of being stringified.\n    Previously, ``type=click.UNPROCESSED`` was required to preserve them.\n\n.. versionchanged:: 8.2\n    ``envvar`` used with ``flag_value`` will always use the ``flag_value``,\n    previously it would use the value of the environment variable.\n\n.. versionchanged:: 8.1\n    Help text indentation is cleaned here instead of only in the\n    ``@option`` decorator.\n\n.. versionchanged:: 8.1\n    The ``show_default`` parameter overrides\n    ``Context.show_default``.\n\n.. versionchanged:: 8.1\n    The default of a single option boolean flag is not shown if the\n    default value is ``False``.\n\n.. versionchanged:: 8.0.1\n    ``type`` is detected from ``flag_value`` if given, for basic Python\n    types (``str``, ``int``, ``float``, ``bool``).",
+          "calls": []
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Option.__init__",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 3004,
+          "end_lineno": 3081,
+          "signature": "def __init__(self, param_decls: cabc.Sequence[str] | None=None, show_default: bool | str | None=None, prompt: bool | str=False, confirmation_prompt: bool | str=False, prompt_required: bool=True, hide_input: bool=False, is_flag: bool | None=None, flag_value: t.Any=UNSET, multiple: bool=False, count: bool=False, allow_from_autoenv: bool=True, type: types.ParamType[t.Any] | t.Any | None=None, help: str | None=None, hidden: bool=False, show_choices: bool=True, show_envvar: bool=False, deprecated: bool | str=False, exclusive_group: str | None=None, **attrs: t.Any) -> None",
+          "cyclomatic_complexity": 6,
+          "docstring": null,
+          "calls": [
+            "TypeError",
+            "__init__",
+            "_infer_flag_kind",
+            "_pick_type",
+            "_validate",
+            "capitalize",
+            "replace",
+            "super"
+          ]
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Option.to_info_dict",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 3223,
+          "end_lineno": 3245,
+          "signature": "def to_info_dict(self) -> dict[str, t.Any]",
+          "cyclomatic_complexity": 2,
+          "docstring": ".. versionchanged:: 8.5.0\n    ``default`` and ``flag_value`` reflect the auto-derived values (``False``\n    for unset boolean-flag defaults, ``True`` for unset boolean-flag activation\n    values, etc.) when no explicit value was passed, matching what the function\n    would receive at call time.\n\n.. versionchanged:: 8.3.0\n    Returns ``None`` for the :attr:`flag_value` if it was not set.",
+          "calls": [
+            "_hide_unset",
+            "_resolve_lazy_default",
+            "super",
+            "to_info_dict",
+            "update"
+          ]
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Option.get_help_record",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 3423,
+          "end_lineno": 3450,
+          "signature": "def get_help_record(self, ctx: Context) -> tuple[str, str] | None",
+          "cyclomatic_complexity": 10,
+          "docstring": null,
+          "calls": [
+            "_",
+            "append",
+            "format",
+            "get_help_extra",
+            "get_help_spec",
+            "join"
+          ]
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Option.get_help_extra",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 3452,
+          "end_lineno": 3536,
+          "signature": "def get_help_extra(self, ctx: Context) -> types.OptionHelpExtra",
+          "cyclomatic_complexity": 36,
+          "docstring": null,
+          "calls": [
+            "_",
+            "_describe_range",
+            "_split_opt",
+            "get_default",
+            "isfunction",
+            "isinstance",
+            "join",
+            "str",
+            "tuple",
+            "upper"
+          ]
+        },
+        {
+          "file_path": "src/click/types.py",
+          "qualified_name": "OptionHelpExtra",
+          "kind": "class",
+          "is_private": false,
+          "lineno": 1433,
+          "end_lineno": 1438,
+          "signature": "class OptionHelpExtra",
+          "cyclomatic_complexity": 1,
+          "docstring": null,
+          "calls": []
+        }
+      ],
+      "public_symbols": [
+        "Command",
+        "Command.parse_args",
+        "Option",
+        "Option.__init__",
+        "Option.get_help_extra",
+        "Option.get_help_record",
+        "Option.to_info_dict",
+        "OptionHelpExtra"
+      ],
+      "private_symbols": [],
+      "call_graph_edges": [
+        {
+          "caller": "src/click/core.py::Command.parse_args",
+          "callee": "src/click/exceptions.py::NoArgsIsHelpError",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Command.parse_args",
+          "callee": "src/click/exceptions.py::UsageError",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Command.parse_args",
+          "callee": "src/click/core.py::Context.fail",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.parse_args",
+          "callee": "src/click/types.py::ParamType.fail",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Command.parse_args",
+          "callee": "src/click/core.py::Context.get_parameter_source",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.parse_args",
+          "callee": "src/click/core.py::Command.get_params",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.parse_args",
+          "callee": "src/click/core.py::Parameter.handle_parse_result",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.parse_args",
+          "callee": "src/click/core.py::iter_params_for_processing",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.parse_args",
+          "callee": "src/click/core.py::Command.make_parser",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.parse_args",
+          "callee": "src/click/core.py::Group.parse_args",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.parse_args",
+          "callee": "src/click/parser.py::_OptionParser.parse_args",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Command.parse_args",
+          "callee": "src/click/_termui_impl.py::ProgressBar.update",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/_compat.py::_NonClosingTextIOWrapper.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/_compat.py::_FixupStream.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/_compat.py::_AtomicFile.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/_termui_impl.py::ProgressBar.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/_termui_impl.py::_PagerWriter.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/_termui_impl.py::Editor.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/_winconsole.py::_WindowsConsoleRawIOBase.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/_winconsole.py::ConsoleStream.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/core.py::Context.__init__",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/core.py::Command.__init__",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/core.py::Group.__init__",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/core.py::CommandCollection.__init__",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/core.py::Parameter.__init__",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/core.py::Argument.__init__",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/exceptions.py::ClickException.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/exceptions.py::UsageError.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/exceptions.py::BadParameter.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/exceptions.py::MissingParameter.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/exceptions.py::NoSuchOption.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/exceptions.py::NoSuchCommand.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/exceptions.py::BadOptionUsage.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/exceptions.py::NoArgsIsHelpError.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/exceptions.py::FileError.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/exceptions.py::Exit.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/formatting.py::HelpFormatter.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/parser.py::_Option.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/parser.py::_Argument.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/parser.py::_ParsingState.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        }
+      ],
+      "added_test_functions": [
+        "/tests/test_outputs.py::test_exclusive_group_rejects_conflicting_cli_options",
+        "/tests/test_outputs.py::test_exclusive_group_allows_single_option_or_none",
+        "/tests/test_outputs.py::test_exclusive_group_ignores_default_values",
+        "/tests/test_outputs.py::test_different_exclusive_groups_do_not_conflict",
+        "/tests/test_outputs.py::test_exclusive_group_help_and_info_dict"
+      ],
+      "modified_test_functions": [],
+      "fail_to_pass_tests": [
+        "/tests/test_outputs.py::test_exclusive_group_rejects_conflicting_cli_options",
+        "/tests/test_outputs.py::test_exclusive_group_allows_single_option_or_none",
+        "/tests/test_outputs.py::test_exclusive_group_ignores_default_values",
+        "/tests/test_outputs.py::test_different_exclusive_groups_do_not_conflict",
+        "/tests/test_outputs.py::test_exclusive_group_help_and_info_dict"
+      ],
+      "pass_to_pass_tests": [
+        "/app/tests/test_basic.py::test_basic_functionality",
+        "/app/tests/test_basic.py::test_param_named_help",
+        "/app/tests/test_basic.py::test_param_squatting_help_option_name",
+        "/app/tests/test_basic.py::test_option_reusing_help_flag",
+        "/app/tests/test_basic.py::test_repr",
+        "/app/tests/test_options.py::test_prefixes",
+        "/app/tests/test_options.py::test_invalid_option",
+        "/app/tests/test_options.py::test_deprecated_usage",
+        "/app/tests/test_options.py::test_deprecated_empty_help_no_leading_space",
+        "/app/tests/test_options.py::test_help_spec",
+        "/app/tests/test_info_dict.py::test_parameter",
+        "/app/tests/test_info_dict.py::test_command",
+        "/app/tests/test_info_dict.py::test_context",
+        "/app/tests/test_info_dict.py::test_paramtype_no_name",
+        "/app/tests/test_info_dict.py::test_param_to_info_dict_help"
+      ],
+      "behavioral_requirements": [
+        "Accept an optional `exclusive_group: str | None = None` keyword parameter on `click.Option.__init__` (usable via `@click.option(..., exclusive_group='format')`) and store it on `self.exclusive_group`.",
+        "During `Command.parse_args`, when `ctx.resilient_parsing` is False, detect if two or more `Option` parameters belonging to the same `exclusive_group` were explicitly supplied on the command line (`ctx.get_parameter_source(param.name) == ParameterSource.COMMANDLINE`).",
+        "Raise `click.UsageError` (exit code 2) with message format `\"Illegal usage: options '<opt1>' and '<opt2>' in mutually exclusive group '<group>' cannot be used together.\"`.",
+        "Do NOT treat default values or environment-variable defaults as command-line conflicts when only one option in the group is explicitly passed on the CLI; options in different `exclusive_group` names must never conflict.",
+        "Annotate help output for options with `exclusive_group` set using `[exclusive: <group>]` via `Option.get_help_extra` (`OptionHelpExtra` TypedDict key `exclusive_group`) and `Option.get_help_record`.",
+        "Include `\"exclusive_group\": self.exclusive_group` in `Option.to_info_dict()` only when `self.exclusive_group is not None` so existing `to_info_dict` snapshots remain backward-compatible."
+      ],
+      "public_api_notes": [
+        "click.core.Option.__init__(..., exclusive_group: str | None = None, **attrs)",
+        "click.core.Option.to_info_dict(self) -> dict[str, t.Any]",
+        "click.core.Option.get_help_extra(self, ctx: Context) -> types.OptionHelpExtra",
+        "click.core.Option.get_help_record(self, ctx: Context) -> tuple[str, str] | None",
+        "click.core.Command.parse_args(self, ctx: Context, args: list[str]) -> list[str]"
+      ],
+      "cyclomatic_complexity_before": 61,
+      "cyclomatic_complexity_after": 74,
+      "cyclomatic_complexity_delta": 13,
+      "cross_file_coupling_score": 20.75,
+      "ast_complexity_score": 44.95,
+      "difficulty": "hard",
+      "category": "feature-development",
+      "tags": [
+        "python",
+        "cli",
+        "pallets-click",
+        "option_and_param_rules",
+        "feature-development",
+        "core",
+        "types"
+      ]
+    },
+    {
+      "task_slug": "click-group-command-aliases",
+      "commit_sha": "novel-8.5.1-click-group-command-aliases",
+      "base_commit_sha": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "base_tag": "8.5.1",
+      "commit_date": "2026-11-05",
+      "commit_summary": "Add subcommand aliases to `Command` and `Group` dispatch & help output",
+      "commit_body": "Support declaring subcommand aliases on Click commands with Group alias resolution, canonical command naming, and formatted help display.",
+      "archetype": "parser_and_group_rules",
+      "upstream_absent_verified": true,
+      "upstream_probe_symbols": [
+        "self.aliases"
+      ],
+      "src_files": [
+        "src/click/core.py"
+      ],
+      "test_files": [
+        "tests/test_commands.py",
+        "tests/test_formatting.py",
+        "tests/test_info_dict.py"
+      ],
+      "lines_added": 23,
+      "lines_removed": 5,
+      "modified_symbols": [
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Command",
+          "kind": "class",
+          "is_private": false,
+          "lineno": 960,
+          "end_lineno": 1656,
+          "signature": "class Command",
+          "cyclomatic_complexity": 99,
+          "docstring": "Commands are the basic building block of command line interfaces in\nClick.  A basic command handles command line parsing and might dispatch\nmore parsing to commands nested below it.\n\n:param name: the name of the command to use unless a group overrides it.\n:param context_settings: an optional dictionary with defaults that are\n                         passed to the context object.\n:param callback: the callback to invoke.  This is optional.\n:param params: the parameters to register with this command.  This can\n               be either :class:`Option` or :class:`Argument` objects.\n:param help: the help string to use for this command.\n:param epilog: like the help string but it's printed at the end of the\n               help page after everything else.\n:param short_help: the short help to use for this command.  This is\n                   shown on the command listing of the parent command.\n:param add_help_option: by default each command registers a ``--help``\n                        option.  This can be disabled by this parameter.\n:param no_args_is_help: this controls what happens if no arguments are\n                        provided.  This option is disabled by default.\n                        If enabled this will add ``--help`` as argument\n                        if no arguments are passed\n:param hidden: hide this command from help outputs.\n:param deprecated: If ``True`` or non-empty string, issues a message\n                    indicating that the command is deprecated and highlights\n                    its deprecation in --help. The message can be customized\n                    by using a string as the value.\n\n.. versionchanged:: 8.2\n    This is the base class for all commands, not ``BaseCommand``.\n    ``deprecated`` can be set to a string as well to customize the\n    deprecation message.\n\n.. versionchanged:: 8.1\n    ``help``, ``epilog``, and ``short_help`` are stored unprocessed,\n    all formatting is done when outputting help text, not at init,\n    and is done even if not using the ``@command`` decorator.\n\n.. versionchanged:: 8.0\n    Added a ``repr`` showing the command name.\n\n.. versionchanged:: 7.1\n    Added the ``no_args_is_help`` parameter.\n\n.. versionchanged:: 2.0\n    Added the ``context_settings`` parameter.",
+          "calls": []
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Command.__init__",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 1036,
+          "end_lineno": 1080,
+          "signature": "def __init__(self, name: str | None, context_settings: cabc.MutableMapping[str, t.Any] | None=None, callback: t.Callable[..., t.Any] | None=None, params: list[Parameter] | None=None, help: str | None=None, epilog: str | None=None, short_help: str | None=None, options_metavar: str | None='[OPTIONS]', add_help_option: bool=True, no_args_is_help: bool=False, hidden: bool=False, deprecated: bool | str=False, aliases: cabc.Sequence[str]=()) -> None",
+          "cyclomatic_complexity": 3,
+          "docstring": null,
+          "calls": [
+            "tuple"
+          ]
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Command.to_info_dict",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 1082,
+          "end_lineno": 1092,
+          "signature": "def to_info_dict(self, ctx: Context) -> dict[str, t.Any]",
+          "cyclomatic_complexity": 3,
+          "docstring": null,
+          "calls": [
+            "get_params",
+            "list",
+            "to_info_dict"
+          ]
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Group",
+          "kind": "class",
+          "is_private": false,
+          "lineno": 1674,
+          "end_lineno": 2149,
+          "signature": "class Group",
+          "cyclomatic_complexity": 77,
+          "docstring": "A group is a command that nests other commands (or more groups).\n\n:param name: The name of the group command.\n:param commands: Map names to :class:`Command` objects. Can be a list, which\n    will use :attr:`Command.name` as the keys.\n:param invoke_without_command: Invoke the group's callback even if a\n    subcommand is not given.\n:param no_args_is_help: If no arguments are given, show the group's help and\n    exit. Defaults to the opposite of ``invoke_without_command``.\n:param subcommand_metavar: How to represent the subcommand argument in help.\n    The default will represent whether ``chain`` is set or not.\n:param chain: Allow passing more than one subcommand argument. After parsing\n    a command's arguments, if any arguments remain another command will be\n    matched, and so on.\n:param result_callback: A function to call after the group's and\n    subcommand's callbacks. The value returned by the subcommand is passed.\n    If ``chain`` is enabled, the value will be a list of values returned by\n    all the commands. If ``invoke_without_command`` is enabled, the value\n    will be the value returned by the group's callback, or an empty list if\n    ``chain`` is enabled.\n:param kwargs: Other arguments passed to :class:`Command`.\n\n.. versionchanged:: 8.0\n    The ``commands`` argument can be a list of command objects.\n\n.. versionchanged:: 8.2\n    Merged with and replaces the ``MultiCommand`` base class.",
+          "calls": []
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Group.get_command",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 1962,
+          "end_lineno": 1971,
+          "signature": "def get_command(self, ctx: Context, cmd_name: str) -> Command | None",
+          "cyclomatic_complexity": 4,
+          "docstring": "Given a context and a command name, this returns a :class:`Command`\nobject if it exists or returns ``None``.",
+          "calls": [
+            "values"
+          ]
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Group.format_commands",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 1986,
+          "end_lineno": 2021,
+          "signature": "def format_commands(self, ctx: Context, formatter: HelpFormatter) -> None",
+          "cyclomatic_complexity": 11,
+          "docstring": "Extra format methods for multi methods that adds all the commands\nafter the options.",
+          "calls": [
+            "_",
+            "append",
+            "get_command",
+            "get_short_help_str",
+            "join",
+            "len",
+            "list_commands",
+            "max",
+            "section",
+            "write_dl"
+          ]
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Group.resolve_command",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 2105,
+          "end_lineno": 2130,
+          "signature": "def resolve_command(self, ctx: Context, args: list[str]) -> tuple[str | None, Command | None, list[str]]",
+          "cyclomatic_complexity": 8,
+          "docstring": null,
+          "calls": [
+            "NoSuchCommand",
+            "_split_opt",
+            "get_command",
+            "make_str",
+            "parse_args",
+            "token_normalize_func"
+          ]
+        }
+      ],
+      "public_symbols": [
+        "Command",
+        "Command.__init__",
+        "Command.to_info_dict",
+        "Group",
+        "Group.format_commands",
+        "Group.get_command",
+        "Group.resolve_command"
+      ],
+      "private_symbols": [],
+      "call_graph_edges": [
+        {
+          "caller": "src/click/core.py::Command.to_info_dict",
+          "callee": "src/click/core.py::Command.get_params",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.to_info_dict",
+          "callee": "src/click/core.py::Context.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.to_info_dict",
+          "callee": "src/click/core.py::Group.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.to_info_dict",
+          "callee": "src/click/core.py::Parameter.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.to_info_dict",
+          "callee": "src/click/core.py::Option.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.to_info_dict",
+          "callee": "src/click/types.py::ParamType.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Command.to_info_dict",
+          "callee": "src/click/types.py::FuncParamType.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Command.to_info_dict",
+          "callee": "src/click/types.py::Choice.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Command.to_info_dict",
+          "callee": "src/click/types.py::DateTime.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Command.to_info_dict",
+          "callee": "src/click/types.py::_NumberRangeBase.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Command.to_info_dict",
+          "callee": "src/click/types.py::File.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Command.to_info_dict",
+          "callee": "src/click/types.py::Path.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Command.to_info_dict",
+          "callee": "src/click/types.py::Tuple.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.format_commands",
+          "callee": "src/click/core.py::Group.get_command",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Group.format_commands",
+          "callee": "src/click/core.py::CommandCollection.get_command",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Group.format_commands",
+          "callee": "src/click/core.py::Command.get_short_help_str",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Group.format_commands",
+          "callee": "src/click/core.py::Group.list_commands",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Group.format_commands",
+          "callee": "src/click/core.py::CommandCollection.list_commands",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Group.format_commands",
+          "callee": "src/click/formatting.py::HelpFormatter.section",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.format_commands",
+          "callee": "src/click/formatting.py::HelpFormatter.write_dl",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.resolve_command",
+          "callee": "src/click/exceptions.py::NoSuchCommand",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.resolve_command",
+          "callee": "src/click/parser.py::_split_opt",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.resolve_command",
+          "callee": "src/click/core.py::Group.get_command",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Group.resolve_command",
+          "callee": "src/click/core.py::CommandCollection.get_command",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Group.resolve_command",
+          "callee": "src/click/utils.py::make_str",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.resolve_command",
+          "callee": "src/click/core.py::Command.parse_args",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Group.resolve_command",
+          "callee": "src/click/core.py::Group.parse_args",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Group.resolve_command",
+          "callee": "src/click/parser.py::_OptionParser.parse_args",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::_complete_visible_commands",
+          "callee": "src/click/core.py::Group.get_command",
+          "direction": "incoming",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Context.to_info_dict",
+          "callee": "src/click/core.py::Command.to_info_dict",
+          "direction": "incoming",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Group.to_info_dict",
+          "callee": "src/click/core.py::Group.get_command",
+          "direction": "incoming",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Group.to_info_dict",
+          "callee": "src/click/core.py::Command.to_info_dict",
+          "direction": "incoming",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Group.format_options",
+          "callee": "src/click/core.py::Group.format_commands",
+          "direction": "incoming",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Group.invoke",
+          "callee": "src/click/core.py::Group.resolve_command",
+          "direction": "incoming",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::CommandCollection.get_command",
+          "callee": "src/click/core.py::Group.get_command",
+          "direction": "incoming",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Parameter.to_info_dict",
+          "callee": "src/click/core.py::Command.to_info_dict",
+          "direction": "incoming",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Option.to_info_dict",
+          "callee": "src/click/core.py::Command.to_info_dict",
+          "direction": "incoming",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/shell_completion.py::_resolve_context",
+          "callee": "src/click/core.py::Group.resolve_command",
+          "direction": "incoming",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/types.py::FuncParamType.to_info_dict",
+          "callee": "src/click/core.py::Command.to_info_dict",
+          "direction": "incoming",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/types.py::Choice.to_info_dict",
+          "callee": "src/click/core.py::Command.to_info_dict",
+          "direction": "incoming",
+          "cross_file": true
+        }
+      ],
+      "added_test_functions": [
+        "/tests/test_outputs.py::test_group_dispatches_subcommand_by_alias",
+        "/tests/test_outputs.py::test_group_resolves_canonical_name_for_alias",
+        "/tests/test_outputs.py::test_primary_command_name_takes_precedence_over_alias",
+        "/tests/test_outputs.py::test_group_help_renders_aliases_and_list_commands_stays_canonical",
+        "/tests/test_outputs.py::test_command_to_info_dict_exposes_aliases_when_present"
+      ],
+      "modified_test_functions": [],
+      "fail_to_pass_tests": [
+        "/tests/test_outputs.py::test_group_dispatches_subcommand_by_alias",
+        "/tests/test_outputs.py::test_group_resolves_canonical_name_for_alias",
+        "/tests/test_outputs.py::test_primary_command_name_takes_precedence_over_alias",
+        "/tests/test_outputs.py::test_group_help_renders_aliases_and_list_commands_stays_canonical",
+        "/tests/test_outputs.py::test_command_to_info_dict_exposes_aliases_when_present"
+      ],
+      "pass_to_pass_tests": [
+        "/app/tests/test_commands.py::test_other_command_invoke",
+        "/app/tests/test_commands.py::test_other_command_forward",
+        "/app/tests/test_commands.py::test_forwarded_params_consistency",
+        "/app/tests/test_commands.py::test_auto_shorthelp",
+        "/app/tests/test_commands.py::test_command_no_args_is_help",
+        "/app/tests/test_formatting.py::test_basic_functionality",
+        "/app/tests/test_formatting.py::test_wrapping_long_options_strings",
+        "/app/tests/test_formatting.py::test_wrapping_long_command_name",
+        "/app/tests/test_formatting.py::test_formatting_empty_help_lines",
+        "/app/tests/test_formatting.py::test_formatting_usage_error",
+        "/app/tests/test_info_dict.py::test_parameter",
+        "/app/tests/test_info_dict.py::test_command",
+        "/app/tests/test_info_dict.py::test_context",
+        "/app/tests/test_info_dict.py::test_paramtype_no_name",
+        "/app/tests/test_info_dict.py::test_param_to_info_dict_help"
+      ],
+      "behavioral_requirements": [
+        "Accept `aliases: cabc.Sequence[str] = ()` in `click.Command.__init__` (accessible through `@group.command(aliases=[...])`) and store it as `self.aliases: tuple[str, ...]`.",
+        "Update `Group.get_command(ctx, cmd_name)` so primary command names in `self.commands` match first, falling back to any registered command whose `aliases` contains `cmd_name`.",
+        "Update `Group.resolve_command(ctx, args)` so resolving an alias returns the canonical command name (`cmd.name or cmd_name`), keeping `ctx.invoked_subcommand` consistent.",
+        "Keep `Group.list_commands(ctx)` returning only canonical command names (no duplicate alias entries).",
+        "Update `Group.format_commands(ctx, formatter)` to render aliases inline in `--help` as `<command> (<alias1>, <alias2>)` when a command defines aliases.",
+        "Include `\"aliases\": list(self.aliases)` in `Command.to_info_dict(ctx)` only when `self.aliases` is non-empty."
+      ],
+      "public_api_notes": [
+        "click.core.Command.__init__(..., aliases: cabc.Sequence[str] = ())",
+        "click.core.Command.to_info_dict(self, ctx: Context) -> dict[str, t.Any]",
+        "click.core.Group.get_command(self, ctx: Context, cmd_name: str) -> Command | None",
+        "click.core.Group.resolve_command(self, ctx: Context, args: list[str]) -> tuple[str | None, Command | None, list[str]]",
+        "click.core.Group.format_commands(self, ctx: Context, formatter: HelpFormatter) -> None"
+      ],
+      "cyclomatic_complexity_before": 22,
+      "cyclomatic_complexity_after": 29,
+      "cyclomatic_complexity_delta": 7,
+      "cross_file_coupling_score": 17.25,
+      "ast_complexity_score": 38.05,
+      "difficulty": "easy",
+      "category": "feature-development",
+      "tags": [
+        "python",
+        "cli",
+        "pallets-click",
+        "parser_and_group_rules",
+        "feature-development",
+        "core"
+      ]
+    },
+    {
+      "task_slug": "click-regex-param-type",
+      "commit_sha": "novel-8.5.1-click-regex-param-type",
+      "base_commit_sha": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "base_tag": "8.5.1",
+      "commit_date": "2026-11-05",
+      "commit_summary": "Add `click.RegexParamType` for regular-expression parameter validation",
+      "commit_body": "Introduce a built-in RegexParamType parameter type exported from click supporting fullmatch/search regex validation, custom errors, metavars, and to_info_dict.",
+      "archetype": "validation_and_type_ux",
+      "upstream_absent_verified": true,
+      "upstream_probe_symbols": [
+        "RegexParamType"
+      ],
+      "src_files": [
+        "src/click/types.py",
+        "src/click/__init__.py"
+      ],
+      "test_files": [
+        "tests/test_basic.py",
+        "tests/test_options.py",
+        "tests/test_info_dict.py"
+      ],
+      "lines_added": 58,
+      "lines_removed": 0,
+      "modified_symbols": [
+        {
+          "file_path": "src/click/types.py",
+          "qualified_name": "RegexParamType",
+          "kind": "class",
+          "is_private": false,
+          "lineno": 889,
+          "end_lineno": 942,
+          "signature": "class RegexParamType",
+          "cyclomatic_complexity": 5,
+          "docstring": "The regex type validates string inputs against a regular expression.\n\n:param pattern: A regex pattern string or pre-compiled :class:`re.Pattern`.\n:param flags: Optional ``re`` flags used when compiling a string pattern.\n:param fullmatch: If ``True`` (default), the entire value must match the\n    pattern via :func:`re.fullmatch`; otherwise :func:`re.search` is used.\n:param error_message: Optional custom failure message shown on mismatch.",
+          "calls": []
+        },
+        {
+          "file_path": "src/click/types.py",
+          "qualified_name": "RegexParamType.__init__",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 901,
+          "end_lineno": 913,
+          "signature": "def __init__(self, pattern: str | re.Pattern[str], flags: int=0, fullmatch: bool=True, error_message: str | None=None) -> None",
+          "cyclomatic_complexity": 2,
+          "docstring": null,
+          "calls": [
+            "compile",
+            "isinstance"
+          ]
+        },
+        {
+          "file_path": "src/click/types.py",
+          "qualified_name": "RegexParamType.to_info_dict",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 915,
+          "end_lineno": 922,
+          "signature": "def to_info_dict(self) -> dict[str, t.Any]",
+          "cyclomatic_complexity": 1,
+          "docstring": null,
+          "calls": [
+            "super",
+            "to_info_dict",
+            "update"
+          ]
+        },
+        {
+          "file_path": "src/click/types.py",
+          "qualified_name": "RegexParamType.get_metavar",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 924,
+          "end_lineno": 925,
+          "signature": "def get_metavar(self, param: Parameter, ctx: Context) -> str | None",
+          "cyclomatic_complexity": 1,
+          "docstring": null,
+          "calls": []
+        },
+        {
+          "file_path": "src/click/types.py",
+          "qualified_name": "RegexParamType.convert",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 927,
+          "end_lineno": 939,
+          "signature": "def convert(self, value: t.Any, param: Parameter | None, ctx: Context | None) -> str",
+          "cyclomatic_complexity": 4,
+          "docstring": null,
+          "calls": [
+            "fail",
+            "matcher",
+            "str"
+          ]
+        },
+        {
+          "file_path": "src/click/types.py",
+          "qualified_name": "RegexParamType.__repr__",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 941,
+          "end_lineno": 942,
+          "signature": "def __repr__(self) -> str",
+          "cyclomatic_complexity": 1,
+          "docstring": null,
+          "calls": []
+        }
+      ],
+      "public_symbols": [
+        "RegexParamType",
+        "RegexParamType.__init__",
+        "RegexParamType.__repr__",
+        "RegexParamType.convert",
+        "RegexParamType.get_metavar",
+        "RegexParamType.to_info_dict"
+      ],
+      "private_symbols": [],
+      "call_graph_edges": [
+        {
+          "caller": "src/click/types.py::RegexParamType.to_info_dict",
+          "callee": "src/click/core.py::Context.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/types.py::RegexParamType.to_info_dict",
+          "callee": "src/click/core.py::Command.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/types.py::RegexParamType.to_info_dict",
+          "callee": "src/click/core.py::Group.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/types.py::RegexParamType.to_info_dict",
+          "callee": "src/click/core.py::Parameter.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/types.py::RegexParamType.to_info_dict",
+          "callee": "src/click/core.py::Option.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/types.py::RegexParamType.to_info_dict",
+          "callee": "src/click/types.py::ParamType.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/types.py::RegexParamType.to_info_dict",
+          "callee": "src/click/types.py::FuncParamType.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/types.py::RegexParamType.to_info_dict",
+          "callee": "src/click/types.py::Choice.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/types.py::RegexParamType.to_info_dict",
+          "callee": "src/click/types.py::DateTime.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/types.py::RegexParamType.to_info_dict",
+          "callee": "src/click/types.py::_NumberRangeBase.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/types.py::RegexParamType.to_info_dict",
+          "callee": "src/click/types.py::File.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/types.py::RegexParamType.to_info_dict",
+          "callee": "src/click/types.py::Path.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/types.py::RegexParamType.to_info_dict",
+          "callee": "src/click/types.py::Tuple.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/types.py::RegexParamType.to_info_dict",
+          "callee": "src/click/_termui_impl.py::ProgressBar.update",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/types.py::RegexParamType.convert",
+          "callee": "src/click/core.py::Context.fail",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/types.py::RegexParamType.convert",
+          "callee": "src/click/types.py::ParamType.fail",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Context.to_info_dict",
+          "callee": "src/click/types.py::RegexParamType.to_info_dict",
+          "direction": "incoming",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Command.to_info_dict",
+          "callee": "src/click/types.py::RegexParamType.to_info_dict",
+          "direction": "incoming",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.to_info_dict",
+          "callee": "src/click/types.py::RegexParamType.to_info_dict",
+          "direction": "incoming",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Parameter.to_info_dict",
+          "callee": "src/click/types.py::RegexParamType.to_info_dict",
+          "direction": "incoming",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Parameter.make_metavar",
+          "callee": "src/click/types.py::RegexParamType.get_metavar",
+          "direction": "incoming",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Parameter.type_cast_value",
+          "callee": "src/click/types.py::RegexParamType.convert",
+          "direction": "incoming",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.to_info_dict",
+          "callee": "src/click/types.py::RegexParamType.to_info_dict",
+          "direction": "incoming",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Argument.make_metavar",
+          "callee": "src/click/types.py::RegexParamType.get_metavar",
+          "direction": "incoming",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/types.py::ParamType.__call__",
+          "callee": "src/click/types.py::RegexParamType.convert",
+          "direction": "incoming",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/types.py::FuncParamType.to_info_dict",
+          "callee": "src/click/types.py::RegexParamType.to_info_dict",
+          "direction": "incoming",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/types.py::Choice.to_info_dict",
+          "callee": "src/click/types.py::RegexParamType.to_info_dict",
+          "direction": "incoming",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/types.py::DateTime.to_info_dict",
+          "callee": "src/click/types.py::RegexParamType.to_info_dict",
+          "direction": "incoming",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/types.py::_NumberRangeBase.to_info_dict",
+          "callee": "src/click/types.py::RegexParamType.to_info_dict",
+          "direction": "incoming",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/types.py::_NumberRangeBase.convert",
+          "callee": "src/click/types.py::RegexParamType.convert",
+          "direction": "incoming",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/types.py::File.to_info_dict",
+          "callee": "src/click/types.py::RegexParamType.to_info_dict",
+          "direction": "incoming",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/types.py::Path.to_info_dict",
+          "callee": "src/click/types.py::RegexParamType.to_info_dict",
+          "direction": "incoming",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/types.py::Tuple.to_info_dict",
+          "callee": "src/click/types.py::RegexParamType.to_info_dict",
+          "direction": "incoming",
+          "cross_file": false
+        }
+      ],
+      "added_test_functions": [
+        "/tests/test_outputs.py::test_regex_param_type_fullmatch_accepts_and_rejects",
+        "/tests/test_outputs.py::test_regex_param_type_search_mode_and_flags",
+        "/tests/test_outputs.py::test_regex_param_type_compiled_pattern_and_custom_error",
+        "/tests/test_outputs.py::test_regex_param_type_metavar_and_info_dict"
+      ],
+      "modified_test_functions": [],
+      "fail_to_pass_tests": [
+        "/tests/test_outputs.py::test_regex_param_type_fullmatch_accepts_and_rejects",
+        "/tests/test_outputs.py::test_regex_param_type_search_mode_and_flags",
+        "/tests/test_outputs.py::test_regex_param_type_compiled_pattern_and_custom_error",
+        "/tests/test_outputs.py::test_regex_param_type_metavar_and_info_dict"
+      ],
+      "pass_to_pass_tests": [
+        "/app/tests/test_basic.py::test_basic_functionality",
+        "/app/tests/test_basic.py::test_param_named_help",
+        "/app/tests/test_basic.py::test_param_squatting_help_option_name",
+        "/app/tests/test_basic.py::test_option_reusing_help_flag",
+        "/app/tests/test_basic.py::test_repr",
+        "/app/tests/test_options.py::test_prefixes",
+        "/app/tests/test_options.py::test_invalid_option",
+        "/app/tests/test_options.py::test_deprecated_usage",
+        "/app/tests/test_options.py::test_deprecated_empty_help_no_leading_space",
+        "/app/tests/test_options.py::test_help_spec",
+        "/app/tests/test_info_dict.py::test_parameter",
+        "/app/tests/test_info_dict.py::test_command",
+        "/app/tests/test_info_dict.py::test_context",
+        "/app/tests/test_info_dict.py::test_paramtype_no_name",
+        "/app/tests/test_info_dict.py::test_param_to_info_dict_help"
+      ],
+      "behavioral_requirements": [
+        "Define `class RegexParamType(ParamType[str])` in `click.types` with `name = \"regex\"` and re-export it as `click.RegexParamType` from `click/__init__.py`.",
+        "Support `__init__(self, pattern: str | re.Pattern[str], flags: int = 0, fullmatch: bool = True, error_message: str | None = None)` storing compiled `self.pattern`, `self.fullmatch`, and `self.error_message`.",
+        "In `convert(self, value, param, ctx)`, convert `value` to `str` and match with `self.pattern.fullmatch` when `fullmatch=True` or `self.pattern.search` when `fullmatch=False`.",
+        "On mismatch, invoke `self.fail(...)` with `self.error_message` if provided, otherwise `f\"{text!r} does not match pattern {self.pattern.pattern!r}.\"`.",
+        "Implement `get_metavar(self, param, ctx)` returning `f\"REGEX({self.pattern.pattern})\"` and `to_info_dict(self)` including `pattern`, `flags`, and `fullmatch`."
+      ],
+      "public_api_notes": [
+        "click.RegexParamType(pattern: str | re.Pattern[str], flags: int = 0, fullmatch: bool = True, error_message: str | None = None)",
+        "click.types.RegexParamType.convert(self, value: t.Any, param: Parameter | None, ctx: Context | None) -> str",
+        "click.types.RegexParamType.get_metavar(self, param: Parameter, ctx: Context) -> str | None",
+        "click.types.RegexParamType.to_info_dict(self) -> dict[str, t.Any]"
+      ],
+      "cyclomatic_complexity_before": 0,
+      "cyclomatic_complexity_after": 9,
+      "cyclomatic_complexity_delta": 9,
+      "cross_file_coupling_score": 20.75,
+      "ast_complexity_score": 42.1,
+      "difficulty": "medium",
+      "category": "feature-development",
+      "tags": [
+        "python",
+        "cli",
+        "pallets-click",
+        "validation_and_type_ux",
+        "feature-development",
+        "types",
+        "init__"
+      ]
+    },
+    {
+      "task_slug": "click-help-format-json",
+      "commit_sha": "novel-8.5.1-click-help-format-json",
+      "base_commit_sha": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "base_tag": "8.5.1",
+      "commit_date": "2026-11-05",
+      "commit_summary": "Add machine-readable `--help-json` option via `Context(help_json_option_names=...)`",
+      "commit_body": "Enable Click commands and groups to emit deterministic JSON CLI schemas via configurable eager JSON help flags inherited through Context.",
+      "archetype": "formatting_and_output_layout",
+      "upstream_absent_verified": true,
+      "upstream_probe_symbols": [
+        "help_json_option_names",
+        "help_json_option"
+      ],
+      "src_files": [
+        "src/click/core.py",
+        "src/click/decorators.py"
+      ],
+      "test_files": [
+        "tests/test_commands.py",
+        "tests/test_formatting.py",
+        "tests/test_info_dict.py"
+      ],
+      "lines_added": 57,
+      "lines_removed": 0,
+      "modified_symbols": [
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Context",
+          "kind": "class",
+          "is_private": false,
+          "lineno": 213,
+          "end_lineno": 966,
+          "signature": "class Context",
+          "cyclomatic_complexity": 59,
+          "docstring": "The context is a special internal object that holds state relevant\nfor the script execution at every single level.  It's normally invisible\nto commands unless they opt-in to getting access to it.\n\nThe context is useful as it can pass internal objects around and can\ncontrol special execution features such as reading data from\nenvironment variables.\n\nA context can be used as context manager in which case it will call\n:meth:`close` on teardown.\n\n:param command: the command class for this context.\n:param parent: the parent context.\n:param info_name: the info name for this invocation.  Generally this\n                  is the most descriptive name for the script or\n                  command.  For the toplevel script it is usually\n                  the name of the script, for commands below that it's\n                  the name of the script.\n:param obj: an arbitrary object of user data.\n:param auto_envvar_prefix: the prefix to use for automatic environment\n                           variables.  If this is `None` then reading\n                           from environment variables is disabled.  This\n                           does not affect manually set environment\n                           variables which are always read.\n:param default_map: a dictionary (like object) with default values\n                    for parameters.\n:param terminal_width: the width of the terminal.  The default is\n                       inherit from parent context.  If no context\n                       defines the terminal width then auto\n                       detection will be applied.\n:param max_content_width: the maximum width for content rendered by\n                          Click (this currently only affects help\n                          pages).  This defaults to 80 characters if\n                          not overridden.  In other words: even if the\n                          terminal is larger than that, Click will not\n                          format things wider than 80 characters by\n                          default.  In addition to that, formatters might\n                          add some safety mapping on the right.\n:param resilient_parsing: if this flag is enabled then Click will\n                          parse without any interactivity or callback\n                          invocation.  Default values will also be\n                          ignored.  This is useful for implementing\n                          things such as completion support.\n:param allow_extra_args: if this is set to `True` then extra arguments\n                         at the end will not raise an error and will be\n                         kept on the context.  The default is to inherit\n                         from the command.\n:param allow_interspersed_args: if this is set to `False` then options\n                                and arguments cannot be mixed.  The\n                                default is to inherit from the command.\n:param ignore_unknown_options: instructs click to ignore options it does\n                               not know and keeps them for later\n                               processing.\n:param help_option_names: optionally a list of strings that define how\n                          the default help parameter is named.  The\n                          default is ``['--help']``.\n:param token_normalize_func: an optional function that is used to\n                             normalize tokens (options, choices,\n                             etc.).  This for instance can be used to\n                             implement case insensitive behavior.\n:param color: controls if the terminal supports ANSI colors or not.  The\n              default is autodetection.  This is only needed if ANSI\n              codes are used in texts that Click prints which is by\n              default not the case.  This for instance would affect\n              help output.\n:param show_default: Show the default value for commands. If this\n    value is not set, it defaults to the value from the parent\n    context. ``Command.show_default`` overrides this default for the\n    specific command.\n\n.. versionchanged:: 8.2\n    The ``protected_args`` attribute is deprecated and will be removed in\n    Click 9.0. ``args`` will contain remaining unparsed tokens.\n\n.. versionchanged:: 8.1\n    The ``show_default`` parameter is overridden by\n    ``Command.show_default``, instead of the other way around.\n\n.. versionchanged:: 8.0\n    The ``show_default`` parameter defaults to the value from the\n    parent context.\n\n.. versionchanged:: 7.1\n   Added the ``show_default`` parameter.\n\n.. versionchanged:: 4.0\n    Added the ``color``, ``ignore_unknown_options``, and\n    ``max_content_width`` parameters.\n\n.. versionchanged:: 3.0\n    Added the ``allow_extra_args`` and ``allow_interspersed_args``\n    parameters.\n\n.. versionchanged:: 2.0\n    Added the ``resilient_parsing``, ``help_option_names``, and\n    ``token_normalize_func`` parameters.",
+          "calls": []
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Context.__init__",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 345,
+          "end_lineno": 527,
+          "signature": "def __init__(self, command: Command, parent: Context | None=None, info_name: str | None=None, obj: t.Any | None=None, auto_envvar_prefix: str | None=None, default_map: cabc.MutableMapping[str, t.Any] | None=None, terminal_width: int | None=None, max_content_width: int | None=None, resilient_parsing: bool=False, allow_extra_args: bool | None=None, allow_interspersed_args: bool | None=None, ignore_unknown_options: bool | None=None, help_option_names: list[str] | None=None, help_json_option_names: cabc.Sequence[str] | None=None, token_normalize_func: t.Callable[[str], str] | None=None, color: bool | None=None, show_default: bool | None=None) -> None",
+          "cyclomatic_complexity": 30,
+          "docstring": null,
+          "calls": [
+            "ExitStack",
+            "get",
+            "getattr",
+            "replace",
+            "set",
+            "tuple",
+            "upper"
+          ]
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Command",
+          "kind": "class",
+          "is_private": false,
+          "lineno": 969,
+          "end_lineno": 1690,
+          "signature": "class Command",
+          "cyclomatic_complexity": 104,
+          "docstring": "Commands are the basic building block of command line interfaces in\nClick.  A basic command handles command line parsing and might dispatch\nmore parsing to commands nested below it.\n\n:param name: the name of the command to use unless a group overrides it.\n:param context_settings: an optional dictionary with defaults that are\n                         passed to the context object.\n:param callback: the callback to invoke.  This is optional.\n:param params: the parameters to register with this command.  This can\n               be either :class:`Option` or :class:`Argument` objects.\n:param help: the help string to use for this command.\n:param epilog: like the help string but it's printed at the end of the\n               help page after everything else.\n:param short_help: the short help to use for this command.  This is\n                   shown on the command listing of the parent command.\n:param add_help_option: by default each command registers a ``--help``\n                        option.  This can be disabled by this parameter.\n:param no_args_is_help: this controls what happens if no arguments are\n                        provided.  This option is disabled by default.\n                        If enabled this will add ``--help`` as argument\n                        if no arguments are passed\n:param hidden: hide this command from help outputs.\n:param deprecated: If ``True`` or non-empty string, issues a message\n                    indicating that the command is deprecated and highlights\n                    its deprecation in --help. The message can be customized\n                    by using a string as the value.\n\n.. versionchanged:: 8.2\n    This is the base class for all commands, not ``BaseCommand``.\n    ``deprecated`` can be set to a string as well to customize the\n    deprecation message.\n\n.. versionchanged:: 8.1\n    ``help``, ``epilog``, and ``short_help`` are stored unprocessed,\n    all formatting is done when outputting help text, not at init,\n    and is done even if not using the ``@command`` decorator.\n\n.. versionchanged:: 8.0\n    Added a ``repr`` showing the command name.\n\n.. versionchanged:: 7.1\n    Added the ``no_args_is_help`` parameter.\n\n.. versionchanged:: 2.0\n    Added the ``context_settings`` parameter.",
+          "calls": []
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Command.__init__",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 1045,
+          "end_lineno": 1088,
+          "signature": "def __init__(self, name: str | None, context_settings: cabc.MutableMapping[str, t.Any] | None=None, callback: t.Callable[..., t.Any] | None=None, params: list[Parameter] | None=None, help: str | None=None, epilog: str | None=None, short_help: str | None=None, options_metavar: str | None='[OPTIONS]', add_help_option: bool=True, no_args_is_help: bool=False, hidden: bool=False, deprecated: bool | str=False) -> None",
+          "cyclomatic_complexity": 3,
+          "docstring": null,
+          "calls": []
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Command.get_params",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 1113,
+          "end_lineno": 1172,
+          "signature": "def get_params(self, ctx: Context) -> list[Parameter]",
+          "cyclomatic_complexity": 18,
+          "docstring": null,
+          "calls": [
+            "Counter",
+            "any",
+            "get_help_json_option",
+            "get_help_option",
+            "isinstance",
+            "items",
+            "warn"
+          ]
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Command.get_help_json_option_names",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 1242,
+          "end_lineno": 1248,
+          "signature": "def get_help_json_option_names(self, ctx: Context) -> list[str]",
+          "cyclomatic_complexity": 3,
+          "docstring": "Returns the names for the JSON help option, omitting colliding names.",
+          "calls": [
+            "fromkeys",
+            "list",
+            "pop"
+          ]
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Command.get_help_json_option",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 1250,
+          "end_lineno": 1262,
+          "signature": "def get_help_json_option(self, ctx: Context) -> Option | None",
+          "cyclomatic_complexity": 4,
+          "docstring": "Returns the eager ``--help-json`` option object when configured on Context.",
+          "calls": [
+            "get_help_json_option_names",
+            "help_json_option",
+            "pop"
+          ]
+        },
+        {
+          "file_path": "src/click/decorators.py",
+          "qualified_name": "help_json_option",
+          "kind": "function",
+          "is_private": false,
+          "lineno": 628,
+          "end_lineno": 645,
+          "signature": "def help_json_option(*param_decls: str, **kwargs: t.Any) -> t.Callable[[FC], FC]",
+          "cyclomatic_complexity": 4,
+          "docstring": "Pre-configured eager option that prints ``ctx.to_info_dict()`` as JSON and exits.",
+          "calls": [
+            "_",
+            "dumps",
+            "echo",
+            "exit",
+            "option",
+            "setdefault",
+            "to_info_dict"
+          ]
+        }
+      ],
+      "public_symbols": [
+        "Command",
+        "Command.__init__",
+        "Command.get_help_json_option",
+        "Command.get_help_json_option_names",
+        "Command.get_params",
+        "Context",
+        "Context.__init__",
+        "help_json_option"
+      ],
+      "private_symbols": [],
+      "call_graph_edges": [
+        {
+          "caller": "src/click/core.py::Command.get_params",
+          "callee": "src/click/core.py::Command.get_help_json_option",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.get_params",
+          "callee": "src/click/core.py::Command.get_help_option",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.get_help_json_option",
+          "callee": "src/click/core.py::Command.get_help_json_option_names",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.get_help_json_option",
+          "callee": "src/click/decorators.py::help_json_option",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/decorators.py::help_json_option",
+          "callee": "src/click/utils.py::echo",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/decorators.py::help_json_option",
+          "callee": "src/click/core.py::Context.exit",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/decorators.py::help_json_option",
+          "callee": "src/click/decorators.py::option",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/decorators.py::help_json_option",
+          "callee": "src/click/core.py::Context.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/decorators.py::help_json_option",
+          "callee": "src/click/core.py::Command.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/decorators.py::help_json_option",
+          "callee": "src/click/core.py::Group.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/decorators.py::help_json_option",
+          "callee": "src/click/core.py::Parameter.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/decorators.py::help_json_option",
+          "callee": "src/click/core.py::Option.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/decorators.py::help_json_option",
+          "callee": "src/click/types.py::ParamType.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/decorators.py::help_json_option",
+          "callee": "src/click/types.py::FuncParamType.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/decorators.py::help_json_option",
+          "callee": "src/click/types.py::Choice.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/decorators.py::help_json_option",
+          "callee": "src/click/types.py::DateTime.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/decorators.py::help_json_option",
+          "callee": "src/click/types.py::_NumberRangeBase.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/decorators.py::help_json_option",
+          "callee": "src/click/types.py::File.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/decorators.py::help_json_option",
+          "callee": "src/click/types.py::Path.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/decorators.py::help_json_option",
+          "callee": "src/click/types.py::Tuple.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Context.command_path",
+          "callee": "src/click/core.py::Command.get_params",
+          "direction": "incoming",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.to_info_dict",
+          "callee": "src/click/core.py::Command.get_params",
+          "direction": "incoming",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.collect_usage_pieces",
+          "callee": "src/click/core.py::Command.get_params",
+          "direction": "incoming",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.make_parser",
+          "callee": "src/click/core.py::Command.get_params",
+          "direction": "incoming",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.format_options",
+          "callee": "src/click/core.py::Command.get_params",
+          "direction": "incoming",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.format_arguments",
+          "callee": "src/click/core.py::Command.get_params",
+          "direction": "incoming",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.parse_args",
+          "callee": "src/click/core.py::Command.get_params",
+          "direction": "incoming",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.shell_complete",
+          "callee": "src/click/core.py::Command.get_params",
+          "direction": "incoming",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/shell_completion.py::_resolve_incomplete",
+          "callee": "src/click/core.py::Command.get_params",
+          "direction": "incoming",
+          "cross_file": true
+        }
+      ],
+      "added_test_functions": [
+        "/tests/test_outputs.py::test_help_json_outputs_valid_command_schema",
+        "/tests/test_outputs.py::test_help_json_works_on_groups_and_inherits_to_subcommands",
+        "/tests/test_outputs.py::test_help_json_listed_in_standard_help_output",
+        "/tests/test_outputs.py::test_help_json_disabled_by_default_and_respects_user_flag_override"
+      ],
+      "modified_test_functions": [],
+      "fail_to_pass_tests": [
+        "/tests/test_outputs.py::test_help_json_outputs_valid_command_schema",
+        "/tests/test_outputs.py::test_help_json_works_on_groups_and_inherits_to_subcommands",
+        "/tests/test_outputs.py::test_help_json_listed_in_standard_help_output",
+        "/tests/test_outputs.py::test_help_json_disabled_by_default_and_respects_user_flag_override"
+      ],
+      "pass_to_pass_tests": [
+        "/app/tests/test_commands.py::test_other_command_invoke",
+        "/app/tests/test_commands.py::test_other_command_forward",
+        "/app/tests/test_commands.py::test_forwarded_params_consistency",
+        "/app/tests/test_commands.py::test_auto_shorthelp",
+        "/app/tests/test_commands.py::test_command_no_args_is_help",
+        "/app/tests/test_formatting.py::test_basic_functionality",
+        "/app/tests/test_formatting.py::test_wrapping_long_options_strings",
+        "/app/tests/test_formatting.py::test_wrapping_long_command_name",
+        "/app/tests/test_formatting.py::test_formatting_empty_help_lines",
+        "/app/tests/test_formatting.py::test_formatting_usage_error",
+        "/app/tests/test_info_dict.py::test_parameter",
+        "/app/tests/test_info_dict.py::test_command",
+        "/app/tests/test_info_dict.py::test_context",
+        "/app/tests/test_info_dict.py::test_paramtype_no_name",
+        "/app/tests/test_info_dict.py::test_param_to_info_dict_help"
+      ],
+      "behavioral_requirements": [
+        "Accept `help_json_option_names: cabc.Sequence[str] | None = None` in `click.Context.__init__` (defaulting to parent's value if present, else `()`), configurable via `context_settings={'help_json_option_names': ['--help-json']}`.",
+        "Add `Command.get_help_json_option_names(ctx)` and `Command.get_help_json_option(ctx)` (and attach the option in `Command.get_params(ctx)`), dropping any flag names already claimed by user-defined parameters and respecting `add_help_option=False`.",
+        "Add `click.decorators.help_json_option(*param_decls, **kwargs)` producing an eager, non-exposed flag option with help text `\"Show the help as JSON and exit.\"`.",
+        "When invoked (and `ctx.resilient_parsing` is False), serialize `ctx.to_info_dict()` via `json.dumps(..., indent=2, default=str)`, print it with `echo(..., color=ctx.color)`, and exit with code 0.",
+        "Leave standard commands untouched when `help_json_option_names` is empty (default)."
+      ],
+      "public_api_notes": [
+        "click.core.Context.__init__(..., help_json_option_names: cabc.Sequence[str] | None = None, ...)",
+        "click.core.Command.get_help_json_option_names(self, ctx: Context) -> list[str]",
+        "click.core.Command.get_help_json_option(self, ctx: Context) -> Option | None",
+        "click.decorators.help_json_option(*param_decls: str, **kwargs: t.Any) -> t.Callable[[FC], FC]"
+      ],
+      "cyclomatic_complexity_before": 48,
+      "cyclomatic_complexity_after": 62,
+      "cyclomatic_complexity_delta": 14,
+      "cross_file_coupling_score": 20.0,
+      "ast_complexity_score": 47.15,
+      "difficulty": "hard",
+      "category": "feature-development",
+      "tags": [
+        "python",
+        "cli",
+        "pallets-click",
+        "formatting_and_output_layout",
+        "feature-development",
+        "core",
+        "decorators"
+      ]
+    },
+    {
+      "task_slug": "click-option-requires-dependencies",
+      "commit_sha": "novel-8.5.1-click-option-requires-dependencies",
+      "base_commit_sha": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "base_tag": "8.5.1",
+      "commit_date": "2026-11-05",
+      "commit_summary": "Add declarative option dependencies via `Option(requires_options=...)`",
+      "commit_body": "Allow Click options to declare required sibling parameters that must be supplied whenever the option is passed on the command line.",
+      "archetype": "option_and_param_rules",
+      "upstream_absent_verified": true,
+      "upstream_probe_symbols": [
+        "requires_options"
+      ],
+      "src_files": [
+        "src/click/core.py",
+        "src/click/types.py"
+      ],
+      "test_files": [
+        "tests/test_basic.py",
+        "tests/test_options.py",
+        "tests/test_info_dict.py"
+      ],
+      "lines_added": 49,
+      "lines_removed": 0,
+      "modified_symbols": [
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Command",
+          "kind": "class",
+          "is_private": false,
+          "lineno": 960,
+          "end_lineno": 1686,
+          "signature": "class Command",
+          "cyclomatic_complexity": 114,
+          "docstring": "Commands are the basic building block of command line interfaces in\nClick.  A basic command handles command line parsing and might dispatch\nmore parsing to commands nested below it.\n\n:param name: the name of the command to use unless a group overrides it.\n:param context_settings: an optional dictionary with defaults that are\n                         passed to the context object.\n:param callback: the callback to invoke.  This is optional.\n:param params: the parameters to register with this command.  This can\n               be either :class:`Option` or :class:`Argument` objects.\n:param help: the help string to use for this command.\n:param epilog: like the help string but it's printed at the end of the\n               help page after everything else.\n:param short_help: the short help to use for this command.  This is\n                   shown on the command listing of the parent command.\n:param add_help_option: by default each command registers a ``--help``\n                        option.  This can be disabled by this parameter.\n:param no_args_is_help: this controls what happens if no arguments are\n                        provided.  This option is disabled by default.\n                        If enabled this will add ``--help`` as argument\n                        if no arguments are passed\n:param hidden: hide this command from help outputs.\n:param deprecated: If ``True`` or non-empty string, issues a message\n                    indicating that the command is deprecated and highlights\n                    its deprecation in --help. The message can be customized\n                    by using a string as the value.\n\n.. versionchanged:: 8.2\n    This is the base class for all commands, not ``BaseCommand``.\n    ``deprecated`` can be set to a string as well to customize the\n    deprecation message.\n\n.. versionchanged:: 8.1\n    ``help``, ``epilog``, and ``short_help`` are stored unprocessed,\n    all formatting is done when outputting help text, not at init,\n    and is done even if not using the ``@command`` decorator.\n\n.. versionchanged:: 8.0\n    Added a ``repr`` showing the command name.\n\n.. versionchanged:: 7.1\n    Added the ``no_args_is_help`` parameter.\n\n.. versionchanged:: 2.0\n    Added the ``context_settings`` parameter.",
+          "calls": []
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Command.parse_args",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 1367,
+          "end_lineno": 1431,
+          "signature": "def parse_args(self, ctx: Context, args: list[str]) -> list[str]",
+          "cyclomatic_complexity": 26,
+          "docstring": null,
+          "calls": [
+            "NoArgsIsHelpError",
+            "UsageError",
+            "append",
+            "fail",
+            "format",
+            "get",
+            "get_parameter_source",
+            "get_params",
+            "handle_parse_result",
+            "isinstance",
+            "items",
+            "iter_params_for_processing",
+            "join",
+            "len",
+            "make_parser",
+            "map",
+            "ngettext",
+            "parse_args",
+            "update"
+          ]
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Option",
+          "kind": "class",
+          "is_private": false,
+          "lineno": 2924,
+          "end_lineno": 3743,
+          "signature": "class Option",
+          "cyclomatic_complexity": 165,
+          "docstring": "Options are usually optional values on the command line and\nhave some extra features that arguments don't have.\n\nAll other parameters are passed onwards to the parameter constructor.\n\n:param show_default: Show the default value for this option in its\n    help text. Values are not shown by default, unless\n    :attr:`Context.show_default` is ``True``. If this value is a\n    string, it shows that string in parentheses instead of the\n    actual value. This is particularly useful for dynamic options.\n    For single option boolean flags, the default remains hidden if\n    its value is ``False``.\n:param show_envvar: Controls if an environment variable should be\n    shown on the help page and error messages.\n    Normally, environment variables are not shown.\n:param prompt: If set to ``True`` or a non empty string then the\n    user will be prompted for input. If set to ``True`` the prompt\n    will be the option name capitalized. A deprecated option cannot be\n    prompted.\n:param confirmation_prompt: Prompt a second time to confirm the\n    value if it was prompted for. Can be set to a string instead of\n    ``True`` to customize the message.\n:param prompt_required: If set to ``False``, the user will be\n    prompted for input only when the option was specified as a flag\n    without a value.\n:param hide_input: If this is ``True`` then the input on the prompt\n    will be hidden from the user. This is useful for password input.\n:param is_flag: forces this option to act as a flag.  The default is\n                auto detection.\n:param flag_value: which value should be used for this flag if it's\n                   enabled.  This is set to a boolean automatically if\n                   the option string contains a slash to mark two options.\n:param multiple: if this is set to `True` then the argument is accepted\n                 multiple times and recorded.  This is similar to ``nargs``\n                 in how it works but supports arbitrary number of\n                 arguments.\n:param count: this flag makes an option increment an integer.\n:param allow_from_autoenv: if this is enabled then the value of this\n                           parameter will be pulled from an environment\n                           variable in case a prefix is defined on the\n                           context.\n:param help: the help string.\n:param hidden: hide this option from help outputs.\n:param attrs: Other command arguments described in :class:`Parameter`.\n\n.. versionchanged:: 8.4.0\n    Non-basic ``flag_value`` types (not ``str``, ``int``, ``float``, or\n    ``bool``) are passed through unchanged instead of being stringified.\n    Previously, ``type=click.UNPROCESSED`` was required to preserve them.\n\n.. versionchanged:: 8.2\n    ``envvar`` used with ``flag_value`` will always use the ``flag_value``,\n    previously it would use the value of the environment variable.\n\n.. versionchanged:: 8.1\n    Help text indentation is cleaned here instead of only in the\n    ``@option`` decorator.\n\n.. versionchanged:: 8.1\n    The ``show_default`` parameter overrides\n    ``Context.show_default``.\n\n.. versionchanged:: 8.1\n    The default of a single option boolean flag is not shown if the\n    default value is ``False``.\n\n.. versionchanged:: 8.0.1\n    ``type`` is detected from ``flag_value`` if given, for basic Python\n    types (``str``, ``int``, ``float``, ``bool``).",
+          "calls": []
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Option.__init__",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 3016,
+          "end_lineno": 3097,
+          "signature": "def __init__(self, param_decls: cabc.Sequence[str] | None=None, show_default: bool | str | None=None, prompt: bool | str=False, confirmation_prompt: bool | str=False, prompt_required: bool=True, hide_input: bool=False, is_flag: bool | None=None, flag_value: t.Any=UNSET, multiple: bool=False, count: bool=False, allow_from_autoenv: bool=True, type: types.ParamType[t.Any] | t.Any | None=None, help: str | None=None, hidden: bool=False, show_choices: bool=True, show_envvar: bool=False, deprecated: bool | str=False, requires_options: cabc.Sequence[str]=(), **attrs: t.Any) -> None",
+          "cyclomatic_complexity": 7,
+          "docstring": null,
+          "calls": [
+            "TypeError",
+            "__init__",
+            "_infer_flag_kind",
+            "_pick_type",
+            "_validate",
+            "capitalize",
+            "isinstance",
+            "replace",
+            "super",
+            "tuple"
+          ]
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Option.to_info_dict",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 3239,
+          "end_lineno": 3261,
+          "signature": "def to_info_dict(self) -> dict[str, t.Any]",
+          "cyclomatic_complexity": 2,
+          "docstring": ".. versionchanged:: 8.5.0\n    ``default`` and ``flag_value`` reflect the auto-derived values (``False``\n    for unset boolean-flag defaults, ``True`` for unset boolean-flag activation\n    values, etc.) when no explicit value was passed, matching what the function\n    would receive at call time.\n\n.. versionchanged:: 8.3.0\n    Returns ``None`` for the :attr:`flag_value` if it was not set.",
+          "calls": [
+            "_hide_unset",
+            "_resolve_lazy_default",
+            "list",
+            "super",
+            "to_info_dict",
+            "update"
+          ]
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Option.get_help_record",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 3439,
+          "end_lineno": 3466,
+          "signature": "def get_help_record(self, ctx: Context) -> tuple[str, str] | None",
+          "cyclomatic_complexity": 10,
+          "docstring": null,
+          "calls": [
+            "_",
+            "append",
+            "format",
+            "get_help_extra",
+            "get_help_spec",
+            "join"
+          ]
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Option.get_help_extra",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 3468,
+          "end_lineno": 3552,
+          "signature": "def get_help_extra(self, ctx: Context) -> types.OptionHelpExtra",
+          "cyclomatic_complexity": 36,
+          "docstring": null,
+          "calls": [
+            "_",
+            "_describe_range",
+            "_split_opt",
+            "get_default",
+            "isfunction",
+            "isinstance",
+            "join",
+            "str",
+            "tuple",
+            "upper"
+          ]
+        },
+        {
+          "file_path": "src/click/types.py",
+          "qualified_name": "OptionHelpExtra",
+          "kind": "class",
+          "is_private": false,
+          "lineno": 1433,
+          "end_lineno": 1438,
+          "signature": "class OptionHelpExtra",
+          "cyclomatic_complexity": 1,
+          "docstring": null,
+          "calls": []
+        }
+      ],
+      "public_symbols": [
+        "Command",
+        "Command.parse_args",
+        "Option",
+        "Option.__init__",
+        "Option.get_help_extra",
+        "Option.get_help_record",
+        "Option.to_info_dict",
+        "OptionHelpExtra"
+      ],
+      "private_symbols": [],
+      "call_graph_edges": [
+        {
+          "caller": "src/click/core.py::Command.parse_args",
+          "callee": "src/click/exceptions.py::NoArgsIsHelpError",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Command.parse_args",
+          "callee": "src/click/exceptions.py::UsageError",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Command.parse_args",
+          "callee": "src/click/core.py::Context.fail",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.parse_args",
+          "callee": "src/click/types.py::ParamType.fail",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Command.parse_args",
+          "callee": "src/click/core.py::Context.get_parameter_source",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.parse_args",
+          "callee": "src/click/core.py::Command.get_params",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.parse_args",
+          "callee": "src/click/core.py::Parameter.handle_parse_result",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.parse_args",
+          "callee": "src/click/core.py::iter_params_for_processing",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.parse_args",
+          "callee": "src/click/core.py::Command.make_parser",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.parse_args",
+          "callee": "src/click/core.py::Group.parse_args",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.parse_args",
+          "callee": "src/click/parser.py::_OptionParser.parse_args",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Command.parse_args",
+          "callee": "src/click/_termui_impl.py::ProgressBar.update",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/_compat.py::_NonClosingTextIOWrapper.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/_compat.py::_FixupStream.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/_compat.py::_AtomicFile.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/_termui_impl.py::ProgressBar.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/_termui_impl.py::_PagerWriter.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/_termui_impl.py::Editor.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/_winconsole.py::_WindowsConsoleRawIOBase.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/_winconsole.py::ConsoleStream.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/core.py::Context.__init__",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/core.py::Command.__init__",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/core.py::Group.__init__",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/core.py::CommandCollection.__init__",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/core.py::Parameter.__init__",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/core.py::Argument.__init__",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/exceptions.py::ClickException.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/exceptions.py::UsageError.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/exceptions.py::BadParameter.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/exceptions.py::MissingParameter.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/exceptions.py::NoSuchOption.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/exceptions.py::NoSuchCommand.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/exceptions.py::BadOptionUsage.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/exceptions.py::NoArgsIsHelpError.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/exceptions.py::FileError.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/exceptions.py::Exit.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/formatting.py::HelpFormatter.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/parser.py::_Option.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/parser.py::_Argument.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Option.__init__",
+          "callee": "src/click/parser.py::_ParsingState.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        }
+      ],
+      "added_test_functions": [
+        "/tests/test_outputs.py::test_requires_options_fails_when_dependency_missing",
+        "/tests/test_outputs.py::test_requires_options_passes_when_dependency_supplied_via_cli_or_env",
+        "/tests/test_outputs.py::test_requires_options_inactive_when_parent_option_not_passed",
+        "/tests/test_outputs.py::test_requires_options_multiple_dependencies_and_string_shorthand",
+        "/tests/test_outputs.py::test_requires_options_help_annotation_and_info_dict"
+      ],
+      "modified_test_functions": [],
+      "fail_to_pass_tests": [
+        "/tests/test_outputs.py::test_requires_options_fails_when_dependency_missing",
+        "/tests/test_outputs.py::test_requires_options_passes_when_dependency_supplied_via_cli_or_env",
+        "/tests/test_outputs.py::test_requires_options_inactive_when_parent_option_not_passed",
+        "/tests/test_outputs.py::test_requires_options_multiple_dependencies_and_string_shorthand",
+        "/tests/test_outputs.py::test_requires_options_help_annotation_and_info_dict"
+      ],
+      "pass_to_pass_tests": [
+        "/app/tests/test_basic.py::test_basic_functionality",
+        "/app/tests/test_basic.py::test_param_named_help",
+        "/app/tests/test_basic.py::test_param_squatting_help_option_name",
+        "/app/tests/test_basic.py::test_option_reusing_help_flag",
+        "/app/tests/test_basic.py::test_repr",
+        "/app/tests/test_options.py::test_prefixes",
+        "/app/tests/test_options.py::test_invalid_option",
+        "/app/tests/test_options.py::test_deprecated_usage",
+        "/app/tests/test_options.py::test_deprecated_empty_help_no_leading_space",
+        "/app/tests/test_options.py::test_help_spec",
+        "/app/tests/test_info_dict.py::test_parameter",
+        "/app/tests/test_info_dict.py::test_command",
+        "/app/tests/test_info_dict.py::test_context",
+        "/app/tests/test_info_dict.py::test_paramtype_no_name",
+        "/app/tests/test_info_dict.py::test_param_to_info_dict_help"
+      ],
+      "behavioral_requirements": [
+        "Accept `requires_options: cabc.Sequence[str] = ()` on `click.Option.__init__` (normalizing a bare `str` or sequence into a `tuple[str, ...]` stored on `self.requires_options`).",
+        "During `Command.parse_args` (when `ctx.resilient_parsing` is False), if an option with `requires_options` was passed on the command line (`ParameterSource.COMMANDLINE`), verify each named dependency parameter was supplied via `COMMANDLINE`, `ENVIRONMENT`, or a truthy resolved value.",
+        "Raise `click.UsageError` (exit code 2) formatted as `\"Option '<opt>' requires '<dep1>', '<dep2>' to also be provided.\"` using each missing dependency's primary CLI flag (or parameter name if none).",
+        "Do not raise when the dependent option itself was not explicitly passed on the command line.",
+        "Show `[requires: <dep1>, <dep2>]` in `--help` via `Option.get_help_extra` (`OptionHelpExtra` key `requires_options`) and `Option.get_help_record`.",
+        "Include `\"requires_options\": list(self.requires_options)` in `Option.to_info_dict()` only when non-empty."
+      ],
+      "public_api_notes": [
+        "click.core.Option.__init__(..., requires_options: cabc.Sequence[str] = (), **attrs)",
+        "click.core.Option.to_info_dict(self) -> dict[str, t.Any]",
+        "click.core.Option.get_help_extra(self, ctx: Context) -> types.OptionHelpExtra",
+        "click.core.Command.parse_args(self, ctx: Context, args: list[str]) -> list[str]"
+      ],
+      "cyclomatic_complexity_before": 61,
+      "cyclomatic_complexity_after": 81,
+      "cyclomatic_complexity_delta": 20,
+      "cross_file_coupling_score": 20.75,
+      "ast_complexity_score": 46.9,
+      "difficulty": "hard",
+      "category": "feature-development",
+      "tags": [
+        "python",
+        "cli",
+        "pallets-click",
+        "option_and_param_rules",
+        "feature-development",
+        "core",
+        "types"
+      ]
+    },
+    {
+      "task_slug": "click-group-default-command",
+      "commit_sha": "novel-8.5.1-click-group-default-command",
+      "base_commit_sha": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "base_tag": "8.5.1",
+      "commit_date": "2026-11-05",
+      "commit_summary": "Add default subcommand fallback via `Group(default_command=...)`",
+      "commit_body": "Allow a Click Group to dispatch automatically to a designated default subcommand when invoked without a matching subcommand name.",
+      "archetype": "parser_and_group_rules",
+      "upstream_absent_verified": true,
+      "upstream_probe_symbols": [
+        "default_command"
+      ],
+      "src_files": [
+        "src/click/core.py"
+      ],
+      "test_files": [
+        "tests/test_commands.py",
+        "tests/test_basic.py",
+        "tests/test_info_dict.py"
+      ],
+      "lines_added": 14,
+      "lines_removed": 3,
+      "modified_symbols": [
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Group",
+          "kind": "class",
+          "is_private": false,
+          "lineno": 1671,
+          "end_lineno": 2142,
+          "signature": "class Group",
+          "cyclomatic_complexity": 77,
+          "docstring": "A group is a command that nests other commands (or more groups).\n\n:param name: The name of the group command.\n:param commands: Map names to :class:`Command` objects. Can be a list, which\n    will use :attr:`Command.name` as the keys.\n:param invoke_without_command: Invoke the group's callback even if a\n    subcommand is not given.\n:param no_args_is_help: If no arguments are given, show the group's help and\n    exit. Defaults to the opposite of ``invoke_without_command``.\n:param subcommand_metavar: How to represent the subcommand argument in help.\n    The default will represent whether ``chain`` is set or not.\n:param chain: Allow passing more than one subcommand argument. After parsing\n    a command's arguments, if any arguments remain another command will be\n    matched, and so on.\n:param result_callback: A function to call after the group's and\n    subcommand's callbacks. The value returned by the subcommand is passed.\n    If ``chain`` is enabled, the value will be a list of values returned by\n    all the commands. If ``invoke_without_command`` is enabled, the value\n    will be the value returned by the group's callback, or an empty list if\n    ``chain`` is enabled.\n:param kwargs: Other arguments passed to :class:`Command`.\n\n.. versionchanged:: 8.0\n    The ``commands`` argument can be a list of command objects.\n\n.. versionchanged:: 8.2\n    Merged with and replaces the ``MultiCommand`` base class.",
+          "calls": []
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Group.__init__",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 1730,
+          "end_lineno": 1785,
+          "signature": "def __init__(self, name: str | None=None, commands: cabc.MutableMapping[str, Command] | cabc.Sequence[Command] | None=None, invoke_without_command: bool=False, no_args_is_help: bool | None=None, subcommand_metavar: str | None=None, chain: bool=False, result_callback: t.Callable[..., t.Any] | None=None, default_command: str | None=None, **kwargs: t.Any) -> None",
+          "cyclomatic_complexity": 15,
+          "docstring": null,
+          "calls": [
+            "RuntimeError",
+            "__init__",
+            "isinstance",
+            "super"
+          ]
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Group.to_info_dict",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 1787,
+          "end_lineno": 1805,
+          "signature": "def to_info_dict(self, ctx: Context) -> dict[str, t.Any]",
+          "cyclomatic_complexity": 5,
+          "docstring": null,
+          "calls": [
+            "_make_sub_context",
+            "get_command",
+            "list_commands",
+            "scope",
+            "super",
+            "to_info_dict",
+            "update"
+          ]
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Group.invoke",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 2024,
+          "end_lineno": 2093,
+          "signature": "def invoke(self, ctx: Context) -> t.Any",
+          "cyclomatic_complexity": 17,
+          "docstring": null,
+          "calls": [
+            "_",
+            "_process_result",
+            "append",
+            "fail",
+            "invoke",
+            "make_context",
+            "resolve_command",
+            "super"
+          ]
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Group.resolve_command",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 2095,
+          "end_lineno": 2123,
+          "signature": "def resolve_command(self, ctx: Context, args: list[str]) -> tuple[str | None, Command | None, list[str]]",
+          "cyclomatic_complexity": 10,
+          "docstring": null,
+          "calls": [
+            "NoSuchCommand",
+            "_split_opt",
+            "get_command",
+            "make_str",
+            "parse_args",
+            "token_normalize_func"
+          ]
+        }
+      ],
+      "public_symbols": [
+        "Group",
+        "Group.__init__",
+        "Group.invoke",
+        "Group.resolve_command",
+        "Group.to_info_dict"
+      ],
+      "private_symbols": [],
+      "call_graph_edges": [
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/_compat.py::_NonClosingTextIOWrapper.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/_compat.py::_FixupStream.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/_compat.py::_AtomicFile.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/_termui_impl.py::ProgressBar.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/_termui_impl.py::_PagerWriter.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/_termui_impl.py::Editor.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/_winconsole.py::_WindowsConsoleRawIOBase.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/_winconsole.py::ConsoleStream.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/core.py::Context.__init__",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/core.py::Command.__init__",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/core.py::CommandCollection.__init__",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/core.py::Parameter.__init__",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/core.py::Option.__init__",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/core.py::Argument.__init__",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/exceptions.py::ClickException.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/exceptions.py::UsageError.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/exceptions.py::BadParameter.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/exceptions.py::MissingParameter.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/exceptions.py::NoSuchOption.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/exceptions.py::NoSuchCommand.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/exceptions.py::BadOptionUsage.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/exceptions.py::NoArgsIsHelpError.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/exceptions.py::FileError.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/exceptions.py::Exit.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/formatting.py::HelpFormatter.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/parser.py::_Option.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/parser.py::_Argument.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/parser.py::_ParsingState.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/parser.py::_OptionParser.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/shell_completion.py::CompletionItem.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/shell_completion.py::ShellComplete.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/testing.py::EchoingStdin.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/testing.py::_FDCapture.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/testing.py::BytesIOCopy.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/testing.py::StreamMixer.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/testing.py::_NamedTextIOWrapper.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/testing.py::Result.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/testing.py::CliRunner.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/types.py::FuncParamType.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Group.__init__",
+          "callee": "src/click/types.py::Choice.__init__",
+          "direction": "outgoing",
+          "cross_file": true
+        }
+      ],
+      "added_test_functions": [
+        "/tests/test_outputs.py::test_default_command_runs_when_no_subcommand_given",
+        "/tests/test_outputs.py::test_default_command_forwards_unmatched_positional_args",
+        "/tests/test_outputs.py::test_default_command_preserves_group_help",
+        "/tests/test_outputs.py::test_invalid_default_command_raises_no_such_command",
+        "/tests/test_outputs.py::test_default_command_in_to_info_dict"
+      ],
+      "modified_test_functions": [],
+      "fail_to_pass_tests": [
+        "/tests/test_outputs.py::test_default_command_runs_when_no_subcommand_given",
+        "/tests/test_outputs.py::test_default_command_forwards_unmatched_positional_args",
+        "/tests/test_outputs.py::test_default_command_preserves_group_help",
+        "/tests/test_outputs.py::test_invalid_default_command_raises_no_such_command",
+        "/tests/test_outputs.py::test_default_command_in_to_info_dict"
+      ],
+      "pass_to_pass_tests": [
+        "/app/tests/test_commands.py::test_other_command_invoke",
+        "/app/tests/test_commands.py::test_other_command_forward",
+        "/app/tests/test_commands.py::test_forwarded_params_consistency",
+        "/app/tests/test_commands.py::test_auto_shorthelp",
+        "/app/tests/test_commands.py::test_command_no_args_is_help",
+        "/app/tests/test_basic.py::test_basic_functionality",
+        "/app/tests/test_basic.py::test_param_named_help",
+        "/app/tests/test_basic.py::test_param_squatting_help_option_name",
+        "/app/tests/test_basic.py::test_option_reusing_help_flag",
+        "/app/tests/test_basic.py::test_repr",
+        "/app/tests/test_info_dict.py::test_parameter",
+        "/app/tests/test_info_dict.py::test_command",
+        "/app/tests/test_info_dict.py::test_context",
+        "/app/tests/test_info_dict.py::test_paramtype_no_name",
+        "/app/tests/test_info_dict.py::test_param_to_info_dict_help"
+      ],
+      "behavioral_requirements": [
+        "Accept `default_command: str | None = None` on `click.Group.__init__` (usable via `@click.group(default_command='run')`) and store it on `self.default_command`.",
+        "When `no_args_is_help` is not explicitly specified and `default_command` is set, default `no_args_is_help` to `False` so invoking the group with no arguments dispatches to `default_command` instead of printing help.",
+        "In `Group.invoke`, when no subcommand args were parsed (`not ctx._protected_args`) and `self.default_command` is set, dispatch to `self.default_command`.",
+        "In `Group.resolve_command`, when the first token does not match any registered subcommand and `self.default_command` resolves to a valid registered command, return `(self.default_command, default_cmd, args)` so all tokens are forwarded to the default subcommand.",
+        "Keep explicit subcommand dispatch and `--help` on the group working normally; if `self.default_command` names a nonexistent subcommand, raise `NoSuchCommand` (exit code 2).",
+        "Include `\"default_command\": self.default_command` in `Group.to_info_dict(ctx)` only when `self.default_command is not None`."
+      ],
+      "public_api_notes": [
+        "click.core.Group.__init__(..., default_command: str | None = None, **kwargs)",
+        "click.core.Group.to_info_dict(self, ctx: Context) -> dict[str, t.Any]",
+        "click.core.Group.invoke(self, ctx: Context) -> t.Any",
+        "click.core.Group.resolve_command(self, ctx: Context, args: list[str]) -> tuple[str | None, Command | None, list[str]]"
+      ],
+      "cyclomatic_complexity_before": 41,
+      "cyclomatic_complexity_after": 47,
+      "cyclomatic_complexity_delta": 6,
+      "cross_file_coupling_score": 17.25,
+      "ast_complexity_score": 34.1,
+      "difficulty": "easy",
+      "category": "feature-development",
+      "tags": [
+        "python",
+        "cli",
+        "pallets-click",
+        "parser_and_group_rules",
+        "feature-development",
+        "core"
+      ]
+    },
+    {
+      "task_slug": "click-deprecated-replacement-guidance",
+      "commit_sha": "novel-8.5.1-click-deprecated-replacement-guidance",
+      "base_commit_sha": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "base_tag": "8.5.1",
+      "commit_date": "2026-11-05",
+      "commit_summary": "Add structured `replacement` guidance for deprecated commands and parameters",
+      "commit_body": "Extend Click's deprecation UX on Command and Parameter with a `replacement` parameter that appends migration guidance to warnings, help pages, and info dicts.",
+      "archetype": "validation_and_type_ux",
+      "upstream_absent_verified": true,
+      "upstream_probe_symbols": [
+        "self.replacement"
+      ],
+      "src_files": [
+        "src/click/core.py"
+      ],
+      "test_files": [
+        "tests/test_options.py",
+        "tests/test_commands.py",
+        "tests/test_info_dict.py"
+      ],
+      "lines_added": 29,
+      "lines_removed": 9,
+      "modified_symbols": [
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "_format_deprecated_label",
+          "kind": "function",
+          "is_private": true,
+          "lineno": 107,
+          "end_lineno": 119,
+          "signature": "def _format_deprecated_label(deprecated: bool | str, replacement: str | None=None) -> str",
+          "cyclomatic_complexity": 4,
+          "docstring": "Return the parenthesized deprecation label shown in help text.",
+          "calls": [
+            "_",
+            "append",
+            "isinstance",
+            "join",
+            "upper"
+          ]
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "_format_deprecated_suffix",
+          "kind": "function",
+          "is_private": true,
+          "lineno": 122,
+          "end_lineno": 135,
+          "signature": "def _format_deprecated_suffix(deprecated: bool | str, replacement: str | None=None) -> str",
+          "cyclomatic_complexity": 4,
+          "docstring": "Return the trailing reason for a ``DeprecationWarning`` message,\nprefixed with a space, or an empty string when no reason was given.",
+          "calls": [
+            "append",
+            "isinstance",
+            "join"
+          ]
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Command",
+          "kind": "class",
+          "is_private": false,
+          "lineno": 974,
+          "end_lineno": 1670,
+          "signature": "class Command",
+          "cyclomatic_complexity": 99,
+          "docstring": "Commands are the basic building block of command line interfaces in\nClick.  A basic command handles command line parsing and might dispatch\nmore parsing to commands nested below it.\n\n:param name: the name of the command to use unless a group overrides it.\n:param context_settings: an optional dictionary with defaults that are\n                         passed to the context object.\n:param callback: the callback to invoke.  This is optional.\n:param params: the parameters to register with this command.  This can\n               be either :class:`Option` or :class:`Argument` objects.\n:param help: the help string to use for this command.\n:param epilog: like the help string but it's printed at the end of the\n               help page after everything else.\n:param short_help: the short help to use for this command.  This is\n                   shown on the command listing of the parent command.\n:param add_help_option: by default each command registers a ``--help``\n                        option.  This can be disabled by this parameter.\n:param no_args_is_help: this controls what happens if no arguments are\n                        provided.  This option is disabled by default.\n                        If enabled this will add ``--help`` as argument\n                        if no arguments are passed\n:param hidden: hide this command from help outputs.\n:param deprecated: If ``True`` or non-empty string, issues a message\n                    indicating that the command is deprecated and highlights\n                    its deprecation in --help. The message can be customized\n                    by using a string as the value.\n\n.. versionchanged:: 8.2\n    This is the base class for all commands, not ``BaseCommand``.\n    ``deprecated`` can be set to a string as well to customize the\n    deprecation message.\n\n.. versionchanged:: 8.1\n    ``help``, ``epilog``, and ``short_help`` are stored unprocessed,\n    all formatting is done when outputting help text, not at init,\n    and is done even if not using the ``@command`` decorator.\n\n.. versionchanged:: 8.0\n    Added a ``repr`` showing the command name.\n\n.. versionchanged:: 7.1\n    Added the ``no_args_is_help`` parameter.\n\n.. versionchanged:: 2.0\n    Added the ``context_settings`` parameter.",
+          "calls": []
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Command.__init__",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 1050,
+          "end_lineno": 1094,
+          "signature": "def __init__(self, name: str | None, context_settings: cabc.MutableMapping[str, t.Any] | None=None, callback: t.Callable[..., t.Any] | None=None, params: list[Parameter] | None=None, help: str | None=None, epilog: str | None=None, short_help: str | None=None, options_metavar: str | None='[OPTIONS]', add_help_option: bool=True, no_args_is_help: bool=False, hidden: bool=False, deprecated: bool | str=False, replacement: str | None=None) -> None",
+          "cyclomatic_complexity": 3,
+          "docstring": null,
+          "calls": []
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Command.to_info_dict",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 1096,
+          "end_lineno": 1106,
+          "signature": "def to_info_dict(self, ctx: Context) -> dict[str, t.Any]",
+          "cyclomatic_complexity": 3,
+          "docstring": null,
+          "calls": [
+            "get_params",
+            "to_info_dict"
+          ]
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Command.get_short_help_str",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 1260,
+          "end_lineno": 1274,
+          "signature": "def get_short_help_str(self, limit: int=45) -> str",
+          "cyclomatic_complexity": 4,
+          "docstring": "Gets short help for the command or makes it by shortening the\nlong help string.",
+          "calls": [
+            "_format_deprecated_label",
+            "_make_default_short_help",
+            "cleandoc",
+            "strip"
+          ]
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Command.format_help_text",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 1295,
+          "end_lineno": 1311,
+          "signature": "def format_help_text(self, ctx: Context, formatter: HelpFormatter) -> None",
+          "cyclomatic_complexity": 6,
+          "docstring": "Writes the help text to the formatter if it exists.",
+          "calls": [
+            "_format_deprecated_label",
+            "cleandoc",
+            "indentation",
+            "partition",
+            "write_paragraph",
+            "write_text"
+          ]
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Command.invoke",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 1417,
+          "end_lineno": 1431,
+          "signature": "def invoke(self, ctx: Context) -> t.Any",
+          "cyclomatic_complexity": 3,
+          "docstring": "Given a context, this invokes the attached callback (if it exists)\nin the right way.",
+          "calls": [
+            "_",
+            "_format_deprecated_suffix",
+            "echo",
+            "format",
+            "invoke",
+            "style"
+          ]
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Parameter",
+          "kind": "class",
+          "is_private": false,
+          "lineno": 2226,
+          "end_lineno": 2908,
+          "signature": "class Parameter",
+          "cyclomatic_complexity": 91,
+          "docstring": "A parameter to a command comes in two versions: they are either\n:class:`Option`\\s or :class:`Argument`\\s.  Other subclasses are currently\nnot supported by design as some of the internals for parsing are\nintentionally not finalized.\n\nSome settings are supported by both options and arguments.\n\n:param param_decls: the parameter declarations for this option or\n                    argument.  This is a list of flags or argument\n                    names.\n:param type: the type that should be used.  Either a :class:`ParamType`\n             or a Python type.  The latter is converted into the former\n             automatically if supported.\n:param required: controls if this is optional or not.\n:param default: the default value if omitted.  This can also be a callable,\n                in which case it's invoked when the default is needed\n                without any arguments.\n:param callback: A function to further process or validate the value\n    after type conversion. It is called as ``f(ctx, param, value)``\n    and must return the value. It is called for all sources,\n    including prompts.\n:param nargs: the number of arguments to match.  If not ``1`` the return\n              value is a tuple instead of single value.  The default for\n              nargs is ``1`` (except if the type is a tuple, then it's\n              the arity of the tuple). If ``nargs=-1``, all remaining\n              parameters are collected.\n:param metavar: how the value is represented in the help page.\n:param expose_value: if this is `True` then the value is passed onwards\n                     to the command callback and stored on the context,\n                     otherwise it's skipped.\n:param is_eager: eager values are processed before non eager ones.  This\n                 should not be set for arguments or it will inverse the\n                 order of processing.\n:param envvar: environment variable(s) that are used to provide a default value for\n    this parameter. This can be a string or a sequence of strings. If a sequence is\n    given, only the first non-empty environment variable is used for the parameter.\n:param shell_complete: A function that returns custom shell\n    completions. Used instead of the param's type completion if\n    given. Takes ``ctx, param, incomplete`` and must return a list\n    of :class:`~click.shell_completion.CompletionItem` or a list of\n    strings.\n:param deprecated: If ``True`` or non-empty string, issues a message\n                    indicating that the argument is deprecated and highlights\n                    its deprecation in --help. The message can be customized\n                    by using a string as the value. A deprecated parameter\n                    cannot be required, a ValueError will be raised otherwise.\n:param help: the help string. It is dedented and get a deprecated label if\n    appropriate.\n\n.. versionchanged:: 8.5.1\n    New ``help`` parameter to replace the one from :class:`Option` and\n    :class:`Argument`.\n\n.. versionchanged:: 8.2.0\n    Introduction of ``deprecated``.\n\n.. versionchanged:: 8.2\n    Adding duplicate parameter names to a :class:`~click.core.Command` will\n    result in a ``UserWarning`` being shown.\n\n.. versionchanged:: 8.2\n    Adding duplicate parameter names to a :class:`~click.core.Command` will\n    result in a ``UserWarning`` being shown.\n\n.. versionchanged:: 8.0\n    ``process_value`` validates required parameters and bounded\n    ``nargs``, and invokes the parameter callback before returning\n    the value. This allows the callback to validate prompts.\n    ``full_process_value`` is removed.\n\n.. versionchanged:: 8.0\n    ``autocompletion`` is renamed to ``shell_complete`` and has new\n    semantics described above. The old name is deprecated and will\n    be removed in 8.1, until then it will be wrapped to match the\n    new requirements.\n\n.. versionchanged:: 8.0\n    For ``multiple=True, nargs>1``, the default must be a list of\n    tuples.\n\n.. versionchanged:: 8.0\n    Setting a default is no longer required for ``nargs>1``, it will\n    default to ``None``. ``multiple=True`` or ``nargs=-1`` will\n    default to ``()``.\n\n.. versionchanged:: 7.1\n    Empty environment variables are ignored rather than taking the\n    empty string value. This makes it possible for scripts to clear\n    variables if they can't unset them.\n\n.. versionchanged:: 2.0\n    Changed signature for parameter callback to also be passed the\n    parameter. The old callback format will still work, but it will\n    raise a warning to give you a chance to migrate the code easier.",
+          "calls": []
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Parameter.__init__",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 2345,
+          "end_lineno": 2426,
+          "signature": "def __init__(self, param_decls: cabc.Sequence[str] | None=None, type: types.ParamType[t.Any] | t.Any | None=None, required: bool=False, default: t.Any | t.Callable[[], t.Any] | None=UNSET, callback: t.Callable[[Context, Parameter, t.Any], t.Any] | None=None, nargs: int | None=None, multiple: bool=False, metavar: str | None=None, expose_value: bool=True, is_eager: bool=False, envvar: str | cabc.Sequence[str] | None=None, shell_complete: t.Callable[[Context, Parameter, str], list[CompletionItem] | list[str]] | None=None, deprecated: bool | str=False, help: str | None=None, replacement: str | None=None) -> None",
+          "cyclomatic_complexity": 12,
+          "docstring": null,
+          "calls": [
+            "ValueError",
+            "_format_deprecated_label",
+            "_parse_decls",
+            "cleandoc",
+            "convert_type"
+          ]
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Parameter.to_info_dict",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 2436,
+          "end_lineno": 2461,
+          "signature": "def to_info_dict(self) -> dict[str, t.Any]",
+          "cyclomatic_complexity": 2,
+          "docstring": "Gather information that could be useful for a tool generating\nuser-facing documentation.\n\nUse :meth:`click.Context.to_info_dict` to traverse the entire\nCLI structure.\n\n.. versionchanged:: 8.3.0\n    Returns ``None`` for the :attr:`default` if it was not set.\n\n.. versionadded:: 8.0",
+          "calls": [
+            "_hide_unset",
+            "to_info_dict"
+          ]
+        },
+        {
+          "file_path": "src/click/core.py",
+          "qualified_name": "Parameter.handle_parse_result",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 2783,
+          "end_lineno": 2869,
+          "signature": "def handle_parse_result(self, ctx: Context, opts: cabc.Mapping[str, t.Any], args: list[str]) -> tuple[t.Any, list[str]]",
+          "cyclomatic_complexity": 18,
+          "docstring": "Process the value produced by the parser from user input.\n\nAlways process the value through the Parameter's :attr:`type`, wherever it\ncomes from.\n\nIf the parameter is deprecated, this method warn the user about it. But only if\nthe value has been explicitly set by the user (and as such, is not coming from\na default).\n\n:meta private:",
+          "calls": [
+            "_",
+            "_format_deprecated_suffix",
+            "augment_usage_errors",
+            "consume_value",
+            "echo",
+            "format",
+            "get",
+            "get_parameter_source",
+            "process_value",
+            "set_parameter_source",
+            "style"
+          ]
+        }
+      ],
+      "public_symbols": [
+        "Command",
+        "Command.__init__",
+        "Command.format_help_text",
+        "Command.get_short_help_str",
+        "Command.invoke",
+        "Command.to_info_dict",
+        "Parameter",
+        "Parameter.__init__",
+        "Parameter.handle_parse_result",
+        "Parameter.to_info_dict"
+      ],
+      "private_symbols": [
+        "_format_deprecated_label",
+        "_format_deprecated_suffix"
+      ],
+      "call_graph_edges": [
+        {
+          "caller": "src/click/core.py::Command.to_info_dict",
+          "callee": "src/click/core.py::Command.get_params",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.to_info_dict",
+          "callee": "src/click/core.py::Context.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.to_info_dict",
+          "callee": "src/click/core.py::Group.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.to_info_dict",
+          "callee": "src/click/core.py::Parameter.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.to_info_dict",
+          "callee": "src/click/core.py::Option.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.to_info_dict",
+          "callee": "src/click/types.py::ParamType.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Command.to_info_dict",
+          "callee": "src/click/types.py::FuncParamType.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Command.to_info_dict",
+          "callee": "src/click/types.py::Choice.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Command.to_info_dict",
+          "callee": "src/click/types.py::DateTime.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Command.to_info_dict",
+          "callee": "src/click/types.py::_NumberRangeBase.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Command.to_info_dict",
+          "callee": "src/click/types.py::File.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Command.to_info_dict",
+          "callee": "src/click/types.py::Path.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Command.to_info_dict",
+          "callee": "src/click/types.py::Tuple.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Command.get_short_help_str",
+          "callee": "src/click/core.py::_format_deprecated_label",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.get_short_help_str",
+          "callee": "src/click/utils.py::_make_default_short_help",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Command.format_help_text",
+          "callee": "src/click/core.py::_format_deprecated_label",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.format_help_text",
+          "callee": "src/click/formatting.py::HelpFormatter.indentation",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Command.format_help_text",
+          "callee": "src/click/formatting.py::HelpFormatter.write_paragraph",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Command.format_help_text",
+          "callee": "src/click/formatting.py::HelpFormatter.write_text",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Command.invoke",
+          "callee": "src/click/core.py::_format_deprecated_suffix",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.invoke",
+          "callee": "src/click/utils.py::echo",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Command.invoke",
+          "callee": "src/click/core.py::Context.invoke",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.invoke",
+          "callee": "src/click/core.py::Group.invoke",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Command.invoke",
+          "callee": "src/click/testing.py::CliRunner.invoke",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Command.invoke",
+          "callee": "src/click/termui.py::style",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Parameter.__init__",
+          "callee": "src/click/core.py::_format_deprecated_label",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Parameter.__init__",
+          "callee": "src/click/core.py::Parameter._parse_decls",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Parameter.__init__",
+          "callee": "src/click/core.py::Option._parse_decls",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Parameter.__init__",
+          "callee": "src/click/core.py::Argument._parse_decls",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Parameter.__init__",
+          "callee": "src/click/types.py::convert_type",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Parameter.to_info_dict",
+          "callee": "src/click/core.py::Parameter._hide_unset",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Parameter.to_info_dict",
+          "callee": "src/click/core.py::Context.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Parameter.to_info_dict",
+          "callee": "src/click/core.py::Command.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Parameter.to_info_dict",
+          "callee": "src/click/core.py::Group.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Parameter.to_info_dict",
+          "callee": "src/click/core.py::Option.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": false
+        },
+        {
+          "caller": "src/click/core.py::Parameter.to_info_dict",
+          "callee": "src/click/types.py::ParamType.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Parameter.to_info_dict",
+          "callee": "src/click/types.py::FuncParamType.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Parameter.to_info_dict",
+          "callee": "src/click/types.py::Choice.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Parameter.to_info_dict",
+          "callee": "src/click/types.py::DateTime.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        },
+        {
+          "caller": "src/click/core.py::Parameter.to_info_dict",
+          "callee": "src/click/types.py::_NumberRangeBase.to_info_dict",
+          "direction": "outgoing",
+          "cross_file": true
+        }
+      ],
+      "added_test_functions": [
+        "/tests/test_outputs.py::test_deprecated_command_replacement_warning_and_help",
+        "/tests/test_outputs.py::test_deprecated_option_replacement_with_custom_reason",
+        "/tests/test_outputs.py::test_deprecated_without_replacement_preserves_existing_format",
+        "/tests/test_outputs.py::test_replacement_exposed_in_to_info_dict"
+      ],
+      "modified_test_functions": [],
+      "fail_to_pass_tests": [
+        "/tests/test_outputs.py::test_deprecated_command_replacement_warning_and_help",
+        "/tests/test_outputs.py::test_deprecated_option_replacement_with_custom_reason",
+        "/tests/test_outputs.py::test_deprecated_without_replacement_preserves_existing_format",
+        "/tests/test_outputs.py::test_replacement_exposed_in_to_info_dict"
+      ],
+      "pass_to_pass_tests": [
+        "/app/tests/test_options.py::test_prefixes",
+        "/app/tests/test_options.py::test_invalid_option",
+        "/app/tests/test_options.py::test_deprecated_usage",
+        "/app/tests/test_options.py::test_deprecated_empty_help_no_leading_space",
+        "/app/tests/test_options.py::test_help_spec",
+        "/app/tests/test_commands.py::test_other_command_invoke",
+        "/app/tests/test_commands.py::test_other_command_forward",
+        "/app/tests/test_commands.py::test_forwarded_params_consistency",
+        "/app/tests/test_commands.py::test_auto_shorthelp",
+        "/app/tests/test_commands.py::test_command_no_args_is_help",
+        "/app/tests/test_info_dict.py::test_parameter",
+        "/app/tests/test_info_dict.py::test_command",
+        "/app/tests/test_info_dict.py::test_context",
+        "/app/tests/test_info_dict.py::test_paramtype_no_name",
+        "/app/tests/test_info_dict.py::test_param_to_info_dict_help"
+      ],
+      "behavioral_requirements": [
+        "Accept `replacement: str | None = None` on `click.Command.__init__` and `click.Parameter.__init__` (inherited by `Option` and `Argument`) and store it on `self.replacement`.",
+        "When `deprecated` is truthy and `replacement` is provided, format help labels as `(DEPRECATED: Use '<replacement>' instead.)` when `deprecated=True`, or `(DEPRECATED: <reason> Use '<replacement>' instead.)` when `deprecated` is a custom string.",
+        "When a deprecated command or parameter with `replacement` is invoked, append `Use '<replacement>' instead.` to the `DeprecationWarning` stderr message.",
+        "Preserve existing `(DEPRECATED)` formatting unchanged when `replacement` is None.",
+        "Expose `\"replacement\": self.replacement` in `Command.to_info_dict(ctx)` and `Parameter.to_info_dict()` only when `self.replacement is not None`."
+      ],
+      "public_api_notes": [
+        "click.core.Command.__init__(..., deprecated: bool | str = False, replacement: str | None = None)",
+        "click.core.Parameter.__init__(..., deprecated: bool | str = False, help: str | None = None, replacement: str | None = None)",
+        "click.core.Command.to_info_dict(self, ctx: Context) -> dict[str, t.Any]",
+        "click.core.Parameter.to_info_dict(self) -> dict[str, t.Any]"
+      ],
+      "cyclomatic_complexity_before": 53,
+      "cyclomatic_complexity_after": 59,
+      "cyclomatic_complexity_delta": 6,
+      "cross_file_coupling_score": 17.25,
+      "ast_complexity_score": 42.55,
+      "difficulty": "medium",
+      "category": "feature-development",
+      "tags": [
+        "python",
+        "cli",
+        "pallets-click",
+        "validation_and_type_ux",
+        "feature-development",
+        "core"
+      ]
+    },
+    {
+      "task_slug": "click-clirunner-json-result",
+      "commit_sha": "novel-8.5.1-click-clirunner-json-result",
+      "base_commit_sha": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "base_tag": "8.5.1",
+      "commit_date": "2026-11-05",
+      "commit_summary": "Add `Result.json()` and `Result.output_lines` helpers to `click.testing.Result`",
+      "commit_body": "Extend Click's CliRunner Result object with structured JSON parsing (with clear error diagnostics) and line-split output inspection.",
+      "archetype": "formatting_and_output_layout",
+      "upstream_absent_verified": true,
+      "upstream_probe_symbols": [
+        "def output_lines",
+        "def json("
+      ],
+      "src_files": [
+        "src/click/testing.py"
+      ],
+      "test_files": [
+        "tests/test_testing.py",
+        "tests/test_basic.py"
+      ],
+      "lines_added": 25,
+      "lines_removed": 0,
+      "modified_symbols": [
+        {
+          "file_path": "src/click/testing.py",
+          "qualified_name": "Result",
+          "kind": "class",
+          "is_private": false,
+          "lineno": 231,
+          "end_lineno": 339,
+          "signature": "class Result",
+          "cyclomatic_complexity": 5,
+          "docstring": "Holds the captured result of an invoked CLI script.\n\n:param runner: The runner that created the result\n:param stdout_bytes: The standard output as bytes.\n:param stderr_bytes: The standard error as bytes.\n:param output_bytes: A mix of ``stdout_bytes`` and ``stderr_bytes``, as the\n    user would see  it in its terminal.\n:param return_value: The value returned from the invoked command.\n:param exit_code: The exit code as integer.\n:param exception: The exception that happened if one did.\n:param exc_info: Exception information (exception type, exception instance,\n    traceback type).\n\n.. versionchanged:: 8.2\n    ``stderr_bytes`` no longer optional, ``output_bytes`` introduced and\n    ``mix_stderr`` has been removed.\n\n.. versionadded:: 8.0\n    Added ``return_value``.",
+          "calls": []
+        },
+        {
+          "file_path": "src/click/testing.py",
+          "qualified_name": "Result.output_lines",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 313,
+          "end_lineno": 315,
+          "signature": "def output_lines(self) -> list[str]",
+          "cyclomatic_complexity": 1,
+          "docstring": "Return ``self.output`` split into individual lines without line endings.",
+          "calls": [
+            "splitlines"
+          ]
+        },
+        {
+          "file_path": "src/click/testing.py",
+          "qualified_name": "Result.json",
+          "kind": "method",
+          "is_private": false,
+          "lineno": 317,
+          "end_lineno": 335,
+          "signature": "def json(self, **kwargs: t.Any) -> t.Any",
+          "cyclomatic_complexity": 4,
+          "docstring": "Parse ``self.stdout`` (or ``self.output`` if stdout is empty) as JSON.\n\nRaises :exc:`ValueError` with exit code and output context if decoding fails.",
+          "calls": [
+            "ValueError",
+            "loads",
+            "strip"
+          ]
+        }
+      ],
+      "public_symbols": [
+        "Result",
+        "Result.json",
+        "Result.output_lines"
+      ],
+      "private_symbols": [],
+      "call_graph_edges": [
+        {
+          "caller": "src/click/testing.py::CliRunner.invoke",
+          "callee": "src/click/testing.py::Result",
+          "direction": "incoming",
+          "cross_file": false
+        }
+      ],
+      "added_test_functions": [
+        "/tests/test_outputs.py::test_result_json_parses_stdout_ignoring_stderr_noise",
+        "/tests/test_outputs.py::test_result_json_forwards_json_loads_kwargs",
+        "/tests/test_outputs.py::test_result_json_raises_descriptive_value_error_on_empty_or_invalid",
+        "/tests/test_outputs.py::test_result_output_lines_splits_cleanly"
+      ],
+      "modified_test_functions": [],
+      "fail_to_pass_tests": [
+        "/tests/test_outputs.py::test_result_json_parses_stdout_ignoring_stderr_noise",
+        "/tests/test_outputs.py::test_result_json_forwards_json_loads_kwargs",
+        "/tests/test_outputs.py::test_result_json_raises_descriptive_value_error_on_empty_or_invalid",
+        "/tests/test_outputs.py::test_result_output_lines_splits_cleanly"
+      ],
+      "pass_to_pass_tests": [
+        "/app/tests/test_testing.py::test_runner",
+        "/app/tests/test_testing.py::test_runner_with_stream",
+        "/app/tests/test_testing.py::test_catch_exceptions",
+        "/app/tests/test_testing.py::test_catch_exceptions_cli_runner",
+        "/app/tests/test_testing.py::test_with_color",
+        "/app/tests/test_basic.py::test_basic_functionality",
+        "/app/tests/test_basic.py::test_param_named_help",
+        "/app/tests/test_basic.py::test_param_squatting_help_option_name",
+        "/app/tests/test_basic.py::test_option_reusing_help_flag",
+        "/app/tests/test_basic.py::test_repr"
+      ],
+      "behavioral_requirements": [
+        "Add an `output_lines` property on `click.testing.Result` returning `self.output.splitlines()`.",
+        "Add `Result.json(self, **kwargs: t.Any) -> t.Any` that parses `self.stdout` (falling back to `self.output` if `self.stdout` is blank) using `json.loads(raw, **kwargs)`.",
+        "Ignore stderr noise when valid JSON is written to stdout.",
+        "Raise `ValueError` containing `\"empty CLI output\"` and `exit_code` when output is blank, and `ValueError` containing `\"Invalid JSON in CLI output\"` and `exit_code` when decoding fails."
+      ],
+      "public_api_notes": [
+        "click.testing.Result.output_lines -> list[str]",
+        "click.testing.Result.json(self, **kwargs: t.Any) -> t.Any"
+      ],
+      "cyclomatic_complexity_before": 0,
+      "cyclomatic_complexity_after": 5,
+      "cyclomatic_complexity_delta": 5,
+      "cross_file_coupling_score": 0.25,
+      "ast_complexity_score": 21.8,
+      "difficulty": "easy",
+      "category": "feature-development",
+      "tags": [
+        "python",
+        "cli",
+        "pallets-click",
+        "formatting_and_output_layout",
+        "feature-development",
+        "testing"
+      ]
+    }
+  ]
+}

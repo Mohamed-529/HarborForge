@@ -1,0 +1,487 @@
+{
+  "task_slug": "click-help-format-json",
+  "archetype": "formatting_and_output_layout",
+  "difficulty": "hard",
+  "base_tag": "8.5.1",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream_absent_verified": true,
+  "cyclomatic_complexity_before": 48,
+  "cyclomatic_complexity_after": 62,
+  "cyclomatic_complexity_delta": 14,
+  "cross_file_coupling_score": 20.0,
+  "nodes": [
+    {
+      "id": "src/click/core.py::Context",
+      "label": "Context",
+      "file": "src/click/core.py",
+      "kind": "class",
+      "is_private": false,
+      "cyclomatic_complexity": 59,
+      "modified": true
+    },
+    {
+      "id": "src/click/core.py::Context.__init__",
+      "label": "Context.__init__",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 30,
+      "modified": true
+    },
+    {
+      "id": "src/click/core.py::Command",
+      "label": "Command",
+      "file": "src/click/core.py",
+      "kind": "class",
+      "is_private": false,
+      "cyclomatic_complexity": 104,
+      "modified": true
+    },
+    {
+      "id": "src/click/core.py::Command.__init__",
+      "label": "Command.__init__",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 3,
+      "modified": true
+    },
+    {
+      "id": "src/click/core.py::Command.get_params",
+      "label": "Command.get_params",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 18,
+      "modified": true
+    },
+    {
+      "id": "src/click/core.py::Command.get_help_json_option_names",
+      "label": "Command.get_help_json_option_names",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 3,
+      "modified": true
+    },
+    {
+      "id": "src/click/core.py::Command.get_help_json_option",
+      "label": "Command.get_help_json_option",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 4,
+      "modified": true
+    },
+    {
+      "id": "src/click/decorators.py::help_json_option",
+      "label": "help_json_option",
+      "file": "src/click/decorators.py",
+      "kind": "function",
+      "is_private": false,
+      "cyclomatic_complexity": 4,
+      "modified": true
+    },
+    {
+      "id": "src/click/core.py::Command.get_help_option",
+      "label": "Command.get_help_option",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/utils.py::echo",
+      "label": "echo",
+      "file": "src/click/utils.py",
+      "kind": "function",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/core.py::Context.exit",
+      "label": "Context.exit",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/decorators.py::option",
+      "label": "option",
+      "file": "src/click/decorators.py",
+      "kind": "function",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/core.py::Context.to_info_dict",
+      "label": "Context.to_info_dict",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/core.py::Command.to_info_dict",
+      "label": "Command.to_info_dict",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/core.py::Group.to_info_dict",
+      "label": "Group.to_info_dict",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/core.py::Parameter.to_info_dict",
+      "label": "Parameter.to_info_dict",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/core.py::Option.to_info_dict",
+      "label": "Option.to_info_dict",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/types.py::ParamType.to_info_dict",
+      "label": "ParamType.to_info_dict",
+      "file": "src/click/types.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/types.py::FuncParamType.to_info_dict",
+      "label": "FuncParamType.to_info_dict",
+      "file": "src/click/types.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/types.py::Choice.to_info_dict",
+      "label": "Choice.to_info_dict",
+      "file": "src/click/types.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/types.py::DateTime.to_info_dict",
+      "label": "DateTime.to_info_dict",
+      "file": "src/click/types.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/types.py::_NumberRangeBase.to_info_dict",
+      "label": "_NumberRangeBase.to_info_dict",
+      "file": "src/click/types.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/types.py::File.to_info_dict",
+      "label": "File.to_info_dict",
+      "file": "src/click/types.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/types.py::Path.to_info_dict",
+      "label": "Path.to_info_dict",
+      "file": "src/click/types.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/types.py::Tuple.to_info_dict",
+      "label": "Tuple.to_info_dict",
+      "file": "src/click/types.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/core.py::Context.command_path",
+      "label": "Context.command_path",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/core.py::Command.collect_usage_pieces",
+      "label": "Command.collect_usage_pieces",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/core.py::Command.make_parser",
+      "label": "Command.make_parser",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/core.py::Command.format_options",
+      "label": "Command.format_options",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/core.py::Command.format_arguments",
+      "label": "Command.format_arguments",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/core.py::Command.parse_args",
+      "label": "Command.parse_args",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/core.py::Command.shell_complete",
+      "label": "Command.shell_complete",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/shell_completion.py::_resolve_incomplete",
+      "label": "_resolve_incomplete",
+      "file": "src/click/shell_completion.py",
+      "kind": "function",
+      "is_private": true,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    }
+  ],
+  "edges": [
+    {
+      "source": "src/click/core.py::Command.get_params",
+      "target": "src/click/core.py::Command.get_help_json_option",
+      "direction": "outgoing",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/core.py::Command.get_params",
+      "target": "src/click/core.py::Command.get_help_option",
+      "direction": "outgoing",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/core.py::Command.get_help_json_option",
+      "target": "src/click/core.py::Command.get_help_json_option_names",
+      "direction": "outgoing",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/core.py::Command.get_help_json_option",
+      "target": "src/click/decorators.py::help_json_option",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/decorators.py::help_json_option",
+      "target": "src/click/utils.py::echo",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/decorators.py::help_json_option",
+      "target": "src/click/core.py::Context.exit",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/decorators.py::help_json_option",
+      "target": "src/click/decorators.py::option",
+      "direction": "outgoing",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/decorators.py::help_json_option",
+      "target": "src/click/core.py::Context.to_info_dict",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/decorators.py::help_json_option",
+      "target": "src/click/core.py::Command.to_info_dict",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/decorators.py::help_json_option",
+      "target": "src/click/core.py::Group.to_info_dict",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/decorators.py::help_json_option",
+      "target": "src/click/core.py::Parameter.to_info_dict",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/decorators.py::help_json_option",
+      "target": "src/click/core.py::Option.to_info_dict",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/decorators.py::help_json_option",
+      "target": "src/click/types.py::ParamType.to_info_dict",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/decorators.py::help_json_option",
+      "target": "src/click/types.py::FuncParamType.to_info_dict",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/decorators.py::help_json_option",
+      "target": "src/click/types.py::Choice.to_info_dict",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/decorators.py::help_json_option",
+      "target": "src/click/types.py::DateTime.to_info_dict",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/decorators.py::help_json_option",
+      "target": "src/click/types.py::_NumberRangeBase.to_info_dict",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/decorators.py::help_json_option",
+      "target": "src/click/types.py::File.to_info_dict",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/decorators.py::help_json_option",
+      "target": "src/click/types.py::Path.to_info_dict",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/decorators.py::help_json_option",
+      "target": "src/click/types.py::Tuple.to_info_dict",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/core.py::Context.command_path",
+      "target": "src/click/core.py::Command.get_params",
+      "direction": "incoming",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/core.py::Command.to_info_dict",
+      "target": "src/click/core.py::Command.get_params",
+      "direction": "incoming",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/core.py::Command.collect_usage_pieces",
+      "target": "src/click/core.py::Command.get_params",
+      "direction": "incoming",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/core.py::Command.make_parser",
+      "target": "src/click/core.py::Command.get_params",
+      "direction": "incoming",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/core.py::Command.format_options",
+      "target": "src/click/core.py::Command.get_params",
+      "direction": "incoming",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/core.py::Command.format_arguments",
+      "target": "src/click/core.py::Command.get_params",
+      "direction": "incoming",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/core.py::Command.parse_args",
+      "target": "src/click/core.py::Command.get_params",
+      "direction": "incoming",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/core.py::Command.shell_complete",
+      "target": "src/click/core.py::Command.get_params",
+      "direction": "incoming",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/shell_completion.py::_resolve_incomplete",
+      "target": "src/click/core.py::Command.get_params",
+      "direction": "incoming",
+      "cross_file": true
+    }
+  ]
+}

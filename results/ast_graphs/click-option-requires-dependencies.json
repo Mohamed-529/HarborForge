@@ -1,0 +1,688 @@
+{
+  "task_slug": "click-option-requires-dependencies",
+  "archetype": "option_and_param_rules",
+  "difficulty": "hard",
+  "base_tag": "8.5.1",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream_absent_verified": true,
+  "cyclomatic_complexity_before": 61,
+  "cyclomatic_complexity_after": 81,
+  "cyclomatic_complexity_delta": 20,
+  "cross_file_coupling_score": 20.75,
+  "nodes": [
+    {
+      "id": "src/click/core.py::Command",
+      "label": "Command",
+      "file": "src/click/core.py",
+      "kind": "class",
+      "is_private": false,
+      "cyclomatic_complexity": 114,
+      "modified": true
+    },
+    {
+      "id": "src/click/core.py::Command.parse_args",
+      "label": "Command.parse_args",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 26,
+      "modified": true
+    },
+    {
+      "id": "src/click/core.py::Option",
+      "label": "Option",
+      "file": "src/click/core.py",
+      "kind": "class",
+      "is_private": false,
+      "cyclomatic_complexity": 165,
+      "modified": true
+    },
+    {
+      "id": "src/click/core.py::Option.__init__",
+      "label": "Option.__init__",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 7,
+      "modified": true
+    },
+    {
+      "id": "src/click/core.py::Option.to_info_dict",
+      "label": "Option.to_info_dict",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 2,
+      "modified": true
+    },
+    {
+      "id": "src/click/core.py::Option.get_help_record",
+      "label": "Option.get_help_record",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 10,
+      "modified": true
+    },
+    {
+      "id": "src/click/core.py::Option.get_help_extra",
+      "label": "Option.get_help_extra",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 36,
+      "modified": true
+    },
+    {
+      "id": "src/click/types.py::OptionHelpExtra",
+      "label": "OptionHelpExtra",
+      "file": "src/click/types.py",
+      "kind": "class",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": true
+    },
+    {
+      "id": "src/click/exceptions.py::NoArgsIsHelpError",
+      "label": "NoArgsIsHelpError",
+      "file": "src/click/exceptions.py",
+      "kind": "function",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/exceptions.py::UsageError",
+      "label": "UsageError",
+      "file": "src/click/exceptions.py",
+      "kind": "function",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/core.py::Context.fail",
+      "label": "Context.fail",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/types.py::ParamType.fail",
+      "label": "ParamType.fail",
+      "file": "src/click/types.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/core.py::Context.get_parameter_source",
+      "label": "Context.get_parameter_source",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/core.py::Command.get_params",
+      "label": "Command.get_params",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/core.py::Parameter.handle_parse_result",
+      "label": "Parameter.handle_parse_result",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/core.py::iter_params_for_processing",
+      "label": "iter_params_for_processing",
+      "file": "src/click/core.py",
+      "kind": "function",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/core.py::Command.make_parser",
+      "label": "Command.make_parser",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/core.py::Group.parse_args",
+      "label": "Group.parse_args",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/parser.py::_OptionParser.parse_args",
+      "label": "_OptionParser.parse_args",
+      "file": "src/click/parser.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/_termui_impl.py::ProgressBar.update",
+      "label": "ProgressBar.update",
+      "file": "src/click/_termui_impl.py",
+      "kind": "method",
+      "is_private": true,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/_compat.py::_NonClosingTextIOWrapper.__init__",
+      "label": "_NonClosingTextIOWrapper.__init__",
+      "file": "src/click/_compat.py",
+      "kind": "method",
+      "is_private": true,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/_compat.py::_FixupStream.__init__",
+      "label": "_FixupStream.__init__",
+      "file": "src/click/_compat.py",
+      "kind": "method",
+      "is_private": true,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/_compat.py::_AtomicFile.__init__",
+      "label": "_AtomicFile.__init__",
+      "file": "src/click/_compat.py",
+      "kind": "method",
+      "is_private": true,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/_termui_impl.py::ProgressBar.__init__",
+      "label": "ProgressBar.__init__",
+      "file": "src/click/_termui_impl.py",
+      "kind": "method",
+      "is_private": true,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/_termui_impl.py::_PagerWriter.__init__",
+      "label": "_PagerWriter.__init__",
+      "file": "src/click/_termui_impl.py",
+      "kind": "method",
+      "is_private": true,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/_termui_impl.py::Editor.__init__",
+      "label": "Editor.__init__",
+      "file": "src/click/_termui_impl.py",
+      "kind": "method",
+      "is_private": true,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/_winconsole.py::_WindowsConsoleRawIOBase.__init__",
+      "label": "_WindowsConsoleRawIOBase.__init__",
+      "file": "src/click/_winconsole.py",
+      "kind": "method",
+      "is_private": true,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/_winconsole.py::ConsoleStream.__init__",
+      "label": "ConsoleStream.__init__",
+      "file": "src/click/_winconsole.py",
+      "kind": "method",
+      "is_private": true,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/core.py::Context.__init__",
+      "label": "Context.__init__",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": true,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/core.py::Command.__init__",
+      "label": "Command.__init__",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": true,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/core.py::Group.__init__",
+      "label": "Group.__init__",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": true,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/core.py::CommandCollection.__init__",
+      "label": "CommandCollection.__init__",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": true,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/core.py::Parameter.__init__",
+      "label": "Parameter.__init__",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": true,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/core.py::Argument.__init__",
+      "label": "Argument.__init__",
+      "file": "src/click/core.py",
+      "kind": "method",
+      "is_private": true,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/exceptions.py::ClickException.__init__",
+      "label": "ClickException.__init__",
+      "file": "src/click/exceptions.py",
+      "kind": "method",
+      "is_private": true,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/exceptions.py::UsageError.__init__",
+      "label": "UsageError.__init__",
+      "file": "src/click/exceptions.py",
+      "kind": "method",
+      "is_private": true,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/exceptions.py::BadParameter.__init__",
+      "label": "BadParameter.__init__",
+      "file": "src/click/exceptions.py",
+      "kind": "method",
+      "is_private": true,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/exceptions.py::MissingParameter.__init__",
+      "label": "MissingParameter.__init__",
+      "file": "src/click/exceptions.py",
+      "kind": "method",
+      "is_private": true,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/exceptions.py::NoSuchOption.__init__",
+      "label": "NoSuchOption.__init__",
+      "file": "src/click/exceptions.py",
+      "kind": "method",
+      "is_private": true,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/exceptions.py::NoSuchCommand.__init__",
+      "label": "NoSuchCommand.__init__",
+      "file": "src/click/exceptions.py",
+      "kind": "method",
+      "is_private": true,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/exceptions.py::BadOptionUsage.__init__",
+      "label": "BadOptionUsage.__init__",
+      "file": "src/click/exceptions.py",
+      "kind": "method",
+      "is_private": true,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/exceptions.py::NoArgsIsHelpError.__init__",
+      "label": "NoArgsIsHelpError.__init__",
+      "file": "src/click/exceptions.py",
+      "kind": "method",
+      "is_private": true,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/exceptions.py::FileError.__init__",
+      "label": "FileError.__init__",
+      "file": "src/click/exceptions.py",
+      "kind": "method",
+      "is_private": true,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/exceptions.py::Exit.__init__",
+      "label": "Exit.__init__",
+      "file": "src/click/exceptions.py",
+      "kind": "method",
+      "is_private": true,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/formatting.py::HelpFormatter.__init__",
+      "label": "HelpFormatter.__init__",
+      "file": "src/click/formatting.py",
+      "kind": "method",
+      "is_private": true,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/parser.py::_Option.__init__",
+      "label": "_Option.__init__",
+      "file": "src/click/parser.py",
+      "kind": "method",
+      "is_private": true,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/parser.py::_Argument.__init__",
+      "label": "_Argument.__init__",
+      "file": "src/click/parser.py",
+      "kind": "method",
+      "is_private": true,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    },
+    {
+      "id": "src/click/parser.py::_ParsingState.__init__",
+      "label": "_ParsingState.__init__",
+      "file": "src/click/parser.py",
+      "kind": "method",
+      "is_private": true,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    }
+  ],
+  "edges": [
+    {
+      "source": "src/click/core.py::Command.parse_args",
+      "target": "src/click/exceptions.py::NoArgsIsHelpError",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/core.py::Command.parse_args",
+      "target": "src/click/exceptions.py::UsageError",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/core.py::Command.parse_args",
+      "target": "src/click/core.py::Context.fail",
+      "direction": "outgoing",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/core.py::Command.parse_args",
+      "target": "src/click/types.py::ParamType.fail",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/core.py::Command.parse_args",
+      "target": "src/click/core.py::Context.get_parameter_source",
+      "direction": "outgoing",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/core.py::Command.parse_args",
+      "target": "src/click/core.py::Command.get_params",
+      "direction": "outgoing",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/core.py::Command.parse_args",
+      "target": "src/click/core.py::Parameter.handle_parse_result",
+      "direction": "outgoing",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/core.py::Command.parse_args",
+      "target": "src/click/core.py::iter_params_for_processing",
+      "direction": "outgoing",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/core.py::Command.parse_args",
+      "target": "src/click/core.py::Command.make_parser",
+      "direction": "outgoing",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/core.py::Command.parse_args",
+      "target": "src/click/core.py::Group.parse_args",
+      "direction": "outgoing",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/core.py::Command.parse_args",
+      "target": "src/click/parser.py::_OptionParser.parse_args",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/core.py::Command.parse_args",
+      "target": "src/click/_termui_impl.py::ProgressBar.update",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/core.py::Option.__init__",
+      "target": "src/click/_compat.py::_NonClosingTextIOWrapper.__init__",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/core.py::Option.__init__",
+      "target": "src/click/_compat.py::_FixupStream.__init__",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/core.py::Option.__init__",
+      "target": "src/click/_compat.py::_AtomicFile.__init__",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/core.py::Option.__init__",
+      "target": "src/click/_termui_impl.py::ProgressBar.__init__",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/core.py::Option.__init__",
+      "target": "src/click/_termui_impl.py::_PagerWriter.__init__",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/core.py::Option.__init__",
+      "target": "src/click/_termui_impl.py::Editor.__init__",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/core.py::Option.__init__",
+      "target": "src/click/_winconsole.py::_WindowsConsoleRawIOBase.__init__",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/core.py::Option.__init__",
+      "target": "src/click/_winconsole.py::ConsoleStream.__init__",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/core.py::Option.__init__",
+      "target": "src/click/core.py::Context.__init__",
+      "direction": "outgoing",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/core.py::Option.__init__",
+      "target": "src/click/core.py::Command.__init__",
+      "direction": "outgoing",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/core.py::Option.__init__",
+      "target": "src/click/core.py::Group.__init__",
+      "direction": "outgoing",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/core.py::Option.__init__",
+      "target": "src/click/core.py::CommandCollection.__init__",
+      "direction": "outgoing",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/core.py::Option.__init__",
+      "target": "src/click/core.py::Parameter.__init__",
+      "direction": "outgoing",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/core.py::Option.__init__",
+      "target": "src/click/core.py::Argument.__init__",
+      "direction": "outgoing",
+      "cross_file": false
+    },
+    {
+      "source": "src/click/core.py::Option.__init__",
+      "target": "src/click/exceptions.py::ClickException.__init__",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/core.py::Option.__init__",
+      "target": "src/click/exceptions.py::UsageError.__init__",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/core.py::Option.__init__",
+      "target": "src/click/exceptions.py::BadParameter.__init__",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/core.py::Option.__init__",
+      "target": "src/click/exceptions.py::MissingParameter.__init__",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/core.py::Option.__init__",
+      "target": "src/click/exceptions.py::NoSuchOption.__init__",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/core.py::Option.__init__",
+      "target": "src/click/exceptions.py::NoSuchCommand.__init__",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/core.py::Option.__init__",
+      "target": "src/click/exceptions.py::BadOptionUsage.__init__",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/core.py::Option.__init__",
+      "target": "src/click/exceptions.py::NoArgsIsHelpError.__init__",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/core.py::Option.__init__",
+      "target": "src/click/exceptions.py::FileError.__init__",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/core.py::Option.__init__",
+      "target": "src/click/exceptions.py::Exit.__init__",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/core.py::Option.__init__",
+      "target": "src/click/formatting.py::HelpFormatter.__init__",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/core.py::Option.__init__",
+      "target": "src/click/parser.py::_Option.__init__",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/core.py::Option.__init__",
+      "target": "src/click/parser.py::_Argument.__init__",
+      "direction": "outgoing",
+      "cross_file": true
+    },
+    {
+      "source": "src/click/core.py::Option.__init__",
+      "target": "src/click/parser.py::_ParsingState.__init__",
+      "direction": "outgoing",
+      "cross_file": true
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "task_slug": "click-clirunner-json-result",
+  "archetype": "formatting_and_output_layout",
+  "difficulty": "easy",
+  "base_tag": "8.5.1",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream_absent_verified": true,
+  "cyclomatic_complexity_before": 0,
+  "cyclomatic_complexity_after": 5,
+  "cyclomatic_complexity_delta": 5,
+  "cross_file_coupling_score": 0.25,
+  "nodes": [
+    {
+      "id": "src/click/testing.py::Result",
+      "label": "Result",
+      "file": "src/click/testing.py",
+      "kind": "class",
+      "is_private": false,
+      "cyclomatic_complexity": 5,
+      "modified": true
+    },
+    {
+      "id": "src/click/testing.py::Result.output_lines",
+      "label": "Result.output_lines",
+      "file": "src/click/testing.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": true
+    },
+    {
+      "id": "src/click/testing.py::Result.json",
+      "label": "Result.json",
+      "file": "src/click/testing.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 4,
+      "modified": true
+    },
+    {
+      "id": "src/click/testing.py::CliRunner.invoke",
+      "label": "CliRunner.invoke",
+      "file": "src/click/testing.py",
+      "kind": "method",
+      "is_private": false,
+      "cyclomatic_complexity": 1,
+      "modified": false
+    }
+  ],
+  "edges": [
+    {
+      "source": "src/click/testing.py::CliRunner.invoke",
+      "target": "src/click/testing.py::Result",
+      "direction": "incoming",
+      "cross_file": false
+    }
+  ]
+}
