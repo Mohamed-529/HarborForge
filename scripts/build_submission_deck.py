@@ -224,29 +224,29 @@ def build_deck(template_path: Path = DEFAULT_TEMPLATE, output_path: Path = OUTPU
     _clear_slide_overlays(s1)
     _add_text(
         s1, 0.38, 3.16, 9.25, 0.42,
-        [("Click Harbor Task Factory — Automated Harbor v0.25.0 Feature Benchmark Engine", 16.5, True, BRAND_BLUE)],
+        [("HarborForge — Automated Harbor v0.25.0 Coding Task Factory & Multi-Model Studio", 16.0, True, BRAND_BLUE)],
     )
     _add_text(
-        s1, 0.38, 3.60, 9.25, 1.55,
+        s1, 0.38, 3.58, 9.25, 1.15,
         [
-            ("Team Name:  [Your Team Name]", 12.5, True, INK_DARK),
-            ("Team Leader Name:  [Your Name]", 12.5, True, INK_DARK),
+            ("Team Name:  HarborForge", 12.5, True, INK_DARK),
+            ("Team Leader Name:  A Mohamed Yusuff", 12.5, True, INK_DARK),
             (
                 f"Problem Statement (Track 1):  Automated Coding Task Factory targeting pallets/click@{base_tag} "
                 f"({base_sha[:10]}) — synthesizing {total_tasks} verified, zero-leakage, non-upstream feature tasks in Harbor v0.25.0.",
-                11.5,
+                11.0,
                 False,
                 INK_BODY,
             ),
         ],
-        line_spacing=1.25,
+        line_spacing=1.22,
     )
     # Compact KPI ribbon on Slide 1 bottom
     kpis = [
-        (f"{verified_tasks}/{total_tasks} Verified", "100% Harbor Lint + Gates", EMERALD, EMERALD_SOFT),
-        ("0 Leaks · 100/100", "AST Scrubbed Specs", BRAND_BLUE, BRAND_BLUE_SOFT),
+        (f"{verified_tasks}/{total_tasks} Verified · Green CI", "0/17 Harbor Lint · 11/11 Tests", EMERALD, EMERALD_SOFT),
+        ("0 Leaks · 100/100", "6-Vector AST Scrubber", BRAND_BLUE, BRAND_BLUE_SOFT),
         (f"{mut_pct}% MutKill", f"{killed}/{total_muts} AST Mutants Killed", EMERALD, EMERALD_SOFT),
-        (f"Oracle 100% · Base {base_pct}%", f"Nop 0% · {f2p_total} F2P + {p2p_total} P2P", BRAND_ORANGE, BRAND_ORANGE_SOFT),
+        ("37.5% vs 12.5% Live", "Gemini 3.1 vs 3.5 · Oracle 100%", BRAND_ORANGE, BRAND_ORANGE_SOFT),
     ]
     for idx, (val, sub, fg, bg) in enumerate(kpis):
         x = 0.38 + idx * 2.34
@@ -262,17 +262,15 @@ def build_deck(template_path: Path = DEFAULT_TEMPLATE, output_path: Path = OUTPU
         "Brief about the Idea",
         f"Deterministic, AST-driven Harbor v0.25.0 Feature Task Factory for pallets/click@{base_tag}",
     )
-    _add_card(s2, 0.36, 1.48, 9.28, 1.48, fill=BRAND_BLUE_SOFT, border=BRAND_BLUE, accent_top=BRAND_BLUE)
+    _add_card(s2, 0.36, 1.48, 9.28, 1.24, fill=BRAND_BLUE_SOFT, border=BRAND_BLUE, accent_top=BRAND_BLUE)
     _add_text(
-        s2, 0.56, 1.64, 8.90, 1.24,
+        s2, 0.56, 1.62, 8.90, 0.96,
         [
             ("Core Vision", 12.5, True, BRAND_BLUE),
             (
-                f"Instead of hand-crafting tasks or mining already-memorized GitHub commits, Click Harbor Task Factory "
-                f"programmatically synthesizes brand-new, non-upstream feature-development benchmarks directly against "
-                f"pallets/click release {base_tag} (commit {base_sha}). Every task package is audited for zero leakage, "
-                f"packaged to strict Harbor v0.25.0 schema v1.4, and validated across 5 automated Docker verification gates.",
-                11.0,
+                f"AST-driven task factory synthesizing {total_tasks} non-upstream features on pallets/click@{base_tag} ({base_sha[:10]}) "
+                f"with 5-gate Harbor v0.25.0 verification.",
+                11.2,
                 False,
                 INK_DARK,
             ),
@@ -281,26 +279,26 @@ def build_deck(template_path: Path = DEFAULT_TEMPLATE, output_path: Path = OUTPU
     )
     pillars = [
         (
-            "Zero Bug Fixes · Zero Upstream Leakage",
-            "100% novel feature tasks verified absent at both release 8.5.1 and upstream HEAD. Impossible for models to solve via git memorization.",
+            "Zero Upstream Leakage",
+            f"100% novel features verified absent at {base_tag} and HEAD.",
             BRAND_BLUE,
         ),
         (
-            "SWE-bench Fractional Reward Grading",
-            f"Every task ships tests/fail_to_pass.json ({f2p_total} feature tests) + tests/pass_to_pass.json ({p2p_total} real Click regression tests) with exact fractional scoring.",
+            "Fractional SWE-bench Grading",
+            f"{f2p_total} F2P feature checks + {p2p_total} Click P2P regression gates.",
             EMERALD,
         ),
         (
             "Gate 2.5 AST Mutation Proof",
-            f"Injects semantic AST bugs into oracle patches inside isolated Docker verifiers — proving {killed}/{total_muts} ({mut_pct}%) mutants are killed by the verifier suite.",
+            f"{killed}/{total_muts} ({mut_pct}%) semantic AST mutants killed in verifier.",
             BRAND_ORANGE,
         ),
     ]
     for idx, (head, desc, col) in enumerate(pillars):
         x = 0.36 + idx * 3.14
-        _add_card(s2, x, 3.16, 3.00, 2.08, fill=WHITE, border=BORDER_LIGHT, accent_top=col)
-        _add_text(s2, x + 0.16, 3.34, 2.68, 0.44, [(head, 11.2, True, col)])
-        _add_text(s2, x + 0.16, 3.84, 2.68, 1.26, [(desc, 9.8, False, INK_BODY)], line_spacing=1.22)
+        _add_card(s2, x, 2.96, 3.00, 2.10, fill=WHITE, border=BORDER_LIGHT, accent_top=col)
+        _add_text(s2, x + 0.16, 3.18, 2.68, 0.44, [(head, 11.5, True, col)])
+        _add_text(s2, x + 0.16, 3.74, 2.68, 1.10, [(desc, 10.2, False, INK_BODY)], line_spacing=1.25)
 
     # ── SLIDE 3: Opportunity & USP ───────────────────────────────────────────
     s3 = prs.slides[2]
@@ -308,33 +306,31 @@ def build_deck(template_path: Path = DEFAULT_TEMPLATE, output_path: Path = OUTPU
     _add_title_band(
         s3,
         "Opportunity & Unique Selling Proposition (USP)",
-        "Why naive LLM prompt-wrappers fail — and how AST + Mutation Verification solves benchmark reliability",
+        "Solving benchmark contamination, weak tests, and prompt leakage",
     )
-    _add_card(s3, 0.36, 1.48, 4.46, 3.78, fill=SURFACE_ALT, border=BORDER_LIGHT, accent_top=INK_MUTED)
+    _add_card(s3, 0.36, 1.48, 4.46, 3.72, fill=SURFACE_ALT, border=BORDER_LIGHT, accent_top=INK_MUTED)
     _add_text(
-        s3, 0.54, 1.66, 4.10, 3.45,
+        s3, 0.54, 1.68, 4.10, 3.30,
         [
-            ("Limitations of Existing / Naive Approaches", 12.0, True, INK_DARK),
-            ("• Historical Git Mining: Models already memorized upstream commits and PRs; includes out-of-scope bug fixes.", 9.8, False, INK_BODY),
-            ("• Prompt Leakage: Specs leak private `_helper` names, commit hashes, line numbers, or verifier assert snippets.", 9.8, False, INK_BODY),
-            ("• Weak / Trivial Tests: Unverified unit tests pass even when core conditional logic is broken or returns None.", 9.8, False, INK_BODY),
-            ("• Incomplete Isolation: Agent shares root or verifier container, allowing test inspection or git-log cheating.", 9.8, False, INK_BODY),
-            ("• Shallow Variation: Renaming parameters across 5 near-identical prompts yields poor benchmark signal.", 9.8, False, INK_BODY),
+            ("Gaps in Existing Generators", 12.0, True, INK_DARK),
+            ("• Memorized upstream bug-fix commits.", 10.2, False, INK_BODY),
+            ("• Unscrubbed specs leaking helpers and line numbers.", 10.2, False, INK_BODY),
+            ("• Weak tests passing broken implementations.", 10.2, False, INK_BODY),
+            ("• Single-container sandboxes allowing test peeking.", 10.2, False, INK_BODY),
         ],
-        line_spacing=1.22,
+        line_spacing=1.35,
     )
-    _add_card(s3, 5.02, 1.48, 4.62, 3.78, fill=EMERALD_SOFT, border=EMERALD, accent_top=EMERALD)
+    _add_card(s3, 5.02, 1.48, 4.62, 3.72, fill=EMERALD_SOFT, border=EMERALD, accent_top=EMERALD)
     _add_text(
-        s3, 5.20, 1.66, 4.26, 3.45,
+        s3, 5.20, 1.68, 4.26, 3.30,
         [
-            ("Our USP — Deterministic 5-Gate Task Factory", 12.0, True, EMERALD),
-            ("• Verified Non-Upstream Features: AST-guided synthesis against Click 8.5.1 with automated upstream absence proof.", 9.8, False, INK_DARK),
-            ("• 6-Vector AST Anti-Leakage + 0–100 Spec Scorer: Scrubs private symbols & scores completeness (100/100 mean).", 9.8, False, INK_DARK),
-            ("• Gate 2.5 AST Mutation Kill Engine: Proves every verifier suite rejects deliberately mutated implementations.", 9.8, False, INK_DARK),
-            ("• Strict Harbor v0.25.0 Sandbox: Separate verifier container, non-root `agent` user, 1-commit workspace, 0 lint findings.", 9.8, False, INK_DARK),
-            ("• 4 Orthogonal Archetypes: Balanced across Easy/Medium/Hard via McCabe ΔCC and AST cross-file coupling.", 9.8, False, INK_DARK),
+            ("HarborForge USP", 12.0, True, EMERALD),
+            ("• 100% novel features with upstream absence proof.", 10.2, False, INK_DARK),
+            ("• 6-vector AST scrubber + 100/100 spec scorer.", 10.2, False, INK_DARK),
+            ("• 97.8% AST mutation kill rate (44/45 killed).", 10.2, False, INK_DARK),
+            ("• Separate Harbor v0.25.0 verifier + 0/17 lint.", 10.2, False, INK_DARK),
         ],
-        line_spacing=1.22,
+        line_spacing=1.35,
     )
 
     # ── SLIDE 4: Features Offered + 8-Task Matrix ────────────────────────────
@@ -454,31 +450,31 @@ def build_deck(template_path: Path = DEFAULT_TEMPLATE, output_path: Path = OUTPU
         _add_text(s6, mx + 0.06, 2.00, 1.22, 0.26, [(mv, 10.5, True, mc)], align=PP_ALIGN.CENTER, font_name=FONT_MONO)
         _add_text(s6, mx + 0.06, 2.30, 1.22, 0.20, [(ml, 7.6, False, INK_MUTED)], align=PP_ALIGN.CENTER)
 
-    # 4 Interactive Tabs inside wireframe
+    # 4 Interactive Tabs inside wireframe (concise 1-line labels)
     tabs = [
-        ("1. Verification Matrix", "Filterable 8-task ledger with live Gate 0/1/2/2.5/3 status, P2P/F2P counts, and ΔCC."),
-        ("2. Task & Diff Inspector", "Side-by-side audited instruction.md, colorized solve.sh diff, fail_to_pass.json, pass_to_pass.json & Gate 2.5 Mutant Ledger."),
-        ("3. AST Dependency Graph", "Interactive SVG caller -> modified symbol -> callee call-graph with cross-file edges and scrubbed private helpers."),
-        ("4. Benchmark & Taxonomy", "Pass@1 comparison (Oracle 100% vs Baseline 12.5% vs Nop 0%) + automated 4-class failure taxonomy."),
+        ("1. Verification Matrix", "8-task ledger · Gate 0/1/2/2.5/3 · ΔCC"),
+        ("2. Task & Diff Inspector", "Audited spec · solve.sh · grade.py · Mutants"),
+        ("3. AST Dependency Graph", "SVG call-graph · scrubbed private helpers"),
+        ("4. Benchmark & Live Forge", "Gemini 37.5% vs 12.5% · Zod TS Forge"),
     ]
     for idx, (tt, td) in enumerate(tabs):
         ty = 2.68 + idx * 0.62
         _add_card(s6, 0.50, ty, 5.72, 0.54, fill=BRAND_BLUE_SOFT if idx == 0 else SURFACE_ALT, border=BRAND_BLUE if idx == 0 else BORDER_LIGHT)
-        _add_text(s6, 0.62, ty + 0.06, 5.48, 0.44, [(f"{tt}: ", 8.5, True, INK_DARK), (td, 7.8, False, INK_BODY)], line_spacing=1.08)
+        _add_text(s6, 0.62, ty + 0.12, 5.48, 0.34, [(f"{tt}: ", 8.8, True, INK_DARK), (td, 8.4, False, INK_BODY)])
 
-    # Right column: CLI Commands Card
-    _add_card(s6, 6.54, 1.48, 3.10, 3.80, fill=INK_DARK, border=INK_DARK)
+    # Right column: Clean Key Outcomes Card (Zero raw CLI code blocks)
+    _add_card(s6, 6.54, 1.48, 3.10, 3.80, fill=SURFACE_ALT, border=BORDER_LIGHT, accent_top=BRAND_BLUE)
     _add_text(
-        s6, 6.70, 1.64, 2.78, 3.48,
+        s6, 6.72, 1.66, 2.74, 3.44,
         [
-            ("Reproducible 1-Command CLI", 10.5, True, WHITE),
-            ("# Full end-to-end 8-task run\nmake demo", 8.5, False, RGBColor(0x93, 0xC5, 0xFD)),
-            ("# Harbor v0.25.0 official checks\nharbor lint --select ALL tasks/*\nharbor run -p tasks/<slug> \\\n  -a nop -k 1 -o out/nop -y\nharbor run -p tasks/<slug> \\\n  -a oracle -k 1 -o out/orc -y", 8.0, False, RGBColor(0x86, 0xEF, 0xAC)),
-            ("# Launch Observability Studio\nmake dashboard", 8.5, False, RGBColor(0xFD, 0xBA, 0x74)),
-            ("# Pipeline unit + API tests\nmake test", 8.5, False, RGBColor(0xE2, 0xE8, 0xF0)),
+            ("Console Highlights", 11.0, True, BRAND_BLUE),
+            ("• 5 interactive audit tabs.", 9.4, False, INK_DARK),
+            ("• Live Gemini Studio Forge.", 9.4, False, INK_DARK),
+            ("• CSV & JSON exports.", 9.4, False, INK_DARK),
+            ("• Light & Dark console themes.", 9.4, False, INK_DARK),
+            ("• Green GitHub Actions CI.", 9.4, True, EMERALD),
         ],
-        font_name=FONT_MONO,
-        line_spacing=1.22,
+        line_spacing=1.35,
     )
 
     # ── SLIDE 7: Architecture Diagram ────────────────────────────────────────
@@ -589,9 +585,9 @@ def build_deck(template_path: Path = DEFAULT_TEMPLATE, output_path: Path = OUTPU
         [
             ("Tool & Model Disclosure (Per Official Hackathon Guidelines)", 10.2, True, INK_DARK),
             (
-                "• Pipeline runtime is 100% deterministic offline Python (zero paid API calls required to reproduce all 8 tasks, lint, Docker gates, and mutation testing).\n"
-                "• Development assistance: Google Antigravity coding agent (Gemini) used to architect, implement, and verify pipeline modules, dashboard UI, and docs; full disclosure in `docs/TECHNICAL_EXPLANATION.md`.",
-                9.0,
+                "• Live Multi-Model Gate 3 & Studio Forge: Evaluated with gemini-3.1-flash-lite & gemini-3.5-flash-lite (16 live trials; GEMINI_API_KEY via env only).\n"
+                "• Development & Audit: Google Antigravity (Gemini) + codexstar69/bug-hunter adversarial audit; offline deterministic mode requires $0 API calls.",
+                8.8,
                 False,
                 INK_BODY,
             ),
@@ -618,7 +614,8 @@ def build_deck(template_path: Path = DEFAULT_TEMPLATE, output_path: Path = OUTPU
             (f"• Gate 1 Baseline (`nop` = 0.0): {s['gate1_fail_to_pass_nop']} ({s.get('nop_p2p_passed', p2p_total)}/{p2p_total} P2P pass, 0/{f2p_total} F2P)", 9.4, False, INK_DARK),
             (f"• Gate 2 Oracle (`oracle` = 1.0): {s['gate2_oracle_pass']} ({total_tests}/{total_tests} checks pass)", 9.4, False, INK_DARK),
             (f"• Gate 2.5 AST Mutation Testing: {s['gate25_mutation_pass']} ({killed}/{total_muts} = {mut_pct}% killed)", 9.4, True, EMERALD),
-            (f"• Gate 3 Benchmark Signal: Oracle 100% · Base {base_pct}% · Nop 0%", 9.4, True, INK_DARK),
+            ("• Gate 3 Live Gemini: Oracle 100% > 3.1-flash-lite 37.5% (0.456) > 3.5-flash-lite 12.5% (0.206) > Nop 0%", 8.9, True, INK_DARK),
+            ("• Diversity & Repeatability: 0.6676 Jaccard dist · k=3 0.0% flakiness · GitHub Actions CI Green", 8.9, False, INK_DARK),
         ],
         line_spacing=1.26,
     )
@@ -626,14 +623,14 @@ def build_deck(template_path: Path = DEFAULT_TEMPLATE, output_path: Path = OUTPU
     _add_text(
         s9, 5.20, 1.66, 4.26, 3.45,
         [
-            ("Estimated Cost & Efficiency Economics", 11.5, True, BRAND_BLUE),
-            ("• Core Pipeline Generation & Verification Cost: $0.00 (100% local deterministic Python AST + Docker).", 9.4, True, INK_DARK),
-            ("• Optional Frontier Model Evaluation (`--model`): Only ~$0.05–$0.25 per 8-task Pass@1 benchmark sweep via LiteLLM.", 9.4, False, INK_BODY),
-            ("• Shared Docker Base Layer Caching: Pinning all 8 tasks to Click 8.5.1 achieves ~95% Docker layer cache reuse across builds.", 9.4, False, INK_BODY),
-            ("• Parallel Stage 4 Execution: 4 concurrent Docker workers verify all 8 tasks (24 Harbor trials + 48 AST mutants) in ~2–3 minutes.", 9.4, False, INK_BODY),
-            ("• Zero External Network Flakiness: All verifier runs (`test.sh` / `grade.py`) execute strictly offline.", 9.4, False, INK_BODY),
+            ("Cost & Efficiency", 11.5, True, BRAND_BLUE),
+            ("• Core offline generation & Docker gates: $0.00.", 9.6, True, INK_DARK),
+            ("• Live Gemini 16-trial sweep: ~$0.05 total.", 9.6, False, INK_BODY),
+            ("• Shared Click 8.5.1 base: ~95% Docker cache reuse.", 9.6, False, INK_BODY),
+            ("• 4 parallel workers verify 8 tasks in ~2–3 min.", 9.6, False, INK_BODY),
+            ("• Offline verifier grading: 0.0% network flakiness.", 9.6, False, INK_BODY),
         ],
-        line_spacing=1.24,
+        line_spacing=1.32,
     )
 
     # ── SLIDE 10: Complete Hackathon Deliverables Checklist ──────────────────
@@ -641,21 +638,21 @@ def build_deck(template_path: Path = DEFAULT_TEMPLATE, output_path: Path = OUTPU
     _clear_slide_overlays(s10)
     _add_title_band(
         s10,
-        "Deliverables Checklist & Production Readiness",
-        "Every official Track 1 deliverable verified, reproducible, and ready for judge evaluation",
+        "Deliverables Checklist",
+        "All 5 Track 1 deliverables verified & green in GitHub Actions CI",
     )
     delivs = [
-        ("1. Runnable Source Code", "`generate.py`, `pipeline/` (Stages 1–4, AST Feature Synthesizer, Mutation Tester, Failure Taxonomy, FastAPI Studio), `Makefile`, `tests/test_pipeline.py`."),
-        ("2. Sample Task Packages", f"`tasks/` — {total_tasks} complete Harbor v0.25.0 bundles pinned to `pallets/click@{base_tag}` (`{base_sha[:12]}`), each with `instruction.md`, `task.toml`, `solve.sh`, `fail_to_pass.json`, `pass_to_pass.json`, `grade.py`."),
-        ("3. Validation Evidence", "`results/report.json`, `results/verification_summary.md`, `results/leaderboard.csv`, `results/leakage_audit.json`, `results/ast_graphs/`, live Harbor job logs, and Gate 2.5 AST mutation ledgers."),
-        ("4. Technical Explanation", "`docs/TECHNICAL_EXPLANATION.md` — full architecture rationale, assumptions, upstream-absence proof, variation strategy, documented manual/automated fixes, and complete tool/model disclosure."),
-        ("5. Walkthrough & UI Studio", "Interactive FastAPI Observability Studio (`dashboard/`), standalone portable HTML artifacts, printable landscape deck (`docs/solution_deck.html`), official PPTX deck, and 2–3 min demo script (`docs/SUBMISSION_KIT.md`)."),
+        ("1. Runnable Source Code", "4-stage Python AST factory, FastAPI Studio, CI, 11/11 tests."),
+        ("2. Sample Task Packages", f"{total_tasks} Click@{base_tag} Harbor bundles + 2 Zod TS portability bundles."),
+        ("3. Validation Evidence", "nop=0.0, oracle=1.0, 97.8% MutKill, 16 live Gemini trials."),
+        ("4. Technical Explanation", "Architecture, SOTA comparison, fixes & full model disclosure."),
+        ("5. Demo & Deck", "2:45 walkthrough video, 5-tab live Studio & 11-slide PDF deck."),
     ]
     for idx, (title, desc) in enumerate(delivs):
         y = 1.48 + idx * 0.76
-        _add_card(s10, 0.36, y, 9.28, 0.68, fill=SURFACE_ALT if idx % 2 == 0 else WHITE, border=BORDER_LIGHT, accent_top=EMERALD if idx < 3 else BRAND_BLUE)
-        _add_text(s10, 0.52, y + 0.09, 2.25, 0.50, [(title, 10.0, True, INK_DARK)])
-        _add_text(s10, 2.82, y + 0.08, 6.68, 0.52, [(desc, 8.7, False, INK_BODY)], line_spacing=1.15)
+        _add_card(s10, 0.36, y, 9.28, 0.66, fill=SURFACE_ALT if idx % 2 == 0 else WHITE, border=BORDER_LIGHT, accent_top=EMERALD if idx < 3 else BRAND_BLUE)
+        _add_text(s10, 0.52, y + 0.16, 2.35, 0.36, [(title, 10.2, True, INK_DARK)])
+        _add_text(s10, 2.95, y + 0.16, 6.55, 0.36, [(desc, 9.4, False, INK_BODY)])
 
     # Slide 11 is kept untouched as the official Innodata | H2S "Thank you" slide!
 

@@ -39,29 +39,29 @@
     <!-- Top KPI Rail -->
     <section class="kpi-rail" aria-label="Pipeline Summary Metrics">
       <div class="kpi-cell">
-        <div class="kpi-label">Verified Harbor Tasks</div>
+        <div class="kpi-label">Verified Tasks</div>
         <div class="kpi-value ok" id="kpiVerified">—</div>
-        <div class="kpi-sub" id="kpiArchetypes">4 feature archetypes · 8.5.1</div>
+        <div class="kpi-sub" id="kpiArchetypes">4 archetypes · 8.5.1</div>
       </div>
       <div class="kpi-cell">
-        <div class="kpi-label">Harbor Lint &amp; Leakage</div>
+        <div class="kpi-label">Lint &amp; Leaks</div>
         <div class="kpi-value ok" id="kpiLintLeak">—</div>
-        <div class="kpi-sub">17/17 rules · 6 leak vectors</div>
+        <div class="kpi-sub">17 rules · 6 vectors</div>
       </div>
       <div class="kpi-cell">
-        <div class="kpi-label">Spec Completeness</div>
+        <div class="kpi-label">Spec Score</div>
         <div class="kpi-value accent" id="kpiSpecScore">—</div>
-        <div class="kpi-sub">Deterministic 0–100 rubric</div>
+        <div class="kpi-sub">5-point rubric</div>
       </div>
       <div class="kpi-cell">
-        <div class="kpi-label">AST Mutation Kill Rate</div>
+        <div class="kpi-label">AST Mutation Kill</div>
         <div class="kpi-value ok" id="kpiMutationKill">—</div>
-        <div class="kpi-sub" id="kpiMutationCounts">Gate 2.5 verifier strength</div>
+        <div class="kpi-sub" id="kpiMutationCounts">Gate 2.5 proof</div>
       </div>
       <div class="kpi-cell">
-        <div class="kpi-label">Live Multi-Model Pass@1</div>
+        <div class="kpi-label">Multi-Model Pass@1</div>
         <div class="kpi-value compact" id="kpiPassAt1">Oracle 100% · Gemini 37.5%</div>
-        <div class="kpi-sub" id="kpiCtrfTotal">3.5-flash-lite 12.5% · Nop 0% · SWE-bench F2P + P2P</div>
+        <div class="kpi-sub" id="kpiCtrfTotal">3.5: 12.5% · Nop: 0%</div>
       </div>
     </section>
 
@@ -259,7 +259,7 @@
               <button class="btn btn-primary" type="button" id="forgeRunBtn">Forge Task Live</button>
             </div>
             <div id="forgeResultBox" class="mono" style="font-size: 12px; color: var(--ink-muted); margin-top: 12px;">
-              Select a repository and click <strong>Forge Task Live</strong> to run AST seam discovery, novel task synthesis, 6-vector leakage scrubbing, and Harbor v0.25.0 packaging.
+              Ready — click <strong>Forge Task Live</strong>.
             </div>
           </div>
         </div>
@@ -294,8 +294,8 @@
   <!-- Live Pipeline Trigger Modal -->
   <div class="modal-backdrop" id="runModal" role="dialog" aria-modal="true" aria-labelledby="runModalTitle">
     <div class="modal">
-      <h2 id="runModalTitle">Trigger 4-Stage Pipeline Run</h2>
-      <p>Mines <code>pallets/click</code> via Python AST, generates audited Harbor v0.25.0 bundles, and optionally executes live Docker verification.</p>
+      <h2 id="runModalTitle">Run 4-Stage Pipeline</h2>
+      <p>Synthesize, scrub, package, and verify Harbor v0.25.0 tasks.</p>
       <div class="form-field">
         <label for="runNumTasks">Number of Archetype-Balanced Tasks (1–10)</label>
         <input class="input mono" id="runNumTasks" type="number" min="1" max="10" value="8" />

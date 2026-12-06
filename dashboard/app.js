@@ -570,14 +570,14 @@
         $("diversityStatsBadge").textContent = `${dm.total_tasks || 0} tasks · Mean Jaccard Dist ${dm.mean_pairwise_jaccard_distance || 0} · Entropy ${dm.shannon_archetype_entropy || 0} bits`;
       }
       if ($("diversityBox")) {
-        const repos = Object.entries(dm.repositories || {}).map(([k, v]) => `${k}: ${v}`).join(" · ");
-        const langs = Object.entries(dm.languages || {}).map(([k, v]) => `${k}: ${v}`).join(" · ");
+        const repos = Object.entries(dm.repositories || {}).map(([k, v]) => `${k} (${v})`).join(" · ");
+        const langs = Object.entries(dm.languages || {}).map(([k, v]) => `${k} (${v})`).join(" · ");
         $("diversityBox").innerHTML = `
-          <div class="mono" style="font-size:12px; line-height:1.7;">
-            <div><strong>Repositories:</strong> ${escapeHtml(repos)}</div>
+          <div class="mono" style="font-size:12px; line-height:1.8;">
+            <div><strong>Repos:</strong> ${escapeHtml(repos)}</div>
             <div><strong>Languages:</strong> ${escapeHtml(langs)}</div>
-            <div><strong>Pairwise Jaccard Distance:</strong> mean <strong>${dm.mean_pairwise_jaccard_distance}</strong> (min ${dm.min_pairwise_jaccard_distance}, max ${dm.max_pairwise_jaccard_distance})</div>
-            <div><strong>Shannon Archetype Entropy:</strong> <strong>${dm.shannon_archetype_entropy} bits</strong></div>
+            <div><strong>Jaccard Dist:</strong> <strong>${dm.mean_pairwise_jaccard_distance}</strong> (${dm.min_pairwise_jaccard_distance}–${dm.max_pairwise_jaccard_distance})</div>
+            <div><strong>Entropy:</strong> <strong>${dm.shannon_archetype_entropy} bits</strong></div>
           </div>
         `;
       }
