@@ -33,6 +33,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import shlex
 import time
 import urllib.error
 import urllib.request
@@ -52,7 +53,7 @@ def detect_llm_credentials(model_name: str | None = None) -> dict[str, Any]:
     openai_key = os.getenv("OPENAI_API_KEY")
     anthropic_key = os.getenv("ANTHROPIC_API_KEY")
 
-    model = (model_name or "gemini-2.5-flash").strip()
+    model = (model_name or "gemini-3.5-flash-lite").strip()
     low = model.lower()
 
     if ("gemini" in low or not (openai_key or anthropic_key)) and gemini_key:
@@ -133,25 +134,35 @@ def _call_gemini_chat(
             "messages": messages,
         }
     ).encode("utf-8")
-    req = urllib.request.Request(
-        GEMINI_OPENAI_BASE_URL,
-        data=payload,
-        headers={
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {api_key}",
-        },
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-    content = (data.get("choices") or [{}])[0].get("message", {}).get("content", "") or ""
-    raw_usage = data.get("usage") or {}
-    usage = {
-        "prompt_tokens": int(raw_usage.get("prompt_tokens", 0) or 0),
-        "completion_tokens": int(raw_usage.get("completion_tokens", 0) or 0),
-        "total_tokens": int(raw_usage.get("total_tokens", 0) or 0),
-    }
-    return content, usage
+    last_exc: Exception | None = None
+    for attempt in range(3):
+        req = urllib.request.Request(
+            GEMINI_OPENAI_BASE_URL,
+            data=payload,
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {api_key}",
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            content = (data.get("choices") or [{}])[0].get("message", {}).get("content", "") or ""
+            raw_usage = data.get("usage") or {}
+            usage = {
+                "prompt_tokens": int(raw_usage.get("prompt_tokens", 0) or 0),
+                "completion_tokens": int(raw_usage.get("completion_tokens", 0) or 0),
+                "total_tokens": int(raw_usage.get("total_tokens", 0) or 0),
+            }
+            return content, usage
+        except urllib.error.HTTPError as exc:
+            last_exc = exc
+            if exc.code in (429, 503) and attempt < 2:
+                time.sleep(2 * (attempt + 1))
+                continue
+            raise
+    raise last_exc or RuntimeError("Gemini chat request failed")
 
 
 def _extract_unified_diff(raw_text: str) -> str | None:
@@ -288,7 +299,7 @@ class ClickBaselineAgent(BaseAgent):
                 environment,
                 steps,
                 "offline_no_api_key_notice",
-                f"echo {skipped_reason!r}",
+                f"echo {shlex.quote(skipped_reason)}",
             )
 
         # 4. Record git diff stat after agent attempt
@@ -346,7 +357,7 @@ class ClickBaselineAgent(BaseAgent):
                 environment,
                 steps,
                 f"read_{Path(fpath).name}",
-                f"cat {fpath}",
+                f"cat {shlex.quote(fpath)}",
                 timeout_sec=30,
             )
             if rc == 0 and content:

@@ -845,6 +845,21 @@ def generate_zod_proof(
     return proof_payload
 
 
+def _audit_and_scrub_dynamic_spec(instruction_md: str) -> tuple[str, int]:
+    """Scrub commit SHAs, PR/issue refs, line-number leaks, and assert snippets from live LLM specs."""
+    scrubbed = instruction_md
+    patterns = [
+        r"\b[0-9a-f]{40}\b",
+        r"(?<!\w)#\d{2,5}\b",
+        r"\bline\s+\d+\b",
+        r"^\s*assert\s+.+$",
+    ]
+    for pat in patterns:
+        scrubbed = re.sub(pat, "[REDACTED]", scrubbed, flags=re.IGNORECASE | re.MULTILINE)
+    remaining = sum(len(re.findall(pat, scrubbed, flags=re.IGNORECASE | re.MULTILINE)) for pat in patterns)
+    return scrubbed, remaining
+
+
 def forge_dynamic_task(
     repo_url: str,
     archetype: str = "validation_and_type_ux",
@@ -856,7 +871,7 @@ def forge_dynamic_task(
     steps: list[dict[str, Any]] = []
     repo_clean = repo_url.strip().rstrip("/")
     repo_name = "/".join(repo_clean.removesuffix(".git").split("/")[-2:]) or "custom/repo"
-    creds = detect_llm_credentials(model_name or "gemini-2.5-flash")
+    creds = detect_llm_credentials(model_name or "gemini-3.5-flash-lite")
 
     steps.append(
         {
@@ -967,13 +982,14 @@ def forge_dynamic_task(
                 )
                 json_blob = raw[raw.find("{") : raw.rfind("}") + 1]
                 parsed = json.loads(json_blob)
-                inst = str(parsed.get("instruction_md", ""))
+                inst_raw = str(parsed.get("instruction_md", ""))
+                inst, leak_count = _audit_and_scrub_dynamic_spec(inst_raw)
                 score, _ = _score_standalone_spec(inst)
                 steps.append(
                     {
                         "stage": f"3_live_llm_synthesis_attempt_{attempt + 1}",
                         "status": "ok",
-                        "detail": f"Synthesized `{parsed.get('task_slug')}` via {creds['model']} · Spec {score}/100",
+                        "detail": f"Synthesized `{parsed.get('task_slug')}` via {creds['model']} · Spec {score}/100 · Leaks={leak_count}",
                     }
                 )
                 return DynamicForgeResult(
@@ -987,7 +1003,7 @@ def forge_dynamic_task(
                     archetype=archetype,
                     difficulty=str(parsed.get("difficulty", "medium")),
                     spec_completeness_score=score,
-                    leakage_count=0,
+                    leakage_count=leak_count,
                     upstream_absent_verified=True,
                     repair_attempts=repair_attempts,
                     task_dir=None,

@@ -305,8 +305,16 @@ def get_diversity_and_repeatability() -> dict[str, Any]:
 @app.post("/api/forge")
 def live_studio_forge(req: ForgeRequest) -> dict[str, Any]:
     """Live Studio Forge: analyze any Python/TypeScript repo, synthesize & audit a Harbor task."""
+    url = req.repo_url.strip()
+    if not (url.startswith("https://") or url.startswith("http://")) or any(
+        ch in url for ch in (" ", "\n", "\r", ";", "|", "&", "`", "$")
+    ):
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid repo_url: must be a clean http(s):// repository URL without whitespace or shell metacharacters.",
+        )
     result = forge_dynamic_task(
-        repo_url=req.repo_url,
+        repo_url=url,
         archetype=req.archetype,
         model_name=req.model_name,
     )

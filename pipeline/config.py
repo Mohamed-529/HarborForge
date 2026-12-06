@@ -23,7 +23,7 @@ ZOD_CACHE_DIR = PROJECT_ROOT / ".cache" / "zod"
 ZOD_TASKS_DIR = PROJECT_ROOT / "tasks_zod"
 
 # Default multi-model Gate 3 evaluation ladder (requires GEMINI_API_KEY for live runs)
-DEFAULT_EVAL_MODELS = ("gemini-2.5-flash", "gemini-2.5-pro")
+DEFAULT_EVAL_MODELS = ("gemini-3.1-flash-lite", "gemini-3.5-flash-lite")
 GEMINI_OPENAI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
 
 # Pinned base image with explicit SHA-256 digest (passes Harbor v0.25.0 `unpinned-image` lint rule)

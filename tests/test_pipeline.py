@@ -364,8 +364,12 @@ def test_upgrade4_studio_forge_models_and_diversity_api():
     models_resp = client.get("/api/models")
     assert models_resp.status_code == 200
     mdata = models_resp.json()
-    assert "gemini-2.5-flash" in mdata["default_eval_models"]
-    assert "gemini-2.5-pro" in mdata["default_eval_models"]
+    assert "gemini-3.1-flash-lite" in mdata["default_eval_models"]
+    assert "gemini-3.5-flash-lite" in mdata["default_eval_models"]
+
+    # Security regression check (Bug Hunter BUG-04): reject non-http(s) / injection repo URLs
+    bad_forge = client.post("/api/forge", json={"repo_url": "file:///etc/passwd;rm -rf /"})
+    assert bad_forge.status_code == 400
 
     div_resp = client.get("/api/diversity")
     assert div_resp.status_code == 200
