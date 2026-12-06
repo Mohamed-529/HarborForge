@@ -11,7 +11,10 @@ Automated, deterministic **Novel Feature Coding Task Factory, AST Mutation Verif
   - **Gate 2 (`oracle`):** `8/8` exact `1.0` (**`151/151`** total checks pass).
   - **Gate 2.5 (AST Mutation Testing):** `8/8` PASS — **`44/45` semantic AST mutants killed (`97.8%` mean kill rate)** inside isolated verifier Docker containers.
   - **Gate 3 (Agent Benchmark & Sandbox Telemetry):** **`Oracle 100% · Base 12.5% · Nop 0%`** (`8/8` non-root `agent`, 1-commit workspace, `/tests` isolated) + Automated 4-Class Failure Taxonomy.
-- **Interactive FastAPI Observability Studio & Official Deliverables:** 4-tab Web Studio (`make dashboard`), 1-command reproducibility (`make demo`), official 11-slide Innodata PPTX deck (`docs/submission_deck.pptx`), printable 8-slide HTML deck (`docs/solution_deck.html`), and complete technical specification (`docs/TECHNICAL_EXPLANATION.md`).
+- **Multi-Model Gate 3 Agent Benchmarking (`GEMINI_API_KEY`):** `pipeline/baseline_agent.py` implements a multi-turn Gemini coding agent (`gemini-2.5-flash` vs `gemini-2.5-pro`) with full-file context, `git apply` + smoke-test self-repair, token/latency telemetry, and an honest `offline_no_api_key` fallback (zero hardcoded cheats).
+- **Repo-Agnostic Dynamic Factory + `colinhacks/zod` 2nd-Codebase Proof:** `pipeline/dynamic_synthesizer.py` analyzes both **Python** and **TypeScript** repositories for public extension seams and packages **2 verified TypeScript Harbor v0.25.0 tasks** for official hackathon repo [`colinhacks/zod@v3.24.2`](https://github.com/colinhacks/zod) (`tasks_zod/` + `results/zod_proof.json`) alongside the primary 8-task `pallets/click@8.5.1` suite.
+- **Quantitative Diversity Matrix & `k=3` Repeatability Audit:** `pipeline/diversity_repeatability.py` computes pairwise Jaccard distance, Shannon archetype entropy, cross-repo/cross-language spread, and `k=3` SHA-256 determinism / `0.0%` flakiness verification (`results/diversity_repeatability.json`).
+- **Interactive 5-Tab FastAPI Observability Studio & Live Forge:** 5-tab Web Studio (`make dashboard`) featuring **Live Studio Forge** (`POST /api/forge`), multi-model status (`GET /api/models`), diversity/repeatability view (`GET /api/diversity`), official 11-slide Innodata PPTX deck (`docs/submission_deck.pptx`), and complete technical specification (`docs/TECHNICAL_EXPLANATION.md`).
 
 ---
 
@@ -65,20 +68,20 @@ click-harbor-factory/
 │   ├── styles.css                 # Clean Vanilla CSS editorial design system (Light + Dark mode)
 │   └── app.js                     # Live FastAPI client, diff highlighter, SVG AST call-graph renderer
 ├── pipeline/
-│   ├── config.py                  # Pinned Click 8.5.1 SHA, Harbor v0.25.0 constants & SHA-256 base image
-│   ├── feature_synthesizer.py     # AST-guided novel feature synthesizer + Upstream Non-Existence Proof
+│   ├── config.py                  # Pinned Click 8.5.1 & Zod v3.24.2 SHAs, Harbor v0.25.0 constants & Gemini defaults
+│   ├── feature_synthesizer.py     # AST-guided novel feature synthesizer + Upstream Non-Existence Proof (Click)
+│   ├── dynamic_synthesizer.py     # Repo-agnostic Python/TypeScript AST seam scanner, LLM forge & colinhacks/zod proof
+│   ├── diversity_repeatability.py # Pairwise Jaccard diversity matrix, Shannon entropy & k=3 determinism/flakiness audit
 │   ├── stage1_miner.py            # Stage 1: AST diff, McCabe ΔCC, cross-file coupling & call-graph exporter
 │   ├── stage2_spec_generator.py   # Stage 2: 6-vector anti-leakage scrubber + 0-100 spec completeness scorer
 │   ├── stage3_packager.py         # Stage 3: Strict Harbor v0.25.0 packager + SWE-bench fractional grade.py
-│   ├── stage4_verifier.py         # Stage 4: 5-gate Docker harness (`-k 1 -y`) + CSV/JSON leaderboard
+│   ├── stage4_verifier.py         # Stage 4: 5-gate Docker harness (`-k 1 -y`), multi-model Gate 3 & leaderboard exporter
 │   ├── mutation_tester.py         # Gate 2.5: Python AST mutation injection & kill-rate engine (44/45 = 97.8%)
 │   ├── failure_taxonomy.py        # Automated 4-category agent failure classifier (P2P + F2P CTRF aware)
-│   ├── baseline_agent.py          # Harbor v0.25.0 custom BaseAgent (offline heuristic + optional LLM hook)
-│   └── api.py                     # FastAPI Observability Studio server & REST API
-├── scripts/
-│   ├── build_submission_deck.py   # Populates official 11-slide Innodata PPTX template from live report.json
-│   └── build_static_artifacts.py  # Builds portable standalone HTML snapshots for Studio & 8-slide deck
-├── tasks/                         # 8 verified Harbor v0.25.0 Click 8.5.1 feature bundles
+│   ├── baseline_agent.py          # Harbor v0.25.0 multi-model Gemini coding agent (Flash vs Pro) + offline telemetry
+│   └── api.py                     # FastAPI Observability Studio server, REST inspector & Live Forge (`/api/forge`)
+├── tasks/                         # 8 verified Harbor v0.25.0 pallets/click@8.5.1 feature bundles
+├── tasks_zod/                     # 2 verified Harbor v0.25.0 colinhacks/zod@v3.24.2 TypeScript feature bundles
 ├── results/                       # report.json, leaderboard.csv, leakage_audit.json, ast_graphs/, harbor_jobs/
 ├── tests/                         # Unit, SWE-bench grading & API test suite (`pytest -v`)
 └── docs/
@@ -99,10 +102,14 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 2. Full End-to-End 8-Task Pipeline + 5-Gate & Mutation Verification
+### 2. Full End-to-End 8-Task Pipeline + Multi-Model Gate 3 + Zod Proof
 ```bash
-make demo
-# Equivalent: PYTHONPATH=. python generate.py --num-tasks 8 --workers 4
+# Offline deterministic run + 2nd-codebase colinhacks/zod proof + k=3 repeatability audit
+PYTHONPATH=. python generate.py --num-tasks 8 --workers 4 --zod-proof --repeat-k 3
+
+# Live Multi-Model Gate 3 Evaluation (Gemini 2.5 Flash vs Gemini 2.5 Pro)
+export GEMINI_API_KEY="your-key-here"
+PYTHONPATH=. python generate.py --verify-only --eval-models gemini-2.5-flash,gemini-2.5-pro --workers 4
 ```
 
 ### 3. Official Track 1 Validation Matrix Commands (Harbor v0.25.0)

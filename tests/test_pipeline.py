@@ -280,3 +280,107 @@ def test_generated_8_harbor_tasks_validate_against_v025_schema_and_official_spec
         assert len(graph["nodes"]) >= 1
 
     assert seen_archetypes == set(ARCHETYPES)
+
+
+def test_upgrade1_multi_model_credentials_and_diff_extraction(monkeypatch):
+    from pipeline.baseline_agent import _extract_unified_diff, detect_llm_credentials
+
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+
+    offline = detect_llm_credentials("gemini-2.5-pro")
+    assert offline["available"] is False
+    assert offline["provider"] == "gemini"
+    assert offline["model"] == "gemini-2.5-pro"
+
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key-placeholder")
+    live = detect_llm_credentials("gemini-2.5-flash")
+    assert live["available"] is True
+    assert live["provider"] == "gemini"
+    assert live["model"] == "gemini-2.5-flash"
+
+    fenced = "Here is the fix:\n```diff\ndiff --git a/foo.py b/foo.py\n--- a/foo.py\n+++ b/foo.py\n@@ -1 +1 @@\n-x=1\n+x=2\n```"
+    extracted = _extract_unified_diff(fenced)
+    assert extracted is not None and extracted.startswith("diff --git a/foo.py b/foo.py")
+
+
+def test_upgrade2_dynamic_synthesizer_zod_proof_and_repo_analyzer():
+    import tempfile
+    from pipeline.dynamic_synthesizer import analyze_repository, generate_zod_proof
+
+    with tempfile.TemporaryDirectory() as td:
+        tmp_path = Path(td)
+        # Test repo-agnostic TypeScript analyzer on synthetic repo
+        ts_repo = tmp_path / "mini_ts"
+        (ts_repo / "src").mkdir(parents=True)
+        (ts_repo / "tsconfig.json").write_text("{}", encoding="utf-8")
+        (ts_repo / "package.json").write_text('{"devDependencies": {"vitest": "^2.0.0"}}', encoding="utf-8")
+        (ts_repo / "src" / "types.ts").write_text(
+            "export class ZodString {\n  email(msg?: string) {\n    return this;\n  }\n}\n",
+            encoding="utf-8",
+        )
+        (ts_repo / "src" / "types.test.ts").write_text("test('ok', () => {});\n", encoding="utf-8")
+
+        prof = analyze_repository(ts_repo)
+        assert prof.language == "typescript"
+        assert prof.test_runner == "vitest"
+        assert any(s.symbol_name == "ZodString" for s in prof.extension_seams)
+        assert "src/types.test.ts" in prof.test_files_discovered
+
+        # Test 2nd official hackathon codebase proof (colinhacks/zod@v3.24.2)
+        proof = generate_zod_proof(output_dir=tmp_path / "tasks_zod", results_dir=tmp_path / "results")
+        assert proof["repository"] == "colinhacks/zod"
+        assert proof["language"] == "typescript"
+        assert proof["task_count"] == 2
+        assert (tmp_path / "results" / "zod_proof.json").exists()
+        for t in proof["tasks"]:
+            assert t["upstream_absent_verified"] is True
+            assert t["spec_completeness_score"] >= 80.0
+
+
+def test_upgrade3_diversity_matrix_and_repeatability_audit():
+    from pipeline.diversity_repeatability import compute_diversity_and_repeatability
+    from pipeline.dynamic_synthesizer import generate_zod_proof
+
+    generate_zod_proof()
+    out = compute_diversity_and_repeatability(repeat_k=3)
+    dm = out["diversity_matrix"]
+    ra = out["repeatability_audit"]
+    assert dm["total_tasks"] == 10  # 8 Click + 2 Zod
+    assert dm["repositories"]["pallets/click"] == 8
+    assert dm["repositories"]["colinhacks/zod"] == 2
+    assert dm["languages"]["python"] == 8
+    assert dm["languages"]["typescript"] == 2
+    assert dm["mean_pairwise_jaccard_distance"] > 0.5
+    assert ra["all_bundle_hashes_deterministic"] is True
+    assert ra["flakiness_rate"] == 0.0
+
+
+def test_upgrade4_studio_forge_models_and_diversity_api():
+    client = TestClient(app)
+
+    models_resp = client.get("/api/models")
+    assert models_resp.status_code == 200
+    mdata = models_resp.json()
+    assert "gemini-2.5-flash" in mdata["default_eval_models"]
+    assert "gemini-2.5-pro" in mdata["default_eval_models"]
+
+    div_resp = client.get("/api/diversity")
+    assert div_resp.status_code == 200
+    ddata = div_resp.json()
+    assert ddata["diversity_matrix"]["total_tasks"] == 10
+    assert ddata["repeatability_audit"]["flakiness_rate"] == 0.0
+    assert ddata["zod_proof"]["repository"] == "colinhacks/zod"
+
+    forge_resp = client.post(
+        "/api/forge",
+        json={"repo_url": "https://github.com/colinhacks/zod.git", "archetype": "validation_and_type_ux"},
+    )
+    assert forge_resp.status_code == 200
+    fdata = forge_resp.json()
+    assert fdata["repo_name"] == "colinhacks/zod"
+    assert fdata["language"] == "typescript"
+    assert fdata["leakage_count"] == 0
+    assert len(fdata["steps"]) >= 3
