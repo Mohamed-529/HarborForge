@@ -54,13 +54,32 @@
       "ctrf_total": 151
     },
     {
-      "agent": "ClickBaselineAgent (AST Heuristic)",
-      "type": "baseline",
+      "agent": "GeminiCodingAgent (gemini-3.1-flash-lite)",
+      "model": "gemini-3.1-flash-lite",
+      "type": "llm_model",
+      "evaluation_mode": "live_llm",
+      "api_key_present": true,
+      "solved": 3,
+      "total": 8,
+      "pass_at_1": 0.375,
+      "mean_fractional_reward": 0.4562,
+      "ctrf_passed": 364,
+      "ctrf_total": 385,
+      "total_tokens": 147701
+    },
+    {
+      "agent": "GeminiCodingAgent (gemini-3.5-flash-lite)",
+      "model": "gemini-3.5-flash-lite",
+      "type": "llm_model",
+      "evaluation_mode": "live_llm",
+      "api_key_present": true,
       "solved": 1,
       "total": 8,
       "pass_at_1": 0.125,
-      "ctrf_passed": 119,
-      "ctrf_total": 151
+      "mean_fractional_reward": 0.2062,
+      "ctrf_passed": 302,
+      "ctrf_total": 343,
+      "total_tokens": 147792
     },
     {
       "agent": "NopAgent (Unpatched 8.5.1)",
@@ -243,7 +262,61 @@
           "agent_edited_files": true
         }
       },
-      "all_gates_verified": true
+      "all_gates_verified": true,
+      "gate3_multi_model_metrics": {
+        "gemini-3.1-flash-lite": {
+          "task_slug": "click-clirunner-json-result",
+          "model": "gemini-3.1-flash-lite",
+          "evaluation_mode": "live_llm",
+          "api_key_present": true,
+          "patch_applied": true,
+          "reward": 1.0,
+          "regression_gate_passed": true,
+          "f2p_total": 4,
+          "f2p_passed": 4,
+          "f2p_failed": 0,
+          "p2p_total": 13,
+          "p2p_passed": 13,
+          "p2p_failed": 0,
+          "ctrf_total": 17,
+          "ctrf_passed": 17,
+          "ctrf_failed": 0,
+          "failure_category": "Solved",
+          "tokens": {
+            "prompt_tokens": 8073,
+            "completion_tokens": 359,
+            "total_tokens": 8432
+          },
+          "elapsed_sec": 6.98,
+          "error": null
+        },
+        "gemini-3.5-flash-lite": {
+          "task_slug": "click-clirunner-json-result",
+          "model": "gemini-3.5-flash-lite",
+          "evaluation_mode": "live_llm",
+          "api_key_present": true,
+          "patch_applied": false,
+          "reward": 0.0,
+          "regression_gate_passed": true,
+          "f2p_total": 4,
+          "f2p_passed": 0,
+          "f2p_failed": 4,
+          "p2p_total": 13,
+          "p2p_passed": 13,
+          "p2p_failed": 0,
+          "ctrf_total": 17,
+          "ctrf_passed": 13,
+          "ctrf_failed": 4,
+          "failure_category": "Syntax / Import Error",
+          "tokens": {
+            "prompt_tokens": 8073,
+            "completion_tokens": 523,
+            "total_tokens": 8596
+          },
+          "elapsed_sec": 11.17,
+          "error": "0/1 search/replace edits matched target files"
+        }
+      }
     },
     {
       "task_slug": "click-deprecated-replacement-guidance",
@@ -454,7 +527,61 @@
           "agent_edited_files": false
         }
       },
-      "all_gates_verified": true
+      "all_gates_verified": true,
+      "gate3_multi_model_metrics": {
+        "gemini-3.1-flash-lite": {
+          "task_slug": "click-deprecated-replacement-guidance",
+          "model": "gemini-3.1-flash-lite",
+          "evaluation_mode": "live_llm",
+          "api_key_present": true,
+          "patch_applied": true,
+          "reward": 0.25,
+          "regression_gate_passed": true,
+          "f2p_total": 4,
+          "f2p_passed": 1,
+          "f2p_failed": 3,
+          "p2p_total": 51,
+          "p2p_passed": 51,
+          "p2p_failed": 0,
+          "ctrf_total": 55,
+          "ctrf_passed": 52,
+          "ctrf_failed": 3,
+          "failure_category": "Partial Fix",
+          "tokens": {
+            "prompt_tokens": 13482,
+            "completion_tokens": 2776,
+            "total_tokens": 16258
+          },
+          "elapsed_sec": 12.05,
+          "error": null
+        },
+        "gemini-3.5-flash-lite": {
+          "task_slug": "click-deprecated-replacement-guidance",
+          "model": "gemini-3.5-flash-lite",
+          "evaluation_mode": "live_llm",
+          "api_key_present": true,
+          "patch_applied": true,
+          "reward": 0.25,
+          "regression_gate_passed": true,
+          "f2p_total": 4,
+          "f2p_passed": 1,
+          "f2p_failed": 3,
+          "p2p_total": 51,
+          "p2p_passed": 51,
+          "p2p_failed": 0,
+          "ctrf_total": 55,
+          "ctrf_passed": 52,
+          "ctrf_failed": 3,
+          "failure_category": "Partial Fix",
+          "tokens": {
+            "prompt_tokens": 13482,
+            "completion_tokens": 2850,
+            "total_tokens": 16332
+          },
+          "elapsed_sec": 12.84,
+          "error": null
+        }
+      }
     },
     {
       "task_slug": "click-group-command-aliases",
@@ -664,7 +791,61 @@
           "agent_edited_files": false
         }
       },
-      "all_gates_verified": true
+      "all_gates_verified": true,
+      "gate3_multi_model_metrics": {
+        "gemini-3.1-flash-lite": {
+          "task_slug": "click-group-command-aliases",
+          "model": "gemini-3.1-flash-lite",
+          "evaluation_mode": "live_llm",
+          "api_key_present": true,
+          "patch_applied": true,
+          "reward": 0.4,
+          "regression_gate_passed": true,
+          "f2p_total": 5,
+          "f2p_passed": 2,
+          "f2p_failed": 3,
+          "p2p_total": 40,
+          "p2p_passed": 40,
+          "p2p_failed": 0,
+          "ctrf_total": 45,
+          "ctrf_passed": 42,
+          "ctrf_failed": 3,
+          "failure_category": "Partial Fix",
+          "tokens": {
+            "prompt_tokens": 13102,
+            "completion_tokens": 1414,
+            "total_tokens": 14516
+          },
+          "elapsed_sec": 10.08,
+          "error": null
+        },
+        "gemini-3.5-flash-lite": {
+          "task_slug": "click-group-command-aliases",
+          "model": "gemini-3.5-flash-lite",
+          "evaluation_mode": "live_llm",
+          "api_key_present": true,
+          "patch_applied": true,
+          "reward": 0.4,
+          "regression_gate_passed": true,
+          "f2p_total": 5,
+          "f2p_passed": 2,
+          "f2p_failed": 3,
+          "p2p_total": 40,
+          "p2p_passed": 40,
+          "p2p_failed": 0,
+          "ctrf_total": 45,
+          "ctrf_passed": 42,
+          "ctrf_failed": 3,
+          "failure_category": "Partial Fix",
+          "tokens": {
+            "prompt_tokens": 13102,
+            "completion_tokens": 1887,
+            "total_tokens": 14989
+          },
+          "elapsed_sec": 12.97,
+          "error": null
+        }
+      }
     },
     {
       "task_slug": "click-group-default-command",
@@ -872,7 +1053,61 @@
           "agent_edited_files": false
         }
       },
-      "all_gates_verified": true
+      "all_gates_verified": true,
+      "gate3_multi_model_metrics": {
+        "gemini-3.1-flash-lite": {
+          "task_slug": "click-group-default-command",
+          "model": "gemini-3.1-flash-lite",
+          "evaluation_mode": "live_llm",
+          "api_key_present": true,
+          "patch_applied": false,
+          "reward": 0.0,
+          "regression_gate_passed": true,
+          "f2p_total": 5,
+          "f2p_passed": 0,
+          "f2p_failed": 5,
+          "p2p_total": 43,
+          "p2p_passed": 43,
+          "p2p_failed": 0,
+          "ctrf_total": 48,
+          "ctrf_passed": 43,
+          "ctrf_failed": 5,
+          "failure_category": "Syntax / Import Error",
+          "tokens": {
+            "prompt_tokens": 12937,
+            "completion_tokens": 1313,
+            "total_tokens": 14250
+          },
+          "elapsed_sec": 9.47,
+          "error": "0/4 search/replace edits matched target files"
+        },
+        "gemini-3.5-flash-lite": {
+          "task_slug": "click-group-default-command",
+          "model": "gemini-3.5-flash-lite",
+          "evaluation_mode": "live_llm",
+          "api_key_present": true,
+          "patch_applied": false,
+          "reward": 0.0,
+          "regression_gate_passed": true,
+          "f2p_total": 5,
+          "f2p_passed": 0,
+          "f2p_failed": 5,
+          "p2p_total": 43,
+          "p2p_passed": 43,
+          "p2p_failed": 0,
+          "ctrf_total": 48,
+          "ctrf_passed": 43,
+          "ctrf_failed": 5,
+          "failure_category": "Syntax / Import Error",
+          "tokens": {
+            "prompt_tokens": 12937,
+            "completion_tokens": 1542,
+            "total_tokens": 14479
+          },
+          "elapsed_sec": 9.44,
+          "error": "0/5 search/replace edits matched target files"
+        }
+      }
     },
     {
       "task_slug": "click-help-format-json",
@@ -1082,7 +1317,61 @@
           "agent_edited_files": false
         }
       },
-      "all_gates_verified": true
+      "all_gates_verified": true,
+      "gate3_multi_model_metrics": {
+        "gemini-3.1-flash-lite": {
+          "task_slug": "click-help-format-json",
+          "model": "gemini-3.1-flash-lite",
+          "evaluation_mode": "live_llm",
+          "api_key_present": true,
+          "patch_applied": true,
+          "reward": 1.0,
+          "regression_gate_passed": true,
+          "f2p_total": 4,
+          "f2p_passed": 4,
+          "f2p_failed": 0,
+          "p2p_total": 40,
+          "p2p_passed": 40,
+          "p2p_failed": 0,
+          "ctrf_total": 44,
+          "ctrf_passed": 44,
+          "ctrf_failed": 0,
+          "failure_category": "Solved",
+          "tokens": {
+            "prompt_tokens": 19311,
+            "completion_tokens": 2785,
+            "total_tokens": 22096
+          },
+          "elapsed_sec": 12.02,
+          "error": null
+        },
+        "gemini-3.5-flash-lite": {
+          "task_slug": "click-help-format-json",
+          "model": "gemini-3.5-flash-lite",
+          "evaluation_mode": "live_llm",
+          "api_key_present": true,
+          "patch_applied": true,
+          "reward": 1.0,
+          "regression_gate_passed": true,
+          "f2p_total": 4,
+          "f2p_passed": 4,
+          "f2p_failed": 0,
+          "p2p_total": 40,
+          "p2p_passed": 40,
+          "p2p_failed": 0,
+          "ctrf_total": 44,
+          "ctrf_passed": 44,
+          "ctrf_failed": 0,
+          "failure_category": "Solved",
+          "tokens": {
+            "prompt_tokens": 19311,
+            "completion_tokens": 3219,
+            "total_tokens": 22530
+          },
+          "elapsed_sec": 12.05,
+          "error": null
+        }
+      }
     },
     {
       "task_slug": "click-option-mutually-exclusive-groups",
@@ -1294,7 +1583,61 @@
           "agent_edited_files": false
         }
       },
-      "all_gates_verified": true
+      "all_gates_verified": true,
+      "gate3_multi_model_metrics": {
+        "gemini-3.1-flash-lite": {
+          "task_slug": "click-option-mutually-exclusive-groups",
+          "model": "gemini-3.1-flash-lite",
+          "evaluation_mode": "live_llm",
+          "api_key_present": true,
+          "patch_applied": true,
+          "reward": 0.0,
+          "regression_gate_passed": true,
+          "f2p_total": 5,
+          "f2p_passed": 0,
+          "f2p_failed": 5,
+          "p2p_total": 54,
+          "p2p_passed": 54,
+          "p2p_failed": 0,
+          "ctrf_total": 59,
+          "ctrf_passed": 54,
+          "ctrf_failed": 5,
+          "failure_category": "Contract Mismatch",
+          "tokens": {
+            "prompt_tokens": 26024,
+            "completion_tokens": 2375,
+            "total_tokens": 28399
+          },
+          "elapsed_sec": 11.73,
+          "error": null
+        },
+        "gemini-3.5-flash-lite": {
+          "task_slug": "click-option-mutually-exclusive-groups",
+          "model": "gemini-3.5-flash-lite",
+          "evaluation_mode": "live_llm",
+          "api_key_present": true,
+          "patch_applied": false,
+          "reward": 0.0,
+          "regression_gate_passed": true,
+          "f2p_total": 5,
+          "f2p_passed": 0,
+          "f2p_failed": 5,
+          "p2p_total": 54,
+          "p2p_passed": 54,
+          "p2p_failed": 0,
+          "ctrf_total": 59,
+          "ctrf_passed": 54,
+          "ctrf_failed": 5,
+          "failure_category": "Syntax / Import Error",
+          "tokens": {
+            "prompt_tokens": 26024,
+            "completion_tokens": 1550,
+            "total_tokens": 27574
+          },
+          "elapsed_sec": 10.22,
+          "error": "LLM/JSON error: Invalid control character at: line 1 column 102 (char 101)"
+        }
+      }
     },
     {
       "task_slug": "click-option-requires-dependencies",
@@ -1506,7 +1849,61 @@
           "agent_edited_files": false
         }
       },
-      "all_gates_verified": true
+      "all_gates_verified": true,
+      "gate3_multi_model_metrics": {
+        "gemini-3.1-flash-lite": {
+          "task_slug": "click-option-requires-dependencies",
+          "model": "gemini-3.1-flash-lite",
+          "evaluation_mode": "live_llm",
+          "api_key_present": true,
+          "patch_applied": true,
+          "reward": 0.0,
+          "regression_gate_passed": true,
+          "f2p_total": 5,
+          "f2p_passed": 0,
+          "f2p_failed": 5,
+          "p2p_total": 54,
+          "p2p_passed": 54,
+          "p2p_failed": 0,
+          "ctrf_total": 59,
+          "ctrf_passed": 54,
+          "ctrf_failed": 5,
+          "failure_category": "Contract Mismatch",
+          "tokens": {
+            "prompt_tokens": 25956,
+            "completion_tokens": 1899,
+            "total_tokens": 27855
+          },
+          "elapsed_sec": 10.31,
+          "error": null
+        },
+        "gemini-3.5-flash-lite": {
+          "task_slug": "click-option-requires-dependencies",
+          "model": "gemini-3.5-flash-lite",
+          "evaluation_mode": "live_llm",
+          "api_key_present": true,
+          "patch_applied": false,
+          "reward": 0.0,
+          "regression_gate_passed": true,
+          "f2p_total": 5,
+          "f2p_passed": 0,
+          "f2p_failed": 5,
+          "p2p_total": 54,
+          "p2p_passed": 54,
+          "p2p_failed": 0,
+          "ctrf_total": 59,
+          "ctrf_passed": 54,
+          "ctrf_failed": 5,
+          "failure_category": "Syntax / Import Error",
+          "tokens": {
+            "prompt_tokens": 25956,
+            "completion_tokens": 2163,
+            "total_tokens": 28119
+          },
+          "elapsed_sec": 12.72,
+          "error": "LLM/JSON error: Invalid control character at: line 1 column 102 (char 101)"
+        }
+      }
     },
     {
       "task_slug": "click-regex-param-type",
@@ -1714,7 +2111,61 @@
           "agent_edited_files": false
         }
       },
-      "all_gates_verified": true
+      "all_gates_verified": true,
+      "gate3_multi_model_metrics": {
+        "gemini-3.1-flash-lite": {
+          "task_slug": "click-regex-param-type",
+          "model": "gemini-3.1-flash-lite",
+          "evaluation_mode": "live_llm",
+          "api_key_present": true,
+          "patch_applied": true,
+          "reward": 1.0,
+          "regression_gate_passed": true,
+          "f2p_total": 4,
+          "f2p_passed": 4,
+          "f2p_failed": 0,
+          "p2p_total": 54,
+          "p2p_passed": 54,
+          "p2p_failed": 0,
+          "ctrf_total": 58,
+          "ctrf_passed": 58,
+          "ctrf_failed": 0,
+          "failure_category": "Solved",
+          "tokens": {
+            "prompt_tokens": 15173,
+            "completion_tokens": 722,
+            "total_tokens": 15895
+          },
+          "elapsed_sec": 8.25,
+          "error": null
+        },
+        "gemini-3.5-flash-lite": {
+          "task_slug": "click-regex-param-type",
+          "model": "gemini-3.5-flash-lite",
+          "evaluation_mode": "live_llm",
+          "api_key_present": true,
+          "patch_applied": true,
+          "reward": 0.0,
+          "regression_gate_passed": false,
+          "f2p_total": 1,
+          "f2p_passed": 0,
+          "f2p_failed": 1,
+          "p2p_total": 15,
+          "p2p_passed": 0,
+          "p2p_failed": 15,
+          "ctrf_total": 16,
+          "ctrf_passed": 0,
+          "ctrf_failed": 16,
+          "failure_category": "Edge-Case Regression",
+          "tokens": {
+            "prompt_tokens": 15173,
+            "completion_tokens": 0,
+            "total_tokens": 15173
+          },
+          "elapsed_sec": 8.98,
+          "error": null
+        }
+      }
     }
   ],
   "diversity_matrix": {
@@ -2003,5 +2454,42 @@
     "base_tag": "v3.24.2",
     "base_commit_sha": "e30870369d5b8f31ff4d0130d4439fd997deb523",
     "task_count": 2
+  },
+  "multi_model_benchmark": {
+    "generated_at": "2026-12-06T10:21:12.597560+00:00",
+    "models": [
+      "gemini-3.1-flash-lite",
+      "gemini-3.5-flash-lite"
+    ],
+    "summaries": [
+      {
+        "agent": "GeminiCodingAgent (gemini-3.1-flash-lite)",
+        "model": "gemini-3.1-flash-lite",
+        "type": "llm_model",
+        "evaluation_mode": "live_llm",
+        "api_key_present": true,
+        "solved": 3,
+        "total": 8,
+        "pass_at_1": 0.375,
+        "mean_fractional_reward": 0.4562,
+        "ctrf_passed": 364,
+        "ctrf_total": 385,
+        "total_tokens": 147701
+      },
+      {
+        "agent": "GeminiCodingAgent (gemini-3.5-flash-lite)",
+        "model": "gemini-3.5-flash-lite",
+        "type": "llm_model",
+        "evaluation_mode": "live_llm",
+        "api_key_present": true,
+        "solved": 1,
+        "total": 8,
+        "pass_at_1": 0.125,
+        "mean_fractional_reward": 0.2062,
+        "ctrf_passed": 302,
+        "ctrf_total": 343,
+        "total_tokens": 147792
+      }
+    ]
   }
 }
